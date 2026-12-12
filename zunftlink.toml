@@ -1,0 +1,4 @@
+[scope]
+spec_globs = ["README.md", "README.zh-TW.md"]
+exclude_dirs = ["units", "tests"]
+exclude_files = ["structure_map.md"]
