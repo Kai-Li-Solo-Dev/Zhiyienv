@@ -35,6 +35,20 @@ zunenv clear . app_runtime::MY_VAR
 
 Dynamic lookups, indirect references, and unsupported files (`.sh`, `.tf`, `.go`) fail closed (`exit 1`) instead of reporting a false clean.
 
+### Not yet supported
+
+These cases are outside what Zunenv understands today. None of them produces a false clean: each one shows up as `undecided` or as a finding for you to review and `decide`. Support may come later.
+
+| Case | Example | What you see |
+|---|---|---|
+| Config libraries that read the whole environment | `envalid`'s `cleanEnv(process.env, { ... })` | One `indirect_js_env` blind spot at that call. Each variable it reads is listed as `undecided` and needs its own `decide`. |
+| Compose `${VAR}` interpolation counted as a read of `.env` | `.env`: `DB_PASS=...`<br>`compose.yml`: `POSTGRES_PASSWORD=${DB_PASS}` | `DB_PASS` in `.env` is reported as declared with no read. |
+| Python syntax newer than the interpreter running Zunenv | `except A, B:` (3.14) scanned under Python 3.13 | A `python_syntax_error` blind spot for that file. Results can differ between Python versions. |
+| Saving and restoring the whole environment | `os.environ.copy()`, `os.environ.clear()`, `os.environ.update(saved)` in tests | An `unresolved_os.environ.*` blind spot for each call. |
+| Shell, Terraform and Go files | `.sh`, `.zsh`, `.tf`, `.go` | One `unsupported_*` blind spot per file. Decide it, or exclude the file in `zunenv.toml`. |
+
+Known limitation: blind-spot IDs number dynamic lookups in order within a file. Adding a new dynamic lookup above existing ones renumbers them, so their earlier decisions show as `stale` and need confirming again.
+
 ## Config (`zunenv.toml`)
 
 ```toml
