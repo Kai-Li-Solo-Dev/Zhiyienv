@@ -38,7 +38,8 @@
   },
   "excluded_refs": [
     "LICENSE",
-    "structure_map.md"
+    "structure_map.md",
+    "zunenv.toml"
   ],
   "links": [
     {
@@ -54,7 +55,7 @@
     {
       "missing_refs": [],
       "rule_id": null,
-      "spec_hash": "d672d24efe51",
+      "spec_hash": "7c977a83b2ba",
       "spec_id": "README.md::Zunenv > Install",
       "spec_uri": "README.md",
       "status": "unlinked",
@@ -64,7 +65,7 @@
     {
       "missing_refs": [],
       "rule_id": null,
-      "spec_hash": "a85edb366a8d",
+      "spec_hash": "010d082c32f5",
       "spec_id": "README.md::Zunenv > Usage",
       "spec_uri": "README.md",
       "status": "unlinked",
@@ -85,11 +86,9 @@
       "unresolved_refs": []
     },
     {
-      "missing_refs": [
-        "zunenv.toml"
-      ],
+      "missing_refs": [],
       "rule_id": null,
-      "spec_hash": "25a0e9fcdd77",
+      "spec_hash": "fa4e4eb6fc62",
       "spec_id": "README.md::Zunenv > Config (`zunenv.toml`)",
       "spec_uri": "README.md",
       "status": "unlinked",
@@ -99,7 +98,7 @@
     {
       "missing_refs": [],
       "rule_id": "linker.v2.explicit",
-      "spec_hash": "05beed16fa0c",
+      "spec_hash": "7bfd3d43fa53",
       "spec_id": "README.md::Zunenv > GitHub Actions",
       "spec_uri": "README.md",
       "status": "linked",
@@ -230,7 +229,7 @@
     {
       "missing_refs": [],
       "rule_id": null,
-      "spec_hash": "0eb7d70638f8",
+      "spec_hash": "d2c5d37454f1",
       "spec_id": "README.zh-TW.md::Zunenv > 安裝",
       "spec_uri": "README.zh-TW.md",
       "status": "unlinked",
@@ -240,7 +239,7 @@
     {
       "missing_refs": [],
       "rule_id": null,
-      "spec_hash": "a40914d62b52",
+      "spec_hash": "f1ee978ab641",
       "spec_id": "README.zh-TW.md::Zunenv > 用法",
       "spec_uri": "README.zh-TW.md",
       "status": "unlinked",
@@ -261,11 +260,9 @@
       "unresolved_refs": []
     },
     {
-      "missing_refs": [
-        "zunenv.toml"
-      ],
+      "missing_refs": [],
       "rule_id": null,
-      "spec_hash": "c1cef15aefbc",
+      "spec_hash": "75f3b64d0c27",
       "spec_id": "README.zh-TW.md::Zunenv > 設定檔（`zunenv.toml`）",
       "spec_uri": "README.zh-TW.md",
       "status": "unlinked",
@@ -275,7 +272,7 @@
     {
       "missing_refs": [],
       "rule_id": "linker.v2.explicit",
-      "spec_hash": "59a14b497e65",
+      "spec_hash": "d3a5f374bc21",
       "spec_id": "README.zh-TW.md::Zunenv > GitHub Actions",
       "spec_uri": "README.zh-TW.md",
       "status": "linked",
