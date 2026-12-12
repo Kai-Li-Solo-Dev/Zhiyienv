@@ -1,7 +1,6 @@
 {
   "coverage": {
     "excluded_files": [
-      ".git",
       ".zunftlink.json",
       "LICENSE",
       "structure_map.md"
@@ -33,7 +32,7 @@
       "zunenv/__main__.py",
       "zunenv/_loader.py"
     ],
-    "total_walked_files": 27,
+    "total_walked_files": 26,
     "unreadable_files": []
   },
   "excluded_refs": [
@@ -80,6 +79,18 @@
       "rule_id": null,
       "spec_hash": "be0dd6abb1d9",
       "spec_id": "README.md::Zunenv > What It Checks",
+      "spec_uri": "README.md",
+      "status": "unlinked",
+      "targets": [],
+      "unresolved_refs": []
+    },
+    {
+      "missing_refs": [
+        ".go"
+      ],
+      "rule_id": null,
+      "spec_hash": "05ed0d8cb723",
+      "spec_id": "README.md::Zunenv > What It Checks > Not yet supported",
       "spec_uri": "README.md",
       "status": "unlinked",
       "targets": [],
@@ -218,7 +229,7 @@
       "status": "linked",
       "targets": [
         {
-          "fingerprint": "5e3553475c5a",
+          "fingerprint": "8c1caf042886",
           "kind": "file",
           "target_id": "README.md",
           "uri": "README.md"
@@ -254,6 +265,18 @@
       "rule_id": null,
       "spec_hash": "430f4ede4514",
       "spec_id": "README.zh-TW.md::Zunenv > 檢查範圍",
+      "spec_uri": "README.zh-TW.md",
+      "status": "unlinked",
+      "targets": [],
+      "unresolved_refs": []
+    },
+    {
+      "missing_refs": [
+        ".go"
+      ],
+      "rule_id": null,
+      "spec_hash": "5445ff219b17",
+      "spec_id": "README.zh-TW.md::Zunenv > 檢查範圍 > 尚未支援",
       "spec_uri": "README.zh-TW.md",
       "status": "unlinked",
       "targets": [],

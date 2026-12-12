@@ -35,6 +35,20 @@ zunenv clear . app_runtime::MY_VAR
 
 遇到動態查找、間接引用或尚未支援的檔案（`.sh`、`.tf`、`.go`）皆採 fail-closed（回傳 `exit 1`），絕不給出假的「乾淨」。
 
+### 尚未支援
+
+以下情況目前不在 Zunenv 的理解範圍內。它們都不會被誤判成「乾淨」，而是以 `undecided` 或檢查結果的形式列出，交給你檢視並用 `decide` 處理。之後可能會陸續支援。
+
+| 情況 | 例子 | 你會看到 |
+|---|---|---|
+| 一次讀取整個環境的設定函式庫 | `envalid` 的 `cleanEnv(process.env, { ... })` | 該呼叫處有一筆 `indirect_js_env` 盲點；它讀取的每個變數都會列為 `undecided`，需要各自 `decide`。 |
+| Compose 的 `${VAR}` 代換被算成讀取 `.env` | `.env`：`DB_PASS=...`<br>`compose.yml`：`POSTGRES_PASSWORD=${DB_PASS}` | `.env` 裡的 `DB_PASS` 會被回報為宣告了但沒人讀取。 |
+| 比執行 Zunenv 的 Python 版本更新的語法 | 用 Python 3.13 掃描含有 `except A, B:`（3.14 語法）的檔案 | 該檔案會有一筆 `python_syntax_error` 盲點；不同 Python 版本的結果可能不同。 |
+| 備份並還原整個環境 | 測試中的 `os.environ.copy()`、`os.environ.clear()`、`os.environ.update(saved)` | 每個呼叫各有一筆 `unresolved_os.environ.*` 盲點。 |
+| Shell、Terraform、Go 檔案 | `.sh`、`.zsh`、`.tf`、`.go` | 每個檔案一筆 `unsupported_*` 盲點；可以 `decide`，或在 `zunenv.toml` 排除。 |
+
+已知限制：盲點 ID 依檔案內動態查找的出現順序編號。在既有的動態查找前面新增一處，會讓它們重新編號，原本的決定會顯示為 `stale`，需要再確認一次。
+
 ## 設定檔（`zunenv.toml`）
 
 ```toml
