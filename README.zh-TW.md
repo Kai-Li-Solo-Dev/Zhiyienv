@@ -46,9 +46,10 @@ extra_external = ["MY_HOST_VAR"]
 
 ## GitHub Actions
 
+<!-- @link: pyproject.toml -->
 ```yaml
 - uses: actions/checkout@v4
-- uses: Kai-Li-Solo-Dev/Zunenv@v0.2.3
+- uses: Kai-Li-Solo-Dev/Zunenv@v0.3.1
   with:
     path: .
     # mode: service # 選填：service | cli | library
@@ -70,7 +71,7 @@ extra_external = ["MY_HOST_VAR"]
 
 - **Fixed Core（`model.py`、`rules_default.py`、`core_reconcile.py`）** — MECE 判定、跨邊界與預設值衝突規則、fail-closed 退出碼、指紋驗證的人類決策紀錄與基準比對。
 - **Readers（`reader_python.py`、`reader_js_ts.py`、`reader_rust.py`、`reader_config.py`）** — 零 I/O 靜態抽取器，涵蓋 Python AST、JS/TS、Rust、`.env`、`Dockerfile`、`compose*.yml` 與 GitHub Actions。
-- **Store & CLI（`store.py`、`cli.py`、`zunenv/`）** — 決定性檔案走訪、設定與決策存取、文字／JSON 報表與隔離的 PyPI 套件入口。
+- **Store & CLI（`store.py`、`cli.py`、`zunenv/__init__.py`）** — 決定性檔案走訪、設定與決策存取、文字／JSON 報表與隔離的 PyPI 套件入口。
 
 ## 授權條款
 

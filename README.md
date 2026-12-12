@@ -46,9 +46,10 @@ extra_external = ["MY_HOST_VAR"]
 
 ## GitHub Actions
 
+<!-- @link: pyproject.toml -->
 ```yaml
 - uses: actions/checkout@v4
-- uses: Kai-Li-Solo-Dev/Zunenv@v0.2.3
+- uses: Kai-Li-Solo-Dev/Zunenv@v0.3.1
   with:
     path: .
     # mode: service # optional: service | cli | library
@@ -70,7 +71,7 @@ Two-layer design across 9 pure units (see [structure_map.md](https://github.com/
 
 - **Fixed Core (`model.py`, `rules_default.py`, `core_reconcile.py`)** — MECE verdicts, boundary mismatch & default-conflict rules, fail-closed exit code, fingerprint-validated human decisions, and baseline diffing.
 - **Readers (`reader_python.py`, `reader_js_ts.py`, `reader_rust.py`, `reader_config.py`)** — zero-I/O extractors for Python AST, JS/TS, Rust, `.env`, `Dockerfile`, `compose*.yml`, and GitHub Actions.
-- **Store & CLI (`store.py`, `cli.py`, `zunenv/`)** — deterministic repo walker, config/ledger persistence, text/JSON reporter, and isolated PyPI package entrypoint.
+- **Store & CLI (`store.py`, `cli.py`, `zunenv/__init__.py`)** — deterministic repo walker, config/ledger persistence, text/JSON reporter, and isolated PyPI package entrypoint.
 
 ## License
 
