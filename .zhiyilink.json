@@ -44,7 +44,7 @@
     {
       "missing_refs": [],
       "rule_id": null,
-      "spec_hash": "b780cf3194fe",
+      "spec_hash": "918cd5abfd15",
       "spec_id": "README.md::Zhiyienv",
       "spec_uri": "README.md",
       "status": "unlinked",
@@ -54,7 +54,7 @@
     {
       "missing_refs": [],
       "rule_id": null,
-      "spec_hash": "7c977a83b2ba",
+      "spec_hash": "2830b07c3123",
       "spec_id": "README.md::Zhiyienv > Install",
       "spec_uri": "README.md",
       "status": "unlinked",
@@ -64,7 +64,7 @@
     {
       "missing_refs": [],
       "rule_id": null,
-      "spec_hash": "010d082c32f5",
+      "spec_hash": "a7e97463e69b",
       "spec_id": "README.md::Zhiyienv > Usage",
       "spec_uri": "README.md",
       "status": "unlinked",
@@ -89,7 +89,7 @@
         ".go"
       ],
       "rule_id": null,
-      "spec_hash": "05ed0d8cb723",
+      "spec_hash": "92289664c336",
       "spec_id": "README.md::Zhiyienv > What It Checks > Not yet supported",
       "spec_uri": "README.md",
       "status": "unlinked",
@@ -99,7 +99,7 @@
     {
       "missing_refs": [],
       "rule_id": null,
-      "spec_hash": "fa4e4eb6fc62",
+      "spec_hash": "d9ef2345e7b8",
       "spec_id": "README.md::Zhiyienv > Config (`zhiyienv.toml`)",
       "spec_uri": "README.md",
       "status": "unlinked",
@@ -109,13 +109,13 @@
     {
       "missing_refs": [],
       "rule_id": "linker.v2.explicit",
-      "spec_hash": "7bfd3d43fa53",
+      "spec_hash": "5f33f1f757d4",
       "spec_id": "README.md::Zhiyienv > GitHub Actions",
       "spec_uri": "README.md",
       "status": "linked",
       "targets": [
         {
-          "fingerprint": "2e8b68ad3eed",
+          "fingerprint": "e2b4208ca77d",
           "kind": "file",
           "target_id": "pyproject.toml",
           "uri": "pyproject.toml"
@@ -142,13 +142,13 @@
     {
       "missing_refs": [],
       "rule_id": "linker.v2.file_ref",
-      "spec_hash": "49eee61f2cb0",
+      "spec_hash": "676a3b9185fe",
       "spec_id": "README.md::Zhiyienv > Architecture",
       "spec_uri": "README.md",
       "status": "linked",
       "targets": [
         {
-          "fingerprint": "19f57beb0c5a",
+          "fingerprint": "a21db519c73d",
           "kind": "file",
           "target_id": "cli.py",
           "uri": "cli.py"
@@ -196,13 +196,13 @@
           "uri": "rules_default.py"
         },
         {
-          "fingerprint": "2b668762a855",
+          "fingerprint": "102b119fb478",
           "kind": "file",
           "target_id": "store.py",
           "uri": "store.py"
         },
         {
-          "fingerprint": "47851dcf8095",
+          "fingerprint": "dd8cb08b56ec",
           "kind": "file",
           "target_id": "zhiyienv/__init__.py",
           "uri": "zhiyienv/__init__.py"
@@ -213,7 +213,7 @@
     {
       "missing_refs": [],
       "rule_id": "linker.v2.non_binding",
-      "spec_hash": "af58d3d31c49",
+      "spec_hash": "afc722a4e868",
       "spec_id": "README.md::Zhiyienv > License",
       "spec_uri": "README.md",
       "status": "non_binding",
@@ -223,13 +223,13 @@
     {
       "missing_refs": [],
       "rule_id": "linker.v2.file_ref",
-      "spec_hash": "17485ea9dba2",
+      "spec_hash": "a9eda800a61f",
       "spec_id": "README.zh-TW.md::Zhiyienv",
       "spec_uri": "README.zh-TW.md",
       "status": "linked",
       "targets": [
         {
-          "fingerprint": "8c1caf042886",
+          "fingerprint": "a8d48cffff2e",
           "kind": "file",
           "target_id": "README.md",
           "uri": "README.md"
@@ -240,7 +240,7 @@
     {
       "missing_refs": [],
       "rule_id": null,
-      "spec_hash": "d2c5d37454f1",
+      "spec_hash": "61d6b83f1839",
       "spec_id": "README.zh-TW.md::Zhiyienv > 安裝",
       "spec_uri": "README.zh-TW.md",
       "status": "unlinked",
@@ -250,7 +250,7 @@
     {
       "missing_refs": [],
       "rule_id": null,
-      "spec_hash": "f1ee978ab641",
+      "spec_hash": "5a40799584cb",
       "spec_id": "README.zh-TW.md::Zhiyienv > 用法",
       "spec_uri": "README.zh-TW.md",
       "status": "unlinked",
@@ -275,7 +275,7 @@
         ".go"
       ],
       "rule_id": null,
-      "spec_hash": "5445ff219b17",
+      "spec_hash": "fd72b27bb54f",
       "spec_id": "README.zh-TW.md::Zhiyienv > 檢查範圍 > 尚未支援",
       "spec_uri": "README.zh-TW.md",
       "status": "unlinked",
@@ -285,7 +285,7 @@
     {
       "missing_refs": [],
       "rule_id": null,
-      "spec_hash": "75f3b64d0c27",
+      "spec_hash": "bd018a9b1d60",
       "spec_id": "README.zh-TW.md::Zhiyienv > 設定檔（`zhiyienv.toml`）",
       "spec_uri": "README.zh-TW.md",
       "status": "unlinked",
@@ -295,13 +295,13 @@
     {
       "missing_refs": [],
       "rule_id": "linker.v2.explicit",
-      "spec_hash": "d3a5f374bc21",
+      "spec_hash": "9c0485ed4a33",
       "spec_id": "README.zh-TW.md::Zhiyienv > GitHub Actions",
       "spec_uri": "README.zh-TW.md",
       "status": "linked",
       "targets": [
         {
-          "fingerprint": "2e8b68ad3eed",
+          "fingerprint": "e2b4208ca77d",
           "kind": "file",
           "target_id": "pyproject.toml",
           "uri": "pyproject.toml"
@@ -328,13 +328,13 @@
     {
       "missing_refs": [],
       "rule_id": "linker.v2.file_ref",
-      "spec_hash": "c422d682d1ff",
+      "spec_hash": "8d98a1f77611",
       "spec_id": "README.zh-TW.md::Zhiyienv > 架構",
       "spec_uri": "README.zh-TW.md",
       "status": "linked",
       "targets": [
         {
-          "fingerprint": "19f57beb0c5a",
+          "fingerprint": "a21db519c73d",
           "kind": "file",
           "target_id": "cli.py",
           "uri": "cli.py"
@@ -382,13 +382,13 @@
           "uri": "rules_default.py"
         },
         {
-          "fingerprint": "2b668762a855",
+          "fingerprint": "102b119fb478",
           "kind": "file",
           "target_id": "store.py",
           "uri": "store.py"
         },
         {
-          "fingerprint": "47851dcf8095",
+          "fingerprint": "dd8cb08b56ec",
           "kind": "file",
           "target_id": "zhiyienv/__init__.py",
           "uri": "zhiyienv/__init__.py"
@@ -399,7 +399,7 @@
     {
       "missing_refs": [],
       "rule_id": null,
-      "spec_hash": "c8114a698a39",
+      "spec_hash": "16d5555f8b99",
       "spec_id": "README.zh-TW.md::Zhiyienv > 授權條款",
       "spec_uri": "README.zh-TW.md",
       "status": "unlinked",
