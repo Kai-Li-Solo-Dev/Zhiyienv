@@ -115,7 +115,7 @@
       "status": "linked",
       "targets": [
         {
-          "fingerprint": "e2b4208ca77d",
+          "fingerprint": "fa487de645bc",
           "kind": "file",
           "target_id": "pyproject.toml",
           "uri": "pyproject.toml"
@@ -202,7 +202,7 @@
           "uri": "store.py"
         },
         {
-          "fingerprint": "dd8cb08b56ec",
+          "fingerprint": "6316ebb9bb99",
           "kind": "file",
           "target_id": "zhiyienv/__init__.py",
           "uri": "zhiyienv/__init__.py"
@@ -301,7 +301,7 @@
       "status": "linked",
       "targets": [
         {
-          "fingerprint": "e2b4208ca77d",
+          "fingerprint": "fa487de645bc",
           "kind": "file",
           "target_id": "pyproject.toml",
           "uri": "pyproject.toml"
@@ -388,7 +388,7 @@
           "uri": "store.py"
         },
         {
-          "fingerprint": "dd8cb08b56ec",
+          "fingerprint": "6316ebb9bb99",
           "kind": "file",
           "target_id": "zhiyienv/__init__.py",
           "uri": "zhiyienv/__init__.py"
