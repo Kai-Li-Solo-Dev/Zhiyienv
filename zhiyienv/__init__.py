@@ -10,7 +10,7 @@ from zhiyienv._loader import load_cli
 try:
     __version__ = importlib.metadata.version("zhiyienv")
 except importlib.metadata.PackageNotFoundError:
-    __version__ = "0.3.0"
+    __version__ = "0.3.1"
 
 __all__ = ["__version__", "main", "run_cli"]
 
