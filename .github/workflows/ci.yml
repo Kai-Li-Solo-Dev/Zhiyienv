@@ -25,7 +25,7 @@ jobs:
       - name: Smoke test CLI
         run: zhiyienv check .
       - name: Check spec / README drift with Zhiyilink
-        uses: Kai-Li-Solo-Dev/Zhiyilink@v0.2.3
+        uses: Kai-Li-Solo-Dev/Zhiyilink@v0.2.4
         with:
           path: .
           command: check
