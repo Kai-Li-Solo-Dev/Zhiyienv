@@ -47,7 +47,7 @@
    },
    "預期": {
     "exit_code": 0,
-    "stdout": "zunenv: saved baseline for r (0 vars)\n",
+    "stdout": "zhiyienv: saved baseline for r (0 vars)\n",
     "stderr": ""
    }
   }

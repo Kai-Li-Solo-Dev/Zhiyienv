@@ -1,7 +1,7 @@
 # reader_js_ts Specification
 
 ## Goal
-Pure JS/TS reader for `zunenv` (zero I/O, zero LLM, Python stdlib `re` + `model` + `rules_default`). Extracts `process.env` and `import.meta.env` reads, writes, destructuring, and dynamic bracket access (`undecided`) from `.js`/`.ts`/`.jsx`/`.tsx`/`.mjs`/`.cjs` source text. Honestly reports `required=False` only when single-line syntax proves optionality, and `required=None` (`presence_unknown`) otherwise — never guesses `required=True`.
+Pure JS/TS reader for `zhiyienv` (zero I/O, zero LLM, Python stdlib `re` + `model` + `rules_default`). Extracts `process.env` and `import.meta.env` reads, writes, destructuring, and dynamic bracket access (`undecided`) from `.js`/`.ts`/`.jsx`/`.tsx`/`.mjs`/`.cjs` source text. Honestly reports `required=False` only when single-line syntax proves optionality, and `required=None` (`presence_unknown`) otherwise — never guesses `required=True`.
 
 ## Requirements
 1. **Top-level entry (`scan_js_ts`)**:

@@ -7,9 +7,9 @@ import unittest
 import cli
 
 
-class ZunenvE2ETest(unittest.TestCase):
+class ZhiyienvE2ETest(unittest.TestCase):
     def setUp(self):
-        self.tmp = tempfile.mkdtemp(prefix="zunenv_ci_")
+        self.tmp = tempfile.mkdtemp(prefix="zhiyienv_ci_")
 
     def tearDown(self):
         shutil.rmtree(self.tmp, ignore_errors=True)
@@ -229,31 +229,31 @@ class ZunenvE2ETest(unittest.TestCase):
         inv = json.loads(cli.run_cli(["inventory", self.tmp, "--json"])["stdout"])
         self.assertEqual(inv["vars"].get("app_runtime"), ["NEW_VAR", "OLD_VAR"])
 
-    def test_zunenv_package_namespace_wrapper(self):
+    def test_zhiyienv_package_namespace_wrapper(self):
         import io
         from contextlib import redirect_stderr, redirect_stdout
-        import zunenv
+        import zhiyienv
 
         self._write("app.py", "import os\nx = os.environ['PKG_VAR']\n")
         self._write(".env", "PKG_VAR=1\n")
-        res = zunenv.run_cli(["check", self.tmp, "--json"])
+        res = zhiyienv.run_cli(["check", self.tmp, "--json"])
         self.assertEqual(res["exit_code"], 0)
         rep = json.loads(res["stdout"])
         self.assertEqual(rep["summary"]["aligned"], 1)
 
         out = io.StringIO()
         with redirect_stdout(out):
-            self.assertEqual(zunenv.main(["--help"]), 0)
+            self.assertEqual(zhiyienv.main(["--help"]), 0)
         self.assertIn("Usage:", out.getvalue())
 
         out_v = io.StringIO()
         with redirect_stdout(out_v):
-            self.assertEqual(zunenv.main(["--version"]), 0)
-        self.assertEqual(out_v.getvalue().strip(), f"zunenv {zunenv.__version__}")
+            self.assertEqual(zhiyienv.main(["--version"]), 0)
+        self.assertEqual(out_v.getvalue().strip(), f"zhiyienv {zhiyienv.__version__}")
 
         err = io.StringIO()
         with redirect_stderr(err):
-            self.assertEqual(zunenv.main([]), 2)
+            self.assertEqual(zhiyienv.main([]), 2)
         self.assertIn("Usage:", err.getvalue())
 
     def test_compose_passthrough_third_party_undecided_list_and_mode(self):
@@ -307,8 +307,8 @@ class ZunenvE2ETest(unittest.TestCase):
         self.assertEqual(v_cli[("app_runtime", "OPT_TIMEOUT")], "aligned")
         self.assertEqual(v_cli[("app_runtime", "REQ_SECRET")], "missing_declaration")
 
-        # zunenv.toml mode = "library"
-        self._write("zunenv.toml", '[zunenv]\nmode = "library"\n')
+        # zhiyienv.toml mode = "library"
+        self._write("zhiyienv.toml", '[zhiyienv]\nmode = "library"\n')
         rep_lib = json.loads(cli.run_cli(["check", self.tmp, "--json"])["stdout"])
         v_lib = {(x["boundary"], x["var"]): x["verdict"] for x in rep_lib["verdicts"]}
         self.assertEqual(rep_lib["mode"], "library")
@@ -325,7 +325,7 @@ class ZunenvE2ETest(unittest.TestCase):
 
         # 2. Python getattr(os, "getenv") -> undecided; getattr(os, "O_BINARY", 0) -> clean
         shutil.rmtree(self.tmp)
-        self.tmp = tempfile.mkdtemp(prefix="zunenv_ci_")
+        self.tmp = tempfile.mkdtemp(prefix="zhiyienv_ci_")
         self._write("b.py", "import os\nx = getattr(os, 'O_BINARY', 0)\n")
         rep_clean = json.loads(cli.run_cli(["check", self.tmp, "--json"])["stdout"])
         self.assertEqual(rep_clean["exit_code"], 0)
@@ -336,7 +336,7 @@ class ZunenvE2ETest(unittest.TestCase):
 
         # 3. JS indirect alias const env = process.env -> undecided; spread { ...process.env } -> clean
         shutil.rmtree(self.tmp)
-        self.tmp = tempfile.mkdtemp(prefix="zunenv_ci_")
+        self.tmp = tempfile.mkdtemp(prefix="zhiyienv_ci_")
         self._write("s.js", "const e = { ...process.env, CHILD: '1' };\n")
         rep_sp = json.loads(cli.run_cli(["check", self.tmp, "--json"])["stdout"])
         self.assertEqual(rep_sp["exit_code"], 0)
@@ -347,7 +347,7 @@ class ZunenvE2ETest(unittest.TestCase):
 
         # 4. Unsupported shell script alone must fail closed (exit 1)
         shutil.rmtree(self.tmp)
-        self.tmp = tempfile.mkdtemp(prefix="zunenv_ci_")
+        self.tmp = tempfile.mkdtemp(prefix="zhiyienv_ci_")
         self._write("deploy.sh", '#!/bin/sh\necho "$APP_TOKEN"\n')
         rep_sh = json.loads(cli.run_cli(["check", self.tmp, "--json"])["stdout"])
         self.assertEqual(rep_sh["coverage"]["unsupported_count"], 1)

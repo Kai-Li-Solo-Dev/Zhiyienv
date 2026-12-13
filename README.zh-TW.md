@@ -1,4 +1,7 @@
-# Zunenv
+# Zhiyienv
+
+> Zhiyi（執藝）— 出自《左傳·襄公十四年》：「工執藝事以諫」
+> "Craftspeople hold fast to their craft to keep things in check."
 
 [English](README.md) | 繁體中文
 
@@ -9,19 +12,19 @@
 ## 安裝
 
 ```bash
-pip install zunenv
+pip install zhiyienv
 # 或免安裝直接執行：
-uvx zunenv check .
+uvx zhiyienv check .
 ```
 
 ## 用法
 
 ```bash
-zunenv check .                      # 文字輸出（含 file:line 與盲點明細）
-zunenv check . --mode cli           # CLI / 套件庫模式（放行有預設值的選用變數）
-zunenv check . --json               # 結構化 JSON，適合 CI 與 AI Agent
-zunenv decide . app_runtime::MY_VAR --status accepted --reason "由 k8s 注入"
-zunenv clear . app_runtime::MY_VAR
+zhiyienv check .                      # 文字輸出（含 file:line 與盲點明細）
+zhiyienv check . --mode cli           # CLI / 套件庫模式（放行有預設值的選用變數）
+zhiyienv check . --json               # 結構化 JSON，適合 CI 與 AI Agent
+zhiyienv decide . app_runtime::MY_VAR --status accepted --reason "由 k8s 注入"
+zhiyienv clear . app_runtime::MY_VAR
 ```
 
 ## 檢查範圍
@@ -37,22 +40,22 @@ zunenv clear . app_runtime::MY_VAR
 
 ### 尚未支援
 
-以下情況目前不在 Zunenv 的理解範圍內。它們都不會被誤判成「乾淨」，而是以 `undecided` 或檢查結果的形式列出，交給你檢視並用 `decide` 處理。之後可能會陸續支援。
+以下情況目前不在 Zhiyienv 的理解範圍內。它們都不會被誤判成「乾淨」，而是以 `undecided` 或檢查結果的形式列出，交給你檢視並用 `decide` 處理。之後可能會陸續支援。
 
 | 情況 | 例子 | 你會看到 |
 |---|---|---|
 | 一次讀取整個環境的設定函式庫 | `envalid` 的 `cleanEnv(process.env, { ... })` | 該呼叫處有一筆 `indirect_js_env` 盲點；它讀取的每個變數都會列為 `undecided`，需要各自 `decide`。 |
 | Compose 的 `${VAR}` 代換被算成讀取 `.env` | `.env`：`DB_PASS=...`<br>`compose.yml`：`POSTGRES_PASSWORD=${DB_PASS}` | `.env` 裡的 `DB_PASS` 會被回報為宣告了但沒人讀取。 |
-| 比執行 Zunenv 的 Python 版本更新的語法 | 用 Python 3.13 掃描含有 `except A, B:`（3.14 語法）的檔案 | 該檔案會有一筆 `python_syntax_error` 盲點；不同 Python 版本的結果可能不同。 |
+| 比執行 Zhiyienv 的 Python 版本更新的語法 | 用 Python 3.13 掃描含有 `except A, B:`（3.14 語法）的檔案 | 該檔案會有一筆 `python_syntax_error` 盲點；不同 Python 版本的結果可能不同。 |
 | 備份並還原整個環境 | 測試中的 `os.environ.copy()`、`os.environ.clear()`、`os.environ.update(saved)` | 每個呼叫各有一筆 `unresolved_os.environ.*` 盲點。 |
-| Shell、Terraform、Go 檔案 | `.sh`、`.zsh`、`.tf`、`.go` | 每個檔案一筆 `unsupported_*` 盲點；可以 `decide`，或在 `zunenv.toml` 排除。 |
+| Shell、Terraform、Go 檔案 | `.sh`、`.zsh`、`.tf`、`.go` | 每個檔案一筆 `unsupported_*` 盲點；可以 `decide`，或在 `zhiyienv.toml` 排除。 |
 
 已知限制：盲點 ID 依檔案內動態查找的出現順序編號。在既有的動態查找前面新增一處，會讓它們重新編號，原本的決定會顯示為 `stale`，需要再確認一次。
 
-## 設定檔（`zunenv.toml`）
+## 設定檔（`zhiyienv.toml`）
 
 ```toml
-[zunenv]
+[zhiyienv]
 mode = "service" # "service"（預設）| "cli" | "library"
 exclude_dirs = ["tmp", "examples"]
 extra_external = ["MY_HOST_VAR"]
@@ -63,7 +66,7 @@ extra_external = ["MY_HOST_VAR"]
 <!-- @link: pyproject.toml -->
 ```yaml
 - uses: actions/checkout@v4
-- uses: Kai-Li-Solo-Dev/Zunenv@v0.3.1
+- uses: Kai-Li-Solo-Dev/Zhiyienv@v0.3.1
   with:
     path: .
     # mode: service # 選填：service | cli | library
@@ -85,8 +88,8 @@ extra_external = ["MY_HOST_VAR"]
 
 - **Fixed Core（`model.py`、`rules_default.py`、`core_reconcile.py`）** — MECE 判定、跨邊界與預設值衝突規則、fail-closed 退出碼、指紋驗證的人類決策紀錄與基準比對。
 - **Readers（`reader_python.py`、`reader_js_ts.py`、`reader_rust.py`、`reader_config.py`）** — 零 I/O 靜態抽取器，涵蓋 Python AST、JS/TS、Rust、`.env`、`Dockerfile`、`compose*.yml` 與 GitHub Actions。
-- **Store & CLI（`store.py`、`cli.py`、`zunenv/__init__.py`）** — 決定性檔案走訪、設定與決策存取、文字／JSON 報表與隔離的 PyPI 套件入口。
+- **Store & CLI（`store.py`、`cli.py`、`zhiyienv/__init__.py`）** — 決定性檔案走訪、設定與決策存取、文字／JSON 報表與隔離的 PyPI 套件入口。
 
 ## 授權條款
 
-Apache-2.0 — 詳見 [LICENSE](LICENSE)。使用 [Zunft](https://github.com/Kai-Li-Solo-Dev/Zunft) 建置。
+Apache-2.0 — 詳見 [LICENSE](LICENSE)。使用 [Zhiyi](https://github.com/Kai-Li-Solo-Dev/Zhiyi) 建置。

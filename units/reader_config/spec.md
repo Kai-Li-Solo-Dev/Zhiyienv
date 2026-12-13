@@ -1,7 +1,7 @@
 # reader_config Specification
 
 ## Goal
-Pure configuration & deployment file reader for `zunenv` (zero I/O, zero LLM, Python stdlib `re` + `model` + `rules_default`). Parses `.env*`, `Dockerfile*`, `compose*.yml`, and `.github/workflows/*.yml`, emitting normalized `Fact`s, `Undecided`s (unknown service owners), and `partial_parse` entries (for unsupported YAML features such as anchors `&` / aliases `*` / merge keys `<<:`).
+Pure configuration & deployment file reader for `zhiyienv` (zero I/O, zero LLM, Python stdlib `re` + `model` + `rules_default`). Parses `.env*`, `Dockerfile*`, `compose*.yml`, and `.github/workflows/*.yml`, emitting normalized `Fact`s, `Undecided`s (unknown service owners), and `partial_parse` entries (for unsupported YAML features such as anchors `&` / aliases `*` / merge keys `<<:`).
 
 ## Requirements
 1. **`.env*` reader (`scan_env_file`)**:

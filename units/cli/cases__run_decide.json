@@ -21,7 +21,7 @@
    },
    "預期": {
     "exit_code": 0,
-    "stdout": "zunenv: decided app_runtime::DB_URL as accepted\n",
+    "stdout": "zhiyienv: decided app_runtime::DB_URL as accepted\n",
     "stderr": ""
    }
   },

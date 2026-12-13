@@ -1,7 +1,7 @@
 # core_reconcile Specification
 
 ## Goal
-Pure fixed-core reconciliation engine for `zunenv` (zero I/O, zero LLM, Python stdlib + `model` only). Never hardcodes project-specific boundary lists, OS built-in tables, or third-party image lists. Enforces all fixed core guarantees: total MECE verdicts, proven-clean only, evidence on every non-aligned verdict, blind-spot degradation to `undecided`, human `Decision` overlay with fingerprint staleness, CI exit-code computation, and baseline inventory diffing.
+Pure fixed-core reconciliation engine for `zhiyienv` (zero I/O, zero LLM, Python stdlib + `model` only). Never hardcodes project-specific boundary lists, OS built-in tables, or third-party image lists. Enforces all fixed core guarantees: total MECE verdicts, proven-clean only, evidence on every non-aligned verdict, blind-spot degradation to `undecided`, human `Decision` overlay with fingerprint staleness, CI exit-code computation, and baseline inventory diffing.
 
 ## Requirements
 1. **Verdict fingerprint helper (`verdict_fingerprint`)**:

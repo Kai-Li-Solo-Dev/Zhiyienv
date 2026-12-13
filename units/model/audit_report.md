@@ -19,5 +19,5 @@ REQ-8: PASS - `make_coverage` and `make_provenance` normalization, sorting/dedup
 VERDICT: PASS
 
 ---
-Next: `zunft build-unit /home/kai/products/zunenv/units/model`
+Next: `zhiyi build-unit /home/kai/products/zhiyienv/units/model`
 [MAINTAINER CHECK]: NEVER hand-write unit core code — run `build-unit` so the blind Code Builder + AST simplicity gate prove every function.

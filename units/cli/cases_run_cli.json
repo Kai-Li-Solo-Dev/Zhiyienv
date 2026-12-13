@@ -173,7 +173,7 @@
    ],
    "預期": {
     "exit_code": 0,
-    "stdout": "zunenv: cleared f1\n",
+    "stdout": "zhiyienv: cleared f1\n",
     "stderr": ""
    },
    "先有的檔": {

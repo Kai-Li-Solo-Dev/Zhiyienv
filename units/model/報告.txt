@@ -1,9 +1,9 @@
-py report (/home/kai/products/zunenv/units/model)
-== 1. The owner's words and requirements (/home/kai/products/zunenv/units/model/spec.md, whole file) ==
+py report (/home/kai/products/zhiyienv/units/model)
+== 1. The owner's words and requirements (/home/kai/products/zhiyienv/units/model/spec.md, whole file) ==
 # model Specification
 
 ## Goal
-Pure fixed-core data contract unit for `zunenv` (zero I/O, zero LLM, Python stdlib only). Defines the core immutable invariants and strictly validated Fail-Closed constructors for `Fact`, `Undecided`, `Verdict`, `Decision`, `Coverage`, and `Provenance` dicts, plus `is_valid_env_name`, `norm_fingerprint`, and quote-aware `.env` / `${VAR}` parsing helpers. Contains **zero** hardcoded project-specific boundary enums, built-in env lists, or third-party image tables (those belong to swappable rule-set modules).
+Pure fixed-core data contract unit for `zhiyienv` (zero I/O, zero LLM, Python stdlib only). Defines the core immutable invariants and strictly validated Fail-Closed constructors for `Fact`, `Undecided`, `Verdict`, `Decision`, `Coverage`, and `Provenance` dicts, plus `is_valid_env_name`, `norm_fingerprint`, and quote-aware `.env` / `${VAR}` parsing helpers. Contains **zero** hardcoded project-specific boundary enums, built-in env lists, or third-party image tables (those belong to swappable rule-set modules).
 
 ## Requirements
 1. **Core Constants, Name Validation & Fingerprinting (`ROLES`, `VERDICTS`, `DECISION_STATUSES`, `is_valid_env_name`, `norm_fingerprint`, `is_valid_fingerprint`)**:
@@ -94,7 +94,7 @@ Pure fixed-core data contract unit for `zunenv` (zero I/O, zero LLM, Python stdl
 - Pure logic only: no disk I/O, no subprocess, no network calls.
 - Only Python standard library (`hashlib`, `re`).
 - Zero hardcoded boundary taxonomies, OS built-in env lists, toolchain prefixes, or third-party container tables — those live exclusively in swappable rule-set units (`rules_default`).
-== 2. Each function (sent to the local AI; /home/kai/products/zunenv/units/model/場.jsonl) ==
+== 2. Each function (sent to the local AI; /home/kai/products/zhiyienv/units/model/場.jsonl) ==
 函式清單 (function list, recorded 2026-12-12 00:35, 29 functions): require, is_nonempty_str, is_line_number, is_optional_bool, is_optional_str, is_optional_nonempty_str, is_dict_list, is_str_map, normalize_str_list, check_records, is_valid_env_name, is_valid_fingerprint, norm_fingerprint, count_preceding_backslashes, find_closing_quote, comment_scan_start, split_inline_comment, find_matching_brace, read_substitution_at, collect_vars, extract_substitution_vars, validate_fact_fields, make_fact, make_undecided, validate_verdict_fields, make_verdict, make_decision, make_coverage, make_provenance | not sent yet: none
 
 -- require: sent 1 times, the last one below (j1-require-1212-003555-1) --
@@ -103,56 +103,56 @@ def require(cond, message):
     if not cond:
         raise ValueError(message)
     return None
-/usr/bin/python3: Error while finding module specification for 'zunft.metrics.complexity' (ModuleNotFoundError: No module named 'zunft')
+/usr/bin/python3: Error while finding module specification for 'zhiyi.metrics.complexity' (ModuleNotFoundError: No module named 'zhiyi')
 
 -- is_nonempty_str: sent 1 times, the last one below (j1-is_nonempty_str-1212-003557-1) --
 第幾：1｜def："is_nonempty_str"｜標籤："j1-is_nonempty_str-1212-003557-1"｜狀態："全過"｜假例子："10/10"｜最好："10/10"｜輪：1｜秒：2｜花費美元：0.0003｜停：""
 def is_nonempty_str(value):
     return isinstance(value, str) and value.strip() != ""
-/usr/bin/python3: Error while finding module specification for 'zunft.metrics.complexity' (ModuleNotFoundError: No module named 'zunft')
+/usr/bin/python3: Error while finding module specification for 'zhiyi.metrics.complexity' (ModuleNotFoundError: No module named 'zhiyi')
 
 -- is_line_number: sent 1 times, the last one below (j1-is_line_number-1212-003559-1) --
 第幾：1｜def："is_line_number"｜標籤："j1-is_line_number-1212-003559-1"｜狀態："全過"｜假例子："9/9"｜最好："9/9"｜輪：1｜秒：1｜花費美元：0.0003｜停：""
 def is_line_number(value):
     return isinstance(value, int) and not isinstance(value, bool) and value >= 1
-/usr/bin/python3: Error while finding module specification for 'zunft.metrics.complexity' (ModuleNotFoundError: No module named 'zunft')
+/usr/bin/python3: Error while finding module specification for 'zhiyi.metrics.complexity' (ModuleNotFoundError: No module named 'zhiyi')
 
 -- is_optional_bool: sent 1 times, the last one below (j1-is_optional_bool-1212-003601-1) --
 第幾：1｜def："is_optional_bool"｜標籤："j1-is_optional_bool-1212-003601-1"｜狀態："全過"｜假例子："9/9"｜最好："9/9"｜輪：1｜秒：1｜花費美元：0.0003｜停：""
 def is_optional_bool(value):
     return value is None or isinstance(value, bool)
-/usr/bin/python3: Error while finding module specification for 'zunft.metrics.complexity' (ModuleNotFoundError: No module named 'zunft')
+/usr/bin/python3: Error while finding module specification for 'zhiyi.metrics.complexity' (ModuleNotFoundError: No module named 'zhiyi')
 
 -- is_optional_str: sent 1 times, the last one below (j1-is_optional_str-1212-003603-1) --
 第幾：1｜def："is_optional_str"｜標籤："j1-is_optional_str-1212-003603-1"｜狀態："全過"｜假例子："9/9"｜最好："9/9"｜輪：1｜秒：1｜花費美元：0.0002｜停：""
 def is_optional_str(value):
     return value is None or isinstance(value, str)
-/usr/bin/python3: Error while finding module specification for 'zunft.metrics.complexity' (ModuleNotFoundError: No module named 'zunft')
+/usr/bin/python3: Error while finding module specification for 'zhiyi.metrics.complexity' (ModuleNotFoundError: No module named 'zhiyi')
 
 -- is_optional_nonempty_str: sent 1 times, the last one below (j1-is_optional_nonempty_str-1212-003604-1) --
 第幾：1｜def："is_optional_nonempty_str"｜標籤："j1-is_optional_nonempty_str-1212-003604-1"｜狀態："全過"｜假例子："9/9"｜最好："9/9"｜輪：1｜秒：1｜花費美元：0.0003｜停：""
 def is_optional_nonempty_str(value):
     return value is None or is_nonempty_str(value)
-/usr/bin/python3: Error while finding module specification for 'zunft.metrics.complexity' (ModuleNotFoundError: No module named 'zunft')
+/usr/bin/python3: Error while finding module specification for 'zhiyi.metrics.complexity' (ModuleNotFoundError: No module named 'zhiyi')
 
 -- is_dict_list: sent 1 times, the last one below (j1-is_dict_list-1212-003606-1) --
 第幾：1｜def："is_dict_list"｜標籤："j1-is_dict_list-1212-003606-1"｜狀態："全過"｜假例子："11/11"｜最好："11/11"｜輪：1｜秒：1｜花費美元：0.0003｜停：""
 def is_dict_list(value):
     return isinstance(value, list) and all(isinstance(item, dict) for item in value)
-/usr/bin/python3: Error while finding module specification for 'zunft.metrics.complexity' (ModuleNotFoundError: No module named 'zunft')
+/usr/bin/python3: Error while finding module specification for 'zhiyi.metrics.complexity' (ModuleNotFoundError: No module named 'zhiyi')
 
 -- is_str_map: sent 1 times, the last one below (j1-is_str_map-1212-003607-1) --
 第幾：1｜def："is_str_map"｜標籤："j1-is_str_map-1212-003607-1"｜狀態："全過"｜假例子："13/13"｜最好："13/13"｜輪：1｜秒：1｜花費美元：0.0003｜停：""
 def is_str_map(value):
     return isinstance(value, dict) and all(is_nonempty_str(k) and is_nonempty_str(v) for k, v in value.items())
-/usr/bin/python3: Error while finding module specification for 'zunft.metrics.complexity' (ModuleNotFoundError: No module named 'zunft')
+/usr/bin/python3: Error while finding module specification for 'zhiyi.metrics.complexity' (ModuleNotFoundError: No module named 'zhiyi')
 
 -- normalize_str_list: sent 1 times, the last one below (j1-normalize_str_list-1212-003609-1) --
 第幾：1｜def："normalize_str_list"｜標籤："j1-normalize_str_list-1212-003609-1"｜狀態："全過"｜假例子："15/15"｜最好："15/15"｜輪：1｜秒：1｜花費美元：0.0004｜停：""
 def normalize_str_list(values, field):
     require(isinstance(values, list) and all(is_nonempty_str(v) for v in values), f"invalid {field}")
     return sorted(set(values))
-/usr/bin/python3: Error while finding module specification for 'zunft.metrics.complexity' (ModuleNotFoundError: No module named 'zunft')
+/usr/bin/python3: Error while finding module specification for 'zhiyi.metrics.complexity' (ModuleNotFoundError: No module named 'zhiyi')
 
 -- check_records: sent 1 times, the last one below (j1-check_records-1212-003610-1) --
 第幾：1｜def："check_records"｜標籤："j1-check_records-1212-003610-1"｜狀態："全過"｜假例子："16/16"｜最好："16/16"｜輪：1｜秒：1｜花費美元：0.0004｜停：""
@@ -164,19 +164,19 @@ def check_records(records, keys, field):
             f"invalid {field}",
         )
     return list(records)
-/usr/bin/python3: Error while finding module specification for 'zunft.metrics.complexity' (ModuleNotFoundError: No module named 'zunft')
+/usr/bin/python3: Error while finding module specification for 'zhiyi.metrics.complexity' (ModuleNotFoundError: No module named 'zhiyi')
 
 -- is_valid_env_name: sent 1 times, the last one below (j1-is_valid_env_name-1212-003612-1) --
 第幾：1｜def："is_valid_env_name"｜標籤："j1-is_valid_env_name-1212-003612-1"｜狀態："全過"｜假例子："17/17"｜最好："17/17"｜輪：1｜秒：1｜花費美元：0.0003｜停：""
 def is_valid_env_name(name):
     return isinstance(name, str) and ENV_NAME_RE.fullmatch(name) is not None
-/usr/bin/python3: Error while finding module specification for 'zunft.metrics.complexity' (ModuleNotFoundError: No module named 'zunft')
+/usr/bin/python3: Error while finding module specification for 'zhiyi.metrics.complexity' (ModuleNotFoundError: No module named 'zhiyi')
 
 -- is_valid_fingerprint: sent 1 times, the last one below (j1-is_valid_fingerprint-1212-003614-1) --
 第幾：1｜def："is_valid_fingerprint"｜標籤："j1-is_valid_fingerprint-1212-003614-1"｜狀態："全過"｜假例子："13/13"｜最好："13/13"｜輪：1｜秒：1｜花費美元：0.0002｜停：""
 def is_valid_fingerprint(value):
     return isinstance(value, str) and FINGERPRINT_RE.fullmatch(value) is not None
-/usr/bin/python3: Error while finding module specification for 'zunft.metrics.complexity' (ModuleNotFoundError: No module named 'zunft')
+/usr/bin/python3: Error while finding module specification for 'zhiyi.metrics.complexity' (ModuleNotFoundError: No module named 'zhiyi')
 
 -- norm_fingerprint: sent 1 times, the last one below (j1-norm_fingerprint-1212-003615-1) --
 第幾：1｜def："norm_fingerprint"｜標籤："j1-norm_fingerprint-1212-003615-1"｜狀態："全過"｜假例子："13/13"｜最好："13/13"｜輪：1｜秒：1｜花費美元：0.0003｜停：""
@@ -184,7 +184,7 @@ def norm_fingerprint(text):
     require(isinstance(text, str), "text must be str")
     collapsed = " ".join(text.split())
     return hashlib.sha256(collapsed.encode("utf-8")).hexdigest()[:12]
-/usr/bin/python3: Error while finding module specification for 'zunft.metrics.complexity' (ModuleNotFoundError: No module named 'zunft')
+/usr/bin/python3: Error while finding module specification for 'zhiyi.metrics.complexity' (ModuleNotFoundError: No module named 'zhiyi')
 
 -- count_preceding_backslashes: sent 1 times, the last one below (j1-count_preceding_backslashes-1212-003617-1) --
 第幾：1｜def："count_preceding_backslashes"｜標籤："j1-count_preceding_backslashes-1212-003617-1"｜狀態："全過"｜假例子："10/10"｜最好："10/10"｜輪：1｜秒：2｜花費美元：0.0004｜停：""
@@ -195,7 +195,7 @@ def count_preceding_backslashes(text, idx):
         n += 1
         j -= 1
     return n
-/usr/bin/python3: Error while finding module specification for 'zunft.metrics.complexity' (ModuleNotFoundError: No module named 'zunft')
+/usr/bin/python3: Error while finding module specification for 'zhiyi.metrics.complexity' (ModuleNotFoundError: No module named 'zhiyi')
 
 -- find_closing_quote: sent 1 times, the last one below (j1-find_closing_quote-1212-003619-1) --
 第幾：1｜def："find_closing_quote"｜標籤："j1-find_closing_quote-1212-003619-1"｜狀態："全過"｜假例子："11/11"｜最好："11/11"｜輪：1｜秒：1｜花費美元：0.0004｜停：""
@@ -204,7 +204,7 @@ def find_closing_quote(value, quote, start):
         if value[j] == quote and count_preceding_backslashes(value, j) % 2 == 0:
             return j
     return -1
-/usr/bin/python3: Error while finding module specification for 'zunft.metrics.complexity' (ModuleNotFoundError: No module named 'zunft')
+/usr/bin/python3: Error while finding module specification for 'zhiyi.metrics.complexity' (ModuleNotFoundError: No module named 'zhiyi')
 
 -- comment_scan_start: sent 1 times, the last one below (j1-comment_scan_start-1212-003621-1) --
 第幾：1｜def："comment_scan_start"｜標籤："j1-comment_scan_start-1212-003621-1"｜狀態："全過"｜假例子："11/11"｜最好："11/11"｜輪：1｜秒：4｜花費美元：0.0011｜停：""
@@ -216,7 +216,7 @@ def comment_scan_start(value):
             return -1
         return close + 1
     return 0
-/usr/bin/python3: Error while finding module specification for 'zunft.metrics.complexity' (ModuleNotFoundError: No module named 'zunft')
+/usr/bin/python3: Error while finding module specification for 'zhiyi.metrics.complexity' (ModuleNotFoundError: No module named 'zhiyi')
 
 -- split_inline_comment: sent 1 times, the last one below (j1-split_inline_comment-1212-003625-1) --
 第幾：1｜def："split_inline_comment"｜標籤："j1-split_inline_comment-1212-003625-1"｜狀態："全過"｜假例子："22/22"｜最好："22/22"｜輪：1｜秒：2｜花費美元：0.0006｜停：""
@@ -229,7 +229,7 @@ def split_inline_comment(value):
         if value[idx] == "#" and value[idx - 1].isspace() and count_preceding_backslashes(value, idx) % 2 == 0:
             return (value[:idx].rstrip(), value[idx:])
     return (value, None)
-/usr/bin/python3: Error while finding module specification for 'zunft.metrics.complexity' (ModuleNotFoundError: No module named 'zunft')
+/usr/bin/python3: Error while finding module specification for 'zhiyi.metrics.complexity' (ModuleNotFoundError: No module named 'zhiyi')
 
 -- find_matching_brace: sent 1 times, the last one below (j1-find_matching_brace-1212-003628-1) --
 第幾：1｜def："find_matching_brace"｜標籤："j1-find_matching_brace-1212-003628-1"｜狀態："全過"｜假例子："10/10"｜最好："10/10"｜輪：1｜秒：1｜花費美元：0.0003｜停：""
@@ -243,7 +243,7 @@ def find_matching_brace(text, open_idx):
             if depth == 0:
                 return j
     return -1
-/usr/bin/python3: Error while finding module specification for 'zunft.metrics.complexity' (ModuleNotFoundError: No module named 'zunft')
+/usr/bin/python3: Error while finding module specification for 'zhiyi.metrics.complexity' (ModuleNotFoundError: No module named 'zhiyi')
 
 -- read_substitution_at: sent 1 times, the last one below (j1-read_substitution_at-1212-003629-1) --
 第幾：1｜def："read_substitution_at"｜標籤："j1-read_substitution_at-1212-003629-1"｜狀態："全過"｜假例子："11/11"｜最好："11/11"｜輪：1｜秒：2｜花費美元：0.0006｜停：""
@@ -257,7 +257,7 @@ def read_substitution_at(text, i):
     m = NAME_PREFIX_RE.match(text, i + 1)
     name = m.group(0) if m else ""
     return (name, i + 1 + len(name))
-/usr/bin/python3: Error while finding module specification for 'zunft.metrics.complexity' (ModuleNotFoundError: No module named 'zunft')
+/usr/bin/python3: Error while finding module specification for 'zhiyi.metrics.complexity' (ModuleNotFoundError: No module named 'zhiyi')
 
 -- collect_vars: sent 1 times, the last one below (j1-collect_vars-1212-003632-1) --
 第幾：1｜def："collect_vars"｜標籤："j1-collect_vars-1212-003632-1"｜狀態："全過"｜假例子："13/13"｜最好："13/13"｜輪：1｜秒：1｜花費美元：0.0004｜停：""
@@ -272,7 +272,7 @@ def collect_vars(text):
         if name:
             names.append(name)
     return names
-/usr/bin/python3: Error while finding module specification for 'zunft.metrics.complexity' (ModuleNotFoundError: No module named 'zunft')
+/usr/bin/python3: Error while finding module specification for 'zhiyi.metrics.complexity' (ModuleNotFoundError: No module named 'zhiyi')
 
 -- extract_substitution_vars: sent 1 times, the last one below (j1-extract_substitution_vars-1212-003634-1) --
 第幾：1｜def："extract_substitution_vars"｜標籤："j1-extract_substitution_vars-1212-003634-1"｜狀態："全過"｜假例子："25/25"｜最好："25/25"｜輪：1｜秒：1｜花費美元：0.0006｜停：""
@@ -283,7 +283,7 @@ def extract_substitution_vars(value):
         return []
     names = collect_vars(s)
     return list(dict.fromkeys(n for n in names if is_valid_env_name(n)))
-/usr/bin/python3: Error while finding module specification for 'zunft.metrics.complexity' (ModuleNotFoundError: No module named 'zunft')
+/usr/bin/python3: Error while finding module specification for 'zhiyi.metrics.complexity' (ModuleNotFoundError: No module named 'zhiyi')
 
 -- validate_fact_fields: sent 1 times, the last one below (j1-validate_fact_fields-1212-003636-1) --
 第幾：1｜def："validate_fact_fields"｜標籤："j1-validate_fact_fields-1212-003636-1"｜狀態："全過"｜假例子："50/50"｜最好："50/50"｜輪：1｜秒：1｜花費美元：0.0009｜停：""
@@ -301,7 +301,7 @@ def validate_fact_fields(var, boundary, role, file, line, snippet, required, def
     require(isinstance(is_override, bool), "invalid is_override")
     require(not (role == "write" and required is not None), "write fact cannot set required")
     return None
-/usr/bin/python3: Error while finding module specification for 'zunft.metrics.complexity' (ModuleNotFoundError: No module named 'zunft')
+/usr/bin/python3: Error while finding module specification for 'zhiyi.metrics.complexity' (ModuleNotFoundError: No module named 'zhiyi')
 
 -- make_fact: sent 1 times, the last one below (j1-make_fact-1212-003637-1) --
 第幾：1｜def："make_fact"｜標籤："j1-make_fact-1212-003637-1"｜狀態："全過"｜假例子："22/22"｜最好："22/22"｜輪：1｜秒：1｜花費美元：0.001｜停：""
@@ -321,7 +321,7 @@ def make_fact(var, boundary, role, file, line, snippet, required=None, default=N
         "is_override": is_override,
         "source_rule": source_rule,
     }
-/usr/bin/python3: Error while finding module specification for 'zunft.metrics.complexity' (ModuleNotFoundError: No module named 'zunft')
+/usr/bin/python3: Error while finding module specification for 'zhiyi.metrics.complexity' (ModuleNotFoundError: No module named 'zhiyi')
 
 -- make_undecided: sent 1 times, the last one below (j1-make_undecided-1212-003639-1) --
 第幾：1｜def："make_undecided"｜標籤："j1-make_undecided-1212-003639-1"｜狀態："全過"｜假例子："17/17"｜最好："17/17"｜輪：1｜秒：1｜花費美元：0.0007｜停：""
@@ -341,7 +341,7 @@ def make_undecided(kind, boundary, file, line, snippet, reason=""):
         "fingerprint": norm_fingerprint(snippet),
         "reason": reason,
     }
-/usr/bin/python3: Error while finding module specification for 'zunft.metrics.complexity' (ModuleNotFoundError: No module named 'zunft')
+/usr/bin/python3: Error while finding module specification for 'zhiyi.metrics.complexity' (ModuleNotFoundError: No module named 'zhiyi')
 
 -- validate_verdict_fields: sent 1 times, the last one below (j1-validate_verdict_fields-1212-003641-1) --
 第幾：1｜def："validate_verdict_fields"｜標籤："j1-validate_verdict_fields-1212-003641-1"｜狀態："全過"｜假例子："15/15"｜最好："15/15"｜輪：1｜秒：2｜花費美元：0.0009｜停：""
@@ -356,7 +356,7 @@ def validate_verdict_fields(var, boundary, verdict, evidence, rule_id, detail, r
     require(decision is None or isinstance(decision, dict), "invalid decision")
     require(verdict == "aligned" or len(evidence) > 0, "non-aligned verdict needs evidence")
     return None
-/usr/bin/python3: Error while finding module specification for 'zunft.metrics.complexity' (ModuleNotFoundError: No module named 'zunft')
+/usr/bin/python3: Error while finding module specification for 'zhiyi.metrics.complexity' (ModuleNotFoundError: No module named 'zhiyi')
 
 -- make_verdict: sent 1 times, the last one below (j1-make_verdict-1212-003644-1) --
 第幾：1｜def："make_verdict"｜標籤："j1-make_verdict-1212-003644-1"｜狀態："全過"｜假例子："14/14"｜最好："14/14"｜輪：1｜秒：1｜花費美元：0.0007｜停：""
@@ -374,7 +374,7 @@ def make_verdict(var, boundary, verdict, evidence, rule_id, detail="", required=
         "required": required,
         "decision": decision,
     }
-/usr/bin/python3: Error while finding module specification for 'zunft.metrics.complexity' (ModuleNotFoundError: No module named 'zunft')
+/usr/bin/python3: Error while finding module specification for 'zhiyi.metrics.complexity' (ModuleNotFoundError: No module named 'zhiyi')
 
 -- make_decision: sent 1 times, the last one below (j1-make_decision-1212-003646-1) --
 第幾：1｜def："make_decision"｜標籤："j1-make_decision-1212-003646-1"｜狀態："全過"｜假例子："14/14"｜最好："14/14"｜輪：1｜秒：3｜花費美元：0.001｜停：""
@@ -396,7 +396,7 @@ def make_decision(finding_id, fingerprint, status, reason, target_boundary=None)
         "reason": reason.strip(),
         "target_boundary": tb,
     }
-/usr/bin/python3: Error while finding module specification for 'zunft.metrics.complexity' (ModuleNotFoundError: No module named 'zunft')
+/usr/bin/python3: Error while finding module specification for 'zhiyi.metrics.complexity' (ModuleNotFoundError: No module named 'zhiyi')
 
 -- make_coverage: sent 1 times, the last one below (j1-make_coverage-1212-003650-1) --
 第幾：1｜def："make_coverage"｜標籤："j1-make_coverage-1212-003650-1"｜狀態："全過"｜假例子："13/13"｜最好："13/13"｜輪：1｜秒：1｜花費美元：0.0009｜停：""
@@ -420,7 +420,7 @@ def make_coverage(scanned, excluded, unsupported, partial_parse, unreadable, und
         "partial_parse": pp,
         "unreadable": ur,
     }
-/usr/bin/python3: Error while finding module specification for 'zunft.metrics.complexity' (ModuleNotFoundError: No module named 'zunft')
+/usr/bin/python3: Error while finding module specification for 'zhiyi.metrics.complexity' (ModuleNotFoundError: No module named 'zhiyi')
 
 -- make_provenance: sent 1 times, the last one below (j1-make_provenance-1212-003652-1) --
 第幾：1｜def："make_provenance"｜標籤："j1-make_provenance-1212-003652-1"｜狀態："全過"｜假例子："14/14"｜最好："14/14"｜輪：1｜秒：1｜花費美元：0.0006｜停：""
@@ -433,7 +433,7 @@ def make_provenance(tool_version, rule_sets, readers):
         "rule_sets": dict(sorted(rule_sets.items())),
         "readers": r,
     }
-/usr/bin/python3: Error while finding module specification for 'zunft.metrics.complexity' (ModuleNotFoundError: No module named 'zunft')
+/usr/bin/python3: Error while finding module specification for 'zhiyi.metrics.complexity' (ModuleNotFoundError: No module named 'zhiyi')
 
 == 3. The whole file (each function's last code above, joined in the order first sent) ==
 def require(cond, message):

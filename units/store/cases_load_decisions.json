@@ -21,7 +21,7 @@
    ],
    "預期": [],
    "先有的檔": {
-    "r_empty/zunenv.decisions.json": "[]"
+    "r_empty/zhiyienv.decisions.json": "[]"
    }
   },
   {
@@ -36,7 +36,7 @@
     "丟出": "ValueError"
    },
    "先有的檔": {
-    "r_not_list/zunenv.decisions.json": "{}"
+    "r_not_list/zhiyienv.decisions.json": "{}"
    }
   },
   {
@@ -51,7 +51,7 @@
     "丟出": "ValueError"
    },
    "先有的檔": {
-    "r_invalid/zunenv.decisions.json": "{bad"
+    "r_invalid/zhiyienv.decisions.json": "{bad"
    }
   },
   {
@@ -75,7 +75,7 @@
     "r_valid"
    ],
    "先有的檔": {
-    "r_valid/zunenv.decisions.json": "[{\"finding_id\": \"f1\", \"fingerprint\": \"abc123abc123\", \"status\": \"accepted\", \"reason\": \"ok\"}, {\"finding_id\": \"f2\", \"fingerprint\": \"def456def456\", \"status\": \"ignored_optional\", \"reason\": \"test\"}]"
+    "r_valid/zhiyienv.decisions.json": "[{\"finding_id\": \"f1\", \"fingerprint\": \"abc123abc123\", \"status\": \"accepted\", \"reason\": \"ok\"}, {\"finding_id\": \"f2\", \"fingerprint\": \"def456def456\", \"status\": \"ignored_optional\", \"reason\": \"test\"}]"
    },
    "預期": [
     {

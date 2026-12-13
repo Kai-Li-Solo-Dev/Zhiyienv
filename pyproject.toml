@@ -3,7 +3,7 @@ requires = ["setuptools>=61.0"]
 build-backend = "setuptools.build_meta"
 
 [project]
-name = "zunenv"
+name = "zhiyienv"
 version = "0.3.0"
 description = "Type-checker for Env Vars — deterministic, zero-LLM, boundary-aware env & config checker"
 readme = "README.md"
@@ -25,16 +25,16 @@ classifiers = [
 ]
 
 [project.urls]
-Homepage = "https://github.com/Kai-Li-Solo-Dev/Zunenv"
-Repository = "https://github.com/Kai-Li-Solo-Dev/Zunenv"
-Issues = "https://github.com/Kai-Li-Solo-Dev/Zunenv/issues"
+Homepage = "https://github.com/Kai-Li-Solo-Dev/Zhiyienv"
+Repository = "https://github.com/Kai-Li-Solo-Dev/Zhiyienv"
+Issues = "https://github.com/Kai-Li-Solo-Dev/Zhiyienv/issues"
 
 [project.scripts]
-zunenv = "zunenv:main"
+zhiyienv = "zhiyienv:main"
 
 [tool.setuptools]
-packages = ["zunenv", "zunenv._core"]
+packages = ["zhiyienv", "zhiyienv._core"]
 
 [tool.setuptools.package-dir]
-"zunenv" = "zunenv"
-"zunenv._core" = "."
+"zhiyienv" = "zhiyienv"
+"zhiyienv._core" = "."

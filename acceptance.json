@@ -1,5 +1,5 @@
 {
-  "case": "zunenv v1 boundary-aware reconciliation and honest undecided handling",
+  "case": "zhiyienv v1 boundary-aware reconciliation and honest undecided handling",
   "method": "real_run",
   "expected": {
     "separates_third_party_and_ci_zero_false_unused": true,
@@ -26,14 +26,14 @@
   },
   "structure_review": {
     "unit": "cli",
-    "reason": "v0.3.0 unified blind-spot verdicts (rebuilt via Zunft core_reconcile + cli): blind spots use stable logical finding_ids (blind_spot::<file>::<kind>#<n> and blind_spot::<file>), share the same decide/fingerprint/stale lifecycle, unresolved-only summary counts, 20-item text truncation notice, and explicit exit-1 cause summary.",
+    "reason": "v0.3.0 unified blind-spot verdicts (rebuilt via Zhiyi core_reconcile + cli): blind spots use stable logical finding_ids (blind_spot::<file>::<kind>#<n> and blind_spot::<file>), share the same decide/fingerprint/stale lifecycle, unresolved-only summary counts, 20-item text truncation notice, and explicit exit-1 cause summary.",
     "changed_files": [
       "README.md",
       "README.zh-TW.md",
       "cli.py",
       "core_reconcile.py",
       "pyproject.toml",
-      "tests/test_zunenv.py",
+      "tests/test_zhiyienv.py",
       "units/cli/.build_manifest.json",
       "units/cli/audit_report.md",
       "units/cli/cases__format_text.json",
@@ -48,7 +48,7 @@
       "units/core_reconcile/cases_reconcile.json",
       "units/core_reconcile/design.md",
       "units/core_reconcile/spec.md",
-      "zunenv/__init__.py"
+      "zhiyienv/__init__.py"
     ],
     "owner_decision": "Kai approved v0.3.0 unified blind-spot architecture with logical IDs decoupled from content fingerprints, unresolved summary counts, truncation notice, and exit-1 cause line after prototype validation on httpx, ripgrep, and full-stack-fastapi-template."
   }

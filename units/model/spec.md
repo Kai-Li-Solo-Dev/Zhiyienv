@@ -1,7 +1,7 @@
 # model Specification
 
 ## Goal
-Pure fixed-core data contract unit for `zunenv` (zero I/O, zero LLM, Python stdlib only). Defines the core immutable invariants and strictly validated Fail-Closed constructors for `Fact`, `Undecided`, `Verdict`, `Decision`, `Coverage`, and `Provenance` dicts, plus `is_valid_env_name`, `norm_fingerprint`, and quote-aware `.env` / `${VAR}` parsing helpers. Contains **zero** hardcoded project-specific boundary enums, built-in env lists, or third-party image tables (those belong to swappable rule-set modules).
+Pure fixed-core data contract unit for `zhiyienv` (zero I/O, zero LLM, Python stdlib only). Defines the core immutable invariants and strictly validated Fail-Closed constructors for `Fact`, `Undecided`, `Verdict`, `Decision`, `Coverage`, and `Provenance` dicts, plus `is_valid_env_name`, `norm_fingerprint`, and quote-aware `.env` / `${VAR}` parsing helpers. Contains **zero** hardcoded project-specific boundary enums, built-in env lists, or third-party image tables (those belong to swappable rule-set modules).
 
 ## Requirements
 1. **Core Constants, Name Validation & Fingerprinting (`ROLES`, `VERDICTS`, `DECISION_STATUSES`, `is_valid_env_name`, `norm_fingerprint`, `is_valid_fingerprint`)**:

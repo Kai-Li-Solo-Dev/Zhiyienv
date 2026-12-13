@@ -1,7 +1,7 @@
-"""Isolated loader for Zunenv's internal Zunft-built modules.
+"""Isolated loader for Zhiyienv's internal Zhiyi-built modules.
 
-Keeps internal modules (model, cli, store, etc.) under the `zunenv._core`
-namespace so installing or importing `zunenv` never collides with user modules
+Keeps internal modules (model, cli, store, etc.) under the `zhiyienv._core`
+namespace so installing or importing `zhiyienv` never collides with user modules
 of the same name.
 """
 
@@ -35,7 +35,7 @@ def _core_dir() -> Path:
     repo_root = pkg_dir.parent
     if (repo_root / "cli.py").is_file():
         return repo_root
-    raise RuntimeError("zunenv internal modules not found")
+    raise RuntimeError("zhiyienv internal modules not found")
 
 
 def load_cli() -> ModuleType:
@@ -50,7 +50,7 @@ def load_cli() -> ModuleType:
             sys.modules.pop(name, None)
 
         for name in _INTERNAL_MODULES:
-            full_name = f"zunenv._core.{name}"
+            full_name = f"zhiyienv._core.{name}"
             path = core_dir / f"{name}.py"
             spec = importlib.util.spec_from_file_location(full_name, path)
             if spec is None or spec.loader is None:
@@ -60,7 +60,7 @@ def load_cli() -> ModuleType:
             sys.modules[name] = mod
             spec.loader.exec_module(mod)
 
-        _CLI_MOD = sys.modules["zunenv._core.cli"]
+        _CLI_MOD = sys.modules["zhiyienv._core.cli"]
         return _CLI_MOD
     finally:
         for name in _INTERNAL_MODULES:

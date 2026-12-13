@@ -1,6 +1,9 @@
-# Zunenv
+# Zhiyienv
 
-English | [繁體中文](https://github.com/Kai-Li-Solo-Dev/Zunenv/blob/main/README.zh-TW.md)
+> Zhiyi (執藝) — from Zuo Zhuan (《左傳·襄公十四年》): 「工執藝事以諫」
+> "Craftspeople hold fast to their craft to keep things in check."
+
+English | [繁體中文](https://github.com/Kai-Li-Solo-Dev/Zhiyienv/blob/main/README.zh-TW.md)
 
 Deterministic, zero-LLM static checker for environment variables and deployment config.
 
@@ -9,19 +12,19 @@ Catches missing runtime secrets, default-value conflicts (`.env` / `Dockerfile` 
 ## Install
 
 ```bash
-pip install zunenv
+pip install zhiyienv
 # or run without installing:
-uvx zunenv check .
+uvx zhiyienv check .
 ```
 
 ## Usage
 
 ```bash
-zunenv check .                      # text output with file:line and blind spots
-zunenv check . --mode cli           # allow optional env vars with defaults (for CLI/libraries)
-zunenv check . --json               # structured JSON for CI & AI agents
-zunenv decide . app_runtime::MY_VAR --status accepted --reason "Injected by k8s"
-zunenv clear . app_runtime::MY_VAR
+zhiyienv check .                      # text output with file:line and blind spots
+zhiyienv check . --mode cli           # allow optional env vars with defaults (for CLI/libraries)
+zhiyienv check . --json               # structured JSON for CI & AI agents
+zhiyienv decide . app_runtime::MY_VAR --status accepted --reason "Injected by k8s"
+zhiyienv clear . app_runtime::MY_VAR
 ```
 
 ## What It Checks
@@ -37,22 +40,22 @@ Dynamic lookups, indirect references, and unsupported files (`.sh`, `.tf`, `.go`
 
 ### Not yet supported
 
-These cases are outside what Zunenv understands today. None of them produces a false clean: each one shows up as `undecided` or as a finding for you to review and `decide`. Support may come later.
+These cases are outside what Zhiyienv understands today. None of them produces a false clean: each one shows up as `undecided` or as a finding for you to review and `decide`. Support may come later.
 
 | Case | Example | What you see |
 |---|---|---|
 | Config libraries that read the whole environment | `envalid`'s `cleanEnv(process.env, { ... })` | One `indirect_js_env` blind spot at that call. Each variable it reads is listed as `undecided` and needs its own `decide`. |
 | Compose `${VAR}` interpolation counted as a read of `.env` | `.env`: `DB_PASS=...`<br>`compose.yml`: `POSTGRES_PASSWORD=${DB_PASS}` | `DB_PASS` in `.env` is reported as declared with no read. |
-| Python syntax newer than the interpreter running Zunenv | `except A, B:` (3.14) scanned under Python 3.13 | A `python_syntax_error` blind spot for that file. Results can differ between Python versions. |
+| Python syntax newer than the interpreter running Zhiyienv | `except A, B:` (3.14) scanned under Python 3.13 | A `python_syntax_error` blind spot for that file. Results can differ between Python versions. |
 | Saving and restoring the whole environment | `os.environ.copy()`, `os.environ.clear()`, `os.environ.update(saved)` in tests | An `unresolved_os.environ.*` blind spot for each call. |
-| Shell, Terraform and Go files | `.sh`, `.zsh`, `.tf`, `.go` | One `unsupported_*` blind spot per file. Decide it, or exclude the file in `zunenv.toml`. |
+| Shell, Terraform and Go files | `.sh`, `.zsh`, `.tf`, `.go` | One `unsupported_*` blind spot per file. Decide it, or exclude the file in `zhiyienv.toml`. |
 
 Known limitation: blind-spot IDs number dynamic lookups in order within a file. Adding a new dynamic lookup above existing ones renumbers them, so their earlier decisions show as `stale` and need confirming again.
 
-## Config (`zunenv.toml`)
+## Config (`zhiyienv.toml`)
 
 ```toml
-[zunenv]
+[zhiyienv]
 mode = "service" # "service" (default) | "cli" | "library"
 exclude_dirs = ["tmp", "examples"]
 extra_external = ["MY_HOST_VAR"]
@@ -63,7 +66,7 @@ extra_external = ["MY_HOST_VAR"]
 <!-- @link: pyproject.toml -->
 ```yaml
 - uses: actions/checkout@v4
-- uses: Kai-Li-Solo-Dev/Zunenv@v0.3.1
+- uses: Kai-Li-Solo-Dev/Zhiyienv@v0.3.1
   with:
     path: .
     # mode: service # optional: service | cli | library
@@ -81,12 +84,12 @@ extra_external = ["MY_HOST_VAR"]
 
 ## Architecture
 
-Two-layer design across 9 pure units (see [structure_map.md](https://github.com/Kai-Li-Solo-Dev/Zunenv/blob/main/structure_map.md)):
+Two-layer design across 9 pure units (see [structure_map.md](https://github.com/Kai-Li-Solo-Dev/Zhiyienv/blob/main/structure_map.md)):
 
 - **Fixed Core (`model.py`, `rules_default.py`, `core_reconcile.py`)** — MECE verdicts, boundary mismatch & default-conflict rules, fail-closed exit code, fingerprint-validated human decisions, and baseline diffing.
 - **Readers (`reader_python.py`, `reader_js_ts.py`, `reader_rust.py`, `reader_config.py`)** — zero-I/O extractors for Python AST, JS/TS, Rust, `.env`, `Dockerfile`, `compose*.yml`, and GitHub Actions.
-- **Store & CLI (`store.py`, `cli.py`, `zunenv/__init__.py`)** — deterministic repo walker, config/ledger persistence, text/JSON reporter, and isolated PyPI package entrypoint.
+- **Store & CLI (`store.py`, `cli.py`, `zhiyienv/__init__.py`)** — deterministic repo walker, config/ledger persistence, text/JSON reporter, and isolated PyPI package entrypoint.
 
 ## License
 
-Apache-2.0 — see [LICENSE](https://github.com/Kai-Li-Solo-Dev/Zunenv/blob/main/LICENSE). Built with [Zunft](https://github.com/Kai-Li-Solo-Dev/Zunft).
+Apache-2.0 — see [LICENSE](https://github.com/Kai-Li-Solo-Dev/Zhiyienv/blob/main/LICENSE). Built with [Zhiyi](https://github.com/Kai-Li-Solo-Dev/Zhiyi).

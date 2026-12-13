@@ -1,7 +1,7 @@
 # reader_js_ts Design
 
 ## Overview
-Pure JS/TS reader for `zunenv`. Extracts `process.env` and `import.meta.env` reads, writes, destructuring, and dynamic bracket access (`undecided`) from `.js`/`.ts`/`.jsx`/`.tsx`/`.mjs`/`.cjs` source text. Zero I/O, zero LLM, Python stdlib `re` + `model` + `rules_default`.
+Pure JS/TS reader for `zhiyienv`. Extracts `process.env` and `import.meta.env` reads, writes, destructuring, and dynamic bracket access (`undecided`) from `.js`/`.ts`/`.jsx`/`.tsx`/`.mjs`/`.cjs` source text. Zero I/O, zero LLM, Python stdlib `re` + `model` + `rules_default`.
 
 ## Fact / Undecided Dict Shapes
 Every "fact" dict produced by `make_fact(...)` (imported from `model`) has exactly these 12 keys: `var`, `boundary`, `role`, `file`, `line`, `snippet`, `fingerprint`, `required`, `default`, `service`, `is_override`, `source_rule`.

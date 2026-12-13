@@ -7,8 +7,8 @@ build/
 *.egg-info/
 .coverage
 .DS_Store
-.zunenv.json
-zunenv.decisions.json
+.zhiyienv.json
+zhiyienv.decisions.json
 units/*/送出的/
 units/*/場.jsonl
 units/*/usage.jsonl

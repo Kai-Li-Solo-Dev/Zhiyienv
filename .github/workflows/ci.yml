@@ -23,9 +23,9 @@ jobs:
       - name: Run unit and E2E tests
         run: python -m unittest discover -s tests -v
       - name: Smoke test CLI
-        run: zunenv check .
-      - name: Check spec / README drift with Zunftlink
-        uses: Kai-Li-Solo-Dev/Zunftlink@v0.2.3
+        run: zhiyienv check .
+      - name: Check spec / README drift with Zhiyilink
+        uses: Kai-Li-Solo-Dev/Zhiyilink@v0.2.3
         with:
           path: .
           command: check

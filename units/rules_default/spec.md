@@ -1,7 +1,7 @@
 # rules_default Specification
 
 ## Goal
-Swappable default-v1 classification rule set for `zunenv` (zero I/O, zero LLM, Python stdlib + `model` only). Centralizes all project-level classification taxonomies and heuristics outside the fixed core (`model` and `core_reconcile`): 7 default boundaries, OS/runtime/toolchain built-in variables, frontend build prefixes, known third-party infra Docker images, test path/service detection, dev-override config filenames, and unsupported file-type blind-spot patterns.
+Swappable default-v1 classification rule set for `zhiyienv` (zero I/O, zero LLM, Python stdlib + `model` only). Centralizes all project-level classification taxonomies and heuristics outside the fixed core (`model` and `core_reconcile`): 7 default boundaries, OS/runtime/toolchain built-in variables, frontend build prefixes, known third-party infra Docker images, test path/service detection, dev-override config filenames, and unsupported file-type blind-spot patterns.
 
 ## Requirements
 1. **Rule-Set Metadata & Taxonomies (`RULE_SET_NAME`, `RULE_SET_VERSION`, `DEFAULT_BOUNDARIES`, `FRONTEND_PREFIXES`, `BUILTIN_PREFIXES`, `BUILTIN_EXACT`, `KNOWN_INFRA_IMAGES`, `TEST_SERVICE_TOKENS`, `SECRET_SUBSTRINGS`)**:

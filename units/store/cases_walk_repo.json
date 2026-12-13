@@ -31,7 +31,7 @@
     ],
     "excluded": [
      {
-      "path": ".zunenv.json",
+      "path": ".zhiyienv.json",
       "rule": "excluded_file"
      },
      {
@@ -45,7 +45,7 @@
    "先有的檔": {
     "repo/.env": "A=1\n",
     "repo/app.py": "x = 1\n",
-    "repo/.zunenv.json": "{}",
+    "repo/.zhiyienv.json": "{}",
     "repo/node_modules/x.js": "1"
    }
   },

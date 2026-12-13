@@ -1,4 +1,4 @@
-# zunenv Structure Map
+# zhiyienv Structure Map
 
 > **One-line positioning**: Boundary-aware static environment-variable & deployment-config checker — a fixed core that never reports a false clean, surrounded by swappable readers and rule sets.
 
@@ -8,7 +8,7 @@
   1. **Human:** a solo developer, small team (1–10), or open-source maintainer who owns both application code and deployment/config files (`.env.example`, `Dockerfile`, `compose.yml`, CI workflows).
   2. **AI:** a coding agent modifying the repository that needs a deterministic ground-truth check before handing work back.
 - **When / why:** after editing code or config, before committing, opening a PR, or deploying (locally or in CI), to learn which env vars are provably aligned, which are mismatched, and what the tool could not check — without starting the app or touching production secrets.
-- **With what:** `zunenv check|inventory|scan|decide|clear <repo> [--json]`. Pure Python stdlib (Python ≥ 3.11), zero runtime dependencies, zero LLM. Outputs concise human text, structured JSON for AI/scripts, and a CI exit code.
+- **With what:** `zhiyienv check|inventory|scan|decide|clear <repo> [--json]`. Pure Python stdlib (Python ≥ 3.11), zero runtime dependencies, zero LLM. Outputs concise human text, structured JSON for AI/scripts, and a CI exit code.
 - **Scale / bounds:** repos of 10–2,000 files, any project layout or stack. Python, JS/TS, Rust, `.env*`, `Dockerfile*`, `compose*.yml`, and `.github/workflows/*.yml` readers in v1; more readers added as swappable modules.
 - **What they value (ranked):**
   1. **Never told "clean" when it is not:** anything static rules cannot prove — including unseen file types or unparsed syntax — is reported as `undecided`, never defaulted to `clean`.
@@ -27,7 +27,7 @@
 
 Primary reference studied directly from source: **`dotenv-linter`** (`/tmp/env-proto-repos/dotenv-linter`, Rust 5-crate workspace).
 
-| Layer | Reference implementation (files & functions read) | What it gives | Trade-off / where it breaks for `zunenv` |
+| Layer | Reference implementation (files & functions read) | What it gives | Trade-off / where it breaks for `zhiyienv` |
 |---|---|---|---|
 | **Core data contract** | `dotenv-core/src/lib.rs`: `LineEntry`, `split_inline_comment()`, `closing_brace()`, `substitution_key_name()`, `get_substitution_keys()` | Pure zero-I/O data model; quote-aware inline comment splitting and nested `${BAR:-${BAZ}}` extraction. | Single-file line model for `.env` only; cannot represent code AST reads, boundaries, blind spots, or human decisions. |
 | **File discovery** | `dotenv-finder/src/lib.rs`: `FinderBuilder`, `Finder::find()`, `find_dotenv_paths()` | Clean separation between path traversal/canonicalized exclusions and content parsing (`dotenv_finder::parse`). | Only discovers `.env*` files; silently ignores unreadable directories (`read_dir().ok()`) and unseen file types. |
@@ -45,7 +45,7 @@ Primary reference studied directly from source: **`dotenv-linter`** (`/tmp/env-p
   - `umami` (1,561 files, 649.8 ms): v3 classified self-image (`umami-software/umami`) as `app_runtime` (`aligned=6`) and eliminated all 35 false `miss_req` via honest `required=None` (`presence_unknown`), with `unused=0`.
   - `httpx` (62 files, 157.1 ms): v3 reported **0** false positives.
   - `ripgrep` (108 files, 142.3 ms): v3 dropped `unused` from 7 to **0**, isolating the 2 real optional CLI vars (`RIPGREP_CONFIG_PATH`, `RIPGREP_THREADS`).
-  - `~/harness` (760 files, 1.59 s): AST `Load` vs `Store` classified `os.environ["CUDA_VISIBLE_DEVICES"] = ""` as a write; pinpointed exact `os.environ[...]` required lines (`DSH`, `TYPESAFE_API_KEY`); detected 5 dynamic reads (`f"ZUNFT_{slot}_API_KEY"`) as `undecided`.
+  - `~/harness` (760 files, 1.59 s): AST `Load` vs `Store` classified `os.environ["CUDA_VISIBLE_DEVICES"] = ""` as a write; pinpointed exact `os.environ[...]` required lines (`DSH`, `TYPESAFE_API_KEY`); detected 5 dynamic reads (`f"ZHIYI_{slot}_API_KEY"`) as `undecided`.
 
 ## 3. Target Structure
 
@@ -60,7 +60,7 @@ The core answers one question and nothing else:
 3. **Evidence on every non-aligned verdict:** `file:line`, verbatim snippet, boundary, content fingerprint (`norm_fingerprint`), and the deciding `rule_id`.
 4. **Unseen & unreadable are first-class blind spots (`Coverage`):** files scanned, files excluded (with rule), files **unsupported** (potential code/config/infra files with no reader, e.g. `.sh`, K8s manifests, `.go`, Terraform), files with **partial_parse** (syntax outside a reader's supported subset, e.g. YAML anchors), and files unreadable. The core never treats unseen files as non-existent; unresolved blind spots downgrade affected conclusions to `undecided`.
 5. **Human decisions are recorded separately from facts (`Decision`):** the core defines a decision ledger (`finding_id`, `fingerprint`, `status`: `accepted` | `external` | `ignored_optional` | `assigned_boundary`, `reason`). A matching active decision silences CI failure for that finding **without altering the underlying fact**. If the underlying code or config changes (fingerprint mismatch), the decision automatically becomes `stale` and the finding resurfaces.
-6. **Rule provenance & determinism:** outputs and baselines record which modules and rule-set versions produced them. `zunenv`'s own outputs (`.zunenv.json`, `zunenv.decisions.json`) are never scan inputs.
+6. **Rule provenance & determinism:** outputs and baselines record which modules and rule-set versions produced them. `zhiyienv`'s own outputs (`.zhiyienv.json`, `zhiyienv.decisions.json`) are never scan inputs.
 
 ### Swappable Modules Around the Core (enabled by rule set)
 
@@ -68,7 +68,7 @@ The core answers one question and nothing else:
 |---|---|---|---|
 | **Scope** (`store`) | which files are scanned, excluded, or flagged as `unsupported` | default excludes, unsupported infra/code globs (`.sh`, `k8s/**`, `*.tf`, `*.go`) | drop files silently: every skipped or unsupported file appears in `Coverage` |
 | **Readers** (`reader_python`, `reader_js_ts`, `reader_rust`, `reader_config`) | how a file becomes `Fact`s and `Undecided`s (`dynamic`, `partial_parse`) | Python AST + `BaseSettings`, JS/TS, Rust, `.env*`, `Dockerfile*`, `compose*.yml`, GitHub Actions | assign verdicts or suppress blind spots |
-| **Classifiers** (`rules_default`) | boundary names, OS/toolchain built-ins (`UV_`, `PIP_`), frontend prefixes (`VITE_`), known infra images (`postgres`), test service names, override filenames (`*.override.yml`) | `default-v1` + user overrides in `zunenv.toml` | hardcode project-specific rules inside `model` or `core_reconcile` |
+| **Classifiers** (`rules_default`) | boundary names, OS/toolchain built-ins (`UV_`, `PIP_`), frontend prefixes (`VITE_`), known infra images (`postgres`), test service names, override filenames (`*.override.yml`) | `default-v1` + user overrides in `zhiyienv.toml` | hardcode project-specific rules inside `model` or `core_reconcile` |
 | **Baseline Diff** (in `core_reconcile`) | added / removed / changed env vars since last `scan` | optional for repos without `.env.example` | override current-state `undecided` blind spots |
 
 ### Layering & Dependency DAG
@@ -76,7 +76,7 @@ The core answers one question and nothing else:
 - **Core Engine (`core_reconcile`, zero I/O, deps: `model` only):** boundary-scoped MECE verdict assignment, blind-spot degradation (`shadowed_by_undecided`, `unsupported_scope_blind_spot`), human decision overlay with fingerprint staleness check, and baseline inventory diff.
 - **Swappable Default Rule Set (`rules_default`, zero I/O, deps: `model`):** versioned `default-v1` boundary taxonomy, built-in/toolchain/frontend classifiers, infra image table, test service / dev-override rules, and unsupported-file detectors.
 - **Moveable Readers (`reader_python`, `reader_js_ts`, `reader_rust`, `reader_config`, zero I/O, deps: `model`, `rules_default`):** pure parsers emitting `Fact` + `Undecided`.
-- **Thin I/O Shell (`store`, `cli`):** repo walker + `Coverage` tracker, `zunenv.toml` / `zunenv.decisions.json` / `.zunenv.json` persistence, and `check` / `inventory` / `scan` / `decide` / `clear` CLI commands with concise human text, structured AI JSON, and decision-aware CI exit codes (`0` = proven clean or all non-aligned findings have active human decisions; `1` = unresolved findings; `2` = runtime/config error).
+- **Thin I/O Shell (`store`, `cli`):** repo walker + `Coverage` tracker, `zhiyienv.toml` / `zhiyienv.decisions.json` / `.zhiyienv.json` persistence, and `check` / `inventory` / `scan` / `decide` / `clear` CLI commands with concise human text, structured AI JSON, and decision-aware CI exit codes (`0` = proven clean or all non-aligned findings have active human decisions; `1` = unresolved findings; `2` = runtime/config error).
 
 ### Seam Dry-Run (`full-stack-fastapi-template` slice + unseen `.sh` + human decision)
 - **Input files:**
@@ -85,7 +85,7 @@ The core answers one question and nothing else:
   - `compose.yml`: `backend` (`build: ./backend`, `DATABASE_URL`) + `db` (`image: postgres:16`, `${POSTGRES_PASSWORD}`)
   - `.env`: `DATABASE_URL=...`, `VITE_API_URL=...`, `POSTGRES_PASSWORD=...`, `LEGACY_FLAG=1`
   - `scripts/prestart.sh`: unsupported shell script (no shell reader in v1)
-  - `zunenv.decisions.json`: human recorded `ignored_optional` for `SECRET_KEY` with matching fingerprint.
+  - `zhiyienv.decisions.json`: human recorded `ignored_optional` for `SECRET_KEY` with matching fingerprint.
 - **Handoff:**
   1. `store.walk_repo` → files to readers + `Coverage(scanned=4, unsupported=[{"path": "scripts/prestart.sh", "rule": "unsupported_shell"}], excluded=..., unreadable=[])`.
   2. `reader_python` (using `rules_default`) → `Fact(DATABASE_URL, "app_runtime", "read", required=True)`, `Fact(SECRET_KEY, "app_runtime", "read", required=False, default="changeme")`.
@@ -104,5 +104,5 @@ The core answers one question and nothing else:
 5. reader_rust (lang: python | deps: model, rules_default): Pure Rust reader for env::var, env::var_os, option_env!, env!, and dynamic Undecided detection (zero I/O)
 6. reader_config (lang: python | deps: model, rules_default): Pure config reader for .env* (active and commented), Dockerfile* (ARG vs ENV), compose*.yml (per-service boundary and YAML partial_parse), and GitHub Actions workflows (zero I/O)
 7. core_reconcile (lang: python | deps: model): Pure fixed-core reconciliation engine enforcing MECE verdicts, proven-clean rule, blind-spot degradation, human Decision overlay with fingerprint staleness, and baseline inventory diff (zero I/O)
-8. store (lang: python | deps: model, rules_default): Repository walker with explicit Coverage (scanned, excluded, unsupported, unreadable), zunenv.toml config loader, zunenv.decisions.json ledger, and .zunenv.json baseline store
-9. cli (lang: python | deps: model, rules_default, reader_python, reader_js_ts, reader_rust, reader_config, core_reconcile, store): Thin CLI shell implementing zunenv check, inventory, scan, decide, and clear with human text, AI JSON, and decision-aware exit codes
+8. store (lang: python | deps: model, rules_default): Repository walker with explicit Coverage (scanned, excluded, unsupported, unreadable), zhiyienv.toml config loader, zhiyienv.decisions.json ledger, and .zhiyienv.json baseline store
+9. cli (lang: python | deps: model, rules_default, reader_python, reader_js_ts, reader_rust, reader_config, core_reconcile, store): Thin CLI shell implementing zhiyienv check, inventory, scan, decide, and clear with human text, AI JSON, and decision-aware exit codes

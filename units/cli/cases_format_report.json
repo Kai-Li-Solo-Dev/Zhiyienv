@@ -39,7 +39,7 @@
     },
     false
    ],
-   "預期": "zunenv: r (mode=service, exit 0)\naligned=1 drift=0 undecided=0 decided=0 stale_decisions=0\n"
+   "預期": "zhiyienv: r (mode=service, exit 0)\naligned=1 drift=0 undecided=0 decided=0 stale_decisions=0\n"
   },
   {
    "名字": "default_as_json_is_text_output_with_non_aligned_verdict",
@@ -70,7 +70,7 @@
     },
     false
    ],
-   "預期": "zunenv: r (mode=service, exit 1)\naligned=0 drift=1 undecided=0 decided=0 stale_decisions=0\n[drift] f1 (DB@app_runtime) — mismatch\nexit 1 caused by: 1 drift\n"
+   "預期": "zhiyienv: r (mode=service, exit 1)\naligned=0 drift=1 undecided=0 decided=0 stale_decisions=0\n[drift] f1 (DB@app_runtime) — mismatch\nexit 1 caused by: 1 drift\n"
   }
  ]
 }
