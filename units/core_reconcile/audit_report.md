@@ -38,5 +38,5 @@ REQ-5: PASS - `diff_inventories` correctly computes added/removed/unchanged sets
 VERDICT: PASS
 
 ---
-Next: `zunft build-unit /home/kai/products/zunenv/units/core_reconcile`
+Next: `zhiyi build-unit /home/kai/products/zhiyienv/units/core_reconcile`
 [MAINTAINER CHECK]: NEVER hand-write unit core code — run `build-unit` so the blind Code Builder + AST simplicity gate prove every function.

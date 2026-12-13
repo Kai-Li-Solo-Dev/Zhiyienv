@@ -9,7 +9,7 @@
    ],
    "參數": [
     "/nonexistent_zzz_abc_read.json",
-    ".zunenv.json"
+    ".zhiyienv.json"
    ],
    "預期": {
     "丟出": "ValueError"

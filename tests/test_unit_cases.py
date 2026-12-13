@@ -1,4 +1,4 @@
-"""Run all Zunft unit test cases (`units/*/cases_*.json`) under unittest."""
+"""Run all Zhiyi unit test cases (`units/*/cases_*.json`) under unittest."""
 
 from __future__ import annotations
 
@@ -30,7 +30,7 @@ def _norm(value):
     return value
 
 
-class ZunftUnitCasesTest(unittest.TestCase):
+class ZhiyiUnitCasesTest(unittest.TestCase):
     def test_all_unit_cases_pass(self):
         root_str = str(REPO_ROOT)
         if root_str not in sys.path:
@@ -56,7 +56,7 @@ class ZunftUnitCasesTest(unittest.TestCase):
 
                 with self.subTest(case=case_label):
                     cwd0 = os.getcwd()
-                    with tempfile.TemporaryDirectory(prefix="zunenv_case_") as tmpdir:
+                    with tempfile.TemporaryDirectory(prefix="zhiyienv_case_") as tmpdir:
                         try:
                             os.chdir(tmpdir)
                             for rel_fp, txt in (case.get("先有的檔") or {}).items():

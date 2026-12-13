@@ -208,7 +208,7 @@ def _format_json(report):
 
 def _format_text(report):
     mode, s = next(filter(None, (report.get("mode"), "service"))), report["summary"]
-    lines = [f"zunenv: {report['repo']} (mode={mode}, exit {report['exit_code']})", f"aligned={s['aligned']} drift={s['drift']} undecided={s['undecided']} decided={s['decided']} stale_decisions={s['stale_decisions']}"]
+    lines = [f"zhiyienv: {report['repo']} (mode={mode}, exit {report['exit_code']})", f"aligned={s['aligned']} drift={s['drift']} undecided={s['undecided']} decided={s['decided']} stale_decisions={s['stale_decisions']}"]
     na = list(filter(lambda v: v.get("verdict") != "aligned", report["verdicts"]))
     for v in na[:MAX_TEXT_ITEMS]:
         fid, var, d = v.get("finding_id", "?"), v.get("var"), v.get("decision")
@@ -253,7 +253,7 @@ def _run_scan(parsed):
     if parsed["json"]:
         out = json.dumps({"saved": True, "vars": report["vars"]}, indent=2, sort_keys=True) + "\n"
     else:
-        out = f"zunenv: saved baseline for {report['repo']} ({len(report['vars'])} vars)\n"
+        out = f"zhiyienv: saved baseline for {report['repo']} ({len(report['vars'])} vars)\n"
     return {"exit_code": 0, "stdout": out, "stderr": ""}
 
 
@@ -267,7 +267,7 @@ def _run_decide(parsed):
     dec = make_decision(fid, fp, parsed["status"], parsed["reason"], parsed.get("target_boundary"))
     decisions = [d for d in load_decisions(parsed["repo"]) if d.get("finding_id") != fid] + [dec]
     save_decisions(parsed["repo"], decisions)
-    out = json.dumps(dec, indent=2, sort_keys=True) + "\n" if parsed["json"] else f"zunenv: decided {fid} as {parsed['status']}\n"
+    out = json.dumps(dec, indent=2, sort_keys=True) + "\n" if parsed["json"] else f"zhiyienv: decided {fid} as {parsed['status']}\n"
     return {"exit_code": 0, "stdout": out, "stderr": ""}
 
 
@@ -278,7 +278,7 @@ def _run_clear(parsed):
     if parsed["json"]:
         out = json.dumps({"cleared": fid}, indent=2, sort_keys=True) + "\n"
     else:
-        out = f"zunenv: cleared {fid}\n"
+        out = f"zhiyienv: cleared {fid}\n"
     return {"exit_code": 0, "stdout": out, "stderr": ""}
 
 

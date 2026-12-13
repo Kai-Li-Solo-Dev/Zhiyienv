@@ -121,19 +121,19 @@
     "repo_exclfile",
     [],
     [
-     ".zunenv.json"
+     ".zhiyienv.json"
     ],
     512000
    ],
    "先有的檔": {
-    "repo_exclfile/.zunenv.json": "{}"
+    "repo_exclfile/.zhiyienv.json": "{}"
    },
    "預期": {
     "files": [],
     "scanned": [],
     "excluded": [
      {
-      "path": ".zunenv.json",
+      "path": ".zhiyienv.json",
       "rule": "excluded_file"
      }
     ],

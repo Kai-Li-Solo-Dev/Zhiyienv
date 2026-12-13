@@ -1,7 +1,7 @@
 # reader_rust Specification
 
 ## Goal
-Pure Rust reader for `zunenv` (zero I/O, zero LLM, Python stdlib `re` + `model` + `rules_default`). Extracts `env::var`, `env::var_os`, `option_env!`, `env!`, and dynamic `env::var(...)` (`undecided`) from `.rs` source text.
+Pure Rust reader for `zhiyienv` (zero I/O, zero LLM, Python stdlib `re` + `model` + `rules_default`). Extracts `env::var`, `env::var_os`, `option_env!`, `env!`, and dynamic `env::var(...)` (`undecided`) from `.rs` source text.
 
 ## Requirements
 1. **Top-level entry (`scan_rust`)**:

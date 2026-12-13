@@ -26,7 +26,7 @@
    }
   },
   {
-   "名字": "不存在的repo_path無zunenv.toml時回傳預設config",
+   "名字": "不存在的repo_path無zhiyienv.toml時回傳預設config",
    "reqs": [
     2
    ],
@@ -51,7 +51,7 @@
     "r"
    ],
    "先有的檔": {
-    "r/zunenv.toml": "[zunenv]\nexclude_dirs = [\"tmp\"]\nextra_external = [\"ACME_KEY\"]\n[zunenv.service_owners]\nworker = \"app_runtime\"\n"
+    "r/zhiyienv.toml": "[zhiyienv]\nexclude_dirs = [\"tmp\"]\nextra_external = [\"ACME_KEY\"]\n[zhiyienv.service_owners]\nworker = \"app_runtime\"\n"
    },
    "預期": {
     "exclude_dirs": [
@@ -77,7 +77,7 @@
     "r"
    ],
    "先有的檔": {
-    "r/zunenv.toml": "exclude_dirs = [unclosed"
+    "r/zhiyienv.toml": "exclude_dirs = [unclosed"
    },
    "預期": {
     "丟出": "ValueError"

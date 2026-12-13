@@ -71,5 +71,5 @@ No float-precision traps or undefined tie-breaking rules present.
 **VERDICT: PASS**
 
 ---
-Next: `zunft build-unit /home/kai/products/zunenv/units/store`
+Next: `zhiyi build-unit /home/kai/products/zhiyienv/units/store`
 [MAINTAINER CHECK]: NEVER hand-write unit core code — run `build-unit` so the blind Code Builder + AST simplicity gate prove every function.

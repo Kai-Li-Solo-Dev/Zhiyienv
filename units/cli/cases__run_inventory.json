@@ -47,7 +47,7 @@
    },
    "預期": {
     "exit_code": 0,
-    "stdout": "zunenv: r (mode=service, exit 0)\naligned=0 drift=0 undecided=0 decided=0 stale_decisions=0\n",
+    "stdout": "zhiyienv: r (mode=service, exit 0)\naligned=0 drift=0 undecided=0 decided=0 stale_decisions=0\n",
     "stderr": ""
    }
   }

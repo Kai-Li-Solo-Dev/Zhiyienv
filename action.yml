@@ -1,4 +1,4 @@
-name: 'Zunenv Env Var Check'
+name: 'Zhiyienv Env Var Check'
 description: 'Deterministic, zero-LLM, boundary-aware static checker for environment variables and deployment config.'
 author: 'Kai-Li-Solo-Dev'
 
@@ -24,11 +24,11 @@ inputs:
     required: false
     default: '3.12'
   version:
-    description: 'Optional zunenv PyPI version to install. Defaults to running the pinned action ref directly.'
+    description: 'Optional zhiyienv PyPI version to install. Defaults to running the pinned action ref directly.'
     required: false
     default: ''
   args:
-    description: 'Additional CLI arguments passed to zunenv check.'
+    description: 'Additional CLI arguments passed to zhiyienv check.'
     required: false
     default: ''
 
@@ -40,7 +40,7 @@ runs:
       with:
         python-version: ${{ inputs.python-version }}
 
-    - name: Run zunenv check
+    - name: Run zhiyienv check
       shell: bash
       env:
         INPUT_PATH: ${{ inputs.path }}
@@ -52,11 +52,11 @@ runs:
         set -euo pipefail
 
         if [ -n "${INPUT_VERSION}" ]; then
-          python -m pip install --quiet --no-deps "zunenv==${INPUT_VERSION#v}"
-          CMD=(zunenv check "${INPUT_PATH}")
+          python -m pip install --quiet --no-deps "zhiyienv==${INPUT_VERSION#v}"
+          CMD=(zhiyienv check "${INPUT_PATH}")
         else
           export PYTHONPATH="${GITHUB_ACTION_PATH}${PYTHONPATH:+:${PYTHONPATH}}"
-          CMD=(python -m zunenv check "${INPUT_PATH}")
+          CMD=(python -m zhiyienv check "${INPUT_PATH}")
         fi
 
         if [ -n "${INPUT_MODE}" ]; then

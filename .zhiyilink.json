@@ -1,7 +1,7 @@
 {
   "coverage": {
     "excluded_files": [
-      ".zunftlink.json",
+      ".zhiyilink.json",
       "LICENSE",
       "structure_map.md"
     ],
@@ -12,8 +12,8 @@
       "AGENTS.md",
       "acceptance.json",
       "action.yml",
-      "zunenv.toml",
-      "zunftlink.toml"
+      "zhiyienv.toml",
+      "zhiyilink.toml"
     ],
     "scanned_files": [
       "README.md",
@@ -28,9 +28,9 @@
       "reader_rust.py",
       "rules_default.py",
       "store.py",
-      "zunenv/__init__.py",
-      "zunenv/__main__.py",
-      "zunenv/_loader.py"
+      "zhiyienv/__init__.py",
+      "zhiyienv/__main__.py",
+      "zhiyienv/_loader.py"
     ],
     "total_walked_files": 26,
     "unreadable_files": []
@@ -38,14 +38,14 @@
   "excluded_refs": [
     "LICENSE",
     "structure_map.md",
-    "zunenv.toml"
+    "zhiyienv.toml"
   ],
   "links": [
     {
       "missing_refs": [],
       "rule_id": null,
-      "spec_hash": "b780cf3194fe",
-      "spec_id": "README.md::Zunenv",
+      "spec_hash": "918cd5abfd15",
+      "spec_id": "README.md::Zhiyienv",
       "spec_uri": "README.md",
       "status": "unlinked",
       "targets": [],
@@ -54,8 +54,8 @@
     {
       "missing_refs": [],
       "rule_id": null,
-      "spec_hash": "7c977a83b2ba",
-      "spec_id": "README.md::Zunenv > Install",
+      "spec_hash": "2830b07c3123",
+      "spec_id": "README.md::Zhiyienv > Install",
       "spec_uri": "README.md",
       "status": "unlinked",
       "targets": [],
@@ -64,8 +64,8 @@
     {
       "missing_refs": [],
       "rule_id": null,
-      "spec_hash": "010d082c32f5",
-      "spec_id": "README.md::Zunenv > Usage",
+      "spec_hash": "a7e97463e69b",
+      "spec_id": "README.md::Zhiyienv > Usage",
       "spec_uri": "README.md",
       "status": "unlinked",
       "targets": [],
@@ -78,7 +78,7 @@
       ],
       "rule_id": null,
       "spec_hash": "be0dd6abb1d9",
-      "spec_id": "README.md::Zunenv > What It Checks",
+      "spec_id": "README.md::Zhiyienv > What It Checks",
       "spec_uri": "README.md",
       "status": "unlinked",
       "targets": [],
@@ -89,8 +89,8 @@
         ".go"
       ],
       "rule_id": null,
-      "spec_hash": "05ed0d8cb723",
-      "spec_id": "README.md::Zunenv > What It Checks > Not yet supported",
+      "spec_hash": "92289664c336",
+      "spec_id": "README.md::Zhiyienv > What It Checks > Not yet supported",
       "spec_uri": "README.md",
       "status": "unlinked",
       "targets": [],
@@ -99,8 +99,8 @@
     {
       "missing_refs": [],
       "rule_id": null,
-      "spec_hash": "fa4e4eb6fc62",
-      "spec_id": "README.md::Zunenv > Config (`zunenv.toml`)",
+      "spec_hash": "d9ef2345e7b8",
+      "spec_id": "README.md::Zhiyienv > Config (`zhiyienv.toml`)",
       "spec_uri": "README.md",
       "status": "unlinked",
       "targets": [],
@@ -109,13 +109,13 @@
     {
       "missing_refs": [],
       "rule_id": "linker.v2.explicit",
-      "spec_hash": "7bfd3d43fa53",
-      "spec_id": "README.md::Zunenv > GitHub Actions",
+      "spec_hash": "5f33f1f757d4",
+      "spec_id": "README.md::Zhiyienv > GitHub Actions",
       "spec_uri": "README.md",
       "status": "linked",
       "targets": [
         {
-          "fingerprint": "2e8b68ad3eed",
+          "fingerprint": "e2b4208ca77d",
           "kind": "file",
           "target_id": "pyproject.toml",
           "uri": "pyproject.toml"
@@ -133,7 +133,7 @@
       ],
       "rule_id": null,
       "spec_hash": "af39eb2d1ab3",
-      "spec_id": "README.md::Zunenv > Benchmarks (`v0.2.1`, single cold scan)",
+      "spec_id": "README.md::Zhiyienv > Benchmarks (`v0.2.1`, single cold scan)",
       "spec_uri": "README.md",
       "status": "unlinked",
       "targets": [],
@@ -142,13 +142,13 @@
     {
       "missing_refs": [],
       "rule_id": "linker.v2.file_ref",
-      "spec_hash": "49eee61f2cb0",
-      "spec_id": "README.md::Zunenv > Architecture",
+      "spec_hash": "676a3b9185fe",
+      "spec_id": "README.md::Zhiyienv > Architecture",
       "spec_uri": "README.md",
       "status": "linked",
       "targets": [
         {
-          "fingerprint": "19f57beb0c5a",
+          "fingerprint": "a21db519c73d",
           "kind": "file",
           "target_id": "cli.py",
           "uri": "cli.py"
@@ -196,16 +196,16 @@
           "uri": "rules_default.py"
         },
         {
-          "fingerprint": "2b668762a855",
+          "fingerprint": "102b119fb478",
           "kind": "file",
           "target_id": "store.py",
           "uri": "store.py"
         },
         {
-          "fingerprint": "47851dcf8095",
+          "fingerprint": "dd8cb08b56ec",
           "kind": "file",
-          "target_id": "zunenv/__init__.py",
-          "uri": "zunenv/__init__.py"
+          "target_id": "zhiyienv/__init__.py",
+          "uri": "zhiyienv/__init__.py"
         }
       ],
       "unresolved_refs": []
@@ -213,8 +213,8 @@
     {
       "missing_refs": [],
       "rule_id": "linker.v2.non_binding",
-      "spec_hash": "af58d3d31c49",
-      "spec_id": "README.md::Zunenv > License",
+      "spec_hash": "afc722a4e868",
+      "spec_id": "README.md::Zhiyienv > License",
       "spec_uri": "README.md",
       "status": "non_binding",
       "targets": [],
@@ -223,13 +223,13 @@
     {
       "missing_refs": [],
       "rule_id": "linker.v2.file_ref",
-      "spec_hash": "17485ea9dba2",
-      "spec_id": "README.zh-TW.md::Zunenv",
+      "spec_hash": "a9eda800a61f",
+      "spec_id": "README.zh-TW.md::Zhiyienv",
       "spec_uri": "README.zh-TW.md",
       "status": "linked",
       "targets": [
         {
-          "fingerprint": "8c1caf042886",
+          "fingerprint": "a8d48cffff2e",
           "kind": "file",
           "target_id": "README.md",
           "uri": "README.md"
@@ -240,8 +240,8 @@
     {
       "missing_refs": [],
       "rule_id": null,
-      "spec_hash": "d2c5d37454f1",
-      "spec_id": "README.zh-TW.md::Zunenv > 安裝",
+      "spec_hash": "61d6b83f1839",
+      "spec_id": "README.zh-TW.md::Zhiyienv > 安裝",
       "spec_uri": "README.zh-TW.md",
       "status": "unlinked",
       "targets": [],
@@ -250,8 +250,8 @@
     {
       "missing_refs": [],
       "rule_id": null,
-      "spec_hash": "f1ee978ab641",
-      "spec_id": "README.zh-TW.md::Zunenv > 用法",
+      "spec_hash": "5a40799584cb",
+      "spec_id": "README.zh-TW.md::Zhiyienv > 用法",
       "spec_uri": "README.zh-TW.md",
       "status": "unlinked",
       "targets": [],
@@ -264,7 +264,7 @@
       ],
       "rule_id": null,
       "spec_hash": "430f4ede4514",
-      "spec_id": "README.zh-TW.md::Zunenv > 檢查範圍",
+      "spec_id": "README.zh-TW.md::Zhiyienv > 檢查範圍",
       "spec_uri": "README.zh-TW.md",
       "status": "unlinked",
       "targets": [],
@@ -275,8 +275,8 @@
         ".go"
       ],
       "rule_id": null,
-      "spec_hash": "5445ff219b17",
-      "spec_id": "README.zh-TW.md::Zunenv > 檢查範圍 > 尚未支援",
+      "spec_hash": "fd72b27bb54f",
+      "spec_id": "README.zh-TW.md::Zhiyienv > 檢查範圍 > 尚未支援",
       "spec_uri": "README.zh-TW.md",
       "status": "unlinked",
       "targets": [],
@@ -285,8 +285,8 @@
     {
       "missing_refs": [],
       "rule_id": null,
-      "spec_hash": "75f3b64d0c27",
-      "spec_id": "README.zh-TW.md::Zunenv > 設定檔（`zunenv.toml`）",
+      "spec_hash": "bd018a9b1d60",
+      "spec_id": "README.zh-TW.md::Zhiyienv > 設定檔（`zhiyienv.toml`）",
       "spec_uri": "README.zh-TW.md",
       "status": "unlinked",
       "targets": [],
@@ -295,13 +295,13 @@
     {
       "missing_refs": [],
       "rule_id": "linker.v2.explicit",
-      "spec_hash": "d3a5f374bc21",
-      "spec_id": "README.zh-TW.md::Zunenv > GitHub Actions",
+      "spec_hash": "9c0485ed4a33",
+      "spec_id": "README.zh-TW.md::Zhiyienv > GitHub Actions",
       "spec_uri": "README.zh-TW.md",
       "status": "linked",
       "targets": [
         {
-          "fingerprint": "2e8b68ad3eed",
+          "fingerprint": "e2b4208ca77d",
           "kind": "file",
           "target_id": "pyproject.toml",
           "uri": "pyproject.toml"
@@ -319,7 +319,7 @@
       ],
       "rule_id": null,
       "spec_hash": "fd54cec2689b",
-      "spec_id": "README.zh-TW.md::Zunenv > 真實專案實測（`v0.2.1`，單次冷掃）",
+      "spec_id": "README.zh-TW.md::Zhiyienv > 真實專案實測（`v0.2.1`，單次冷掃）",
       "spec_uri": "README.zh-TW.md",
       "status": "unlinked",
       "targets": [],
@@ -328,13 +328,13 @@
     {
       "missing_refs": [],
       "rule_id": "linker.v2.file_ref",
-      "spec_hash": "c422d682d1ff",
-      "spec_id": "README.zh-TW.md::Zunenv > 架構",
+      "spec_hash": "8d98a1f77611",
+      "spec_id": "README.zh-TW.md::Zhiyienv > 架構",
       "spec_uri": "README.zh-TW.md",
       "status": "linked",
       "targets": [
         {
-          "fingerprint": "19f57beb0c5a",
+          "fingerprint": "a21db519c73d",
           "kind": "file",
           "target_id": "cli.py",
           "uri": "cli.py"
@@ -382,16 +382,16 @@
           "uri": "rules_default.py"
         },
         {
-          "fingerprint": "2b668762a855",
+          "fingerprint": "102b119fb478",
           "kind": "file",
           "target_id": "store.py",
           "uri": "store.py"
         },
         {
-          "fingerprint": "47851dcf8095",
+          "fingerprint": "dd8cb08b56ec",
           "kind": "file",
-          "target_id": "zunenv/__init__.py",
-          "uri": "zunenv/__init__.py"
+          "target_id": "zhiyienv/__init__.py",
+          "uri": "zhiyienv/__init__.py"
         }
       ],
       "unresolved_refs": []
@@ -399,8 +399,8 @@
     {
       "missing_refs": [],
       "rule_id": null,
-      "spec_hash": "c8114a698a39",
-      "spec_id": "README.zh-TW.md::Zunenv > 授權條款",
+      "spec_hash": "16d5555f8b99",
+      "spec_id": "README.zh-TW.md::Zhiyienv > 授權條款",
       "spec_uri": "README.zh-TW.md",
       "status": "unlinked",
       "targets": [],
@@ -777,23 +777,23 @@
     "store.py::validate_fact_fields",
     "store.py::validate_verdict_fields",
     "store.py::walk_repo",
-    "zunenv/__init__.py",
-    "zunenv/__init__.py::_HELP_TEXT",
-    "zunenv/__init__.py::main",
-    "zunenv/__init__.py::run_cli",
-    "zunenv/__main__.py",
-    "zunenv/_loader.py",
-    "zunenv/_loader.py::_core_dir",
-    "zunenv/_loader.py::load_cli"
+    "zhiyienv/__init__.py",
+    "zhiyienv/__init__.py::_HELP_TEXT",
+    "zhiyienv/__init__.py::main",
+    "zhiyienv/__init__.py::run_cli",
+    "zhiyienv/__main__.py",
+    "zhiyienv/_loader.py",
+    "zhiyienv/_loader.py::_core_dir",
+    "zhiyienv/_loader.py::load_cli"
   ],
   "rule_provenance": "b8e061cc3062",
   "schema_version": "2.0",
   "uncovered_targets": [
     "README.zh-TW.md",
-    "zunenv/__main__.py",
-    "zunenv/_loader.py",
-    "zunenv/_loader.py::_core_dir",
-    "zunenv/_loader.py::load_cli"
+    "zhiyienv/__main__.py",
+    "zhiyienv/_loader.py",
+    "zhiyienv/_loader.py::_core_dir",
+    "zhiyienv/_loader.py::load_cli"
   ],
   "unreadable_targets": []
 }

@@ -15,11 +15,11 @@
    ],
    "預期": {
     "exit_code": 0,
-    "stdout": "zunenv: cleared f1\n",
+    "stdout": "zhiyienv: cleared f1\n",
     "stderr": ""
    },
    "先有的檔": {
-    "r/zunenv.decisions.json": "[{\"finding_id\": \"f1\", \"fingerprint\": \"abc123abc123\", \"status\": \"accepted\", \"reason\": \"ok\", \"target_boundary\": null}]"
+    "r/zhiyienv.decisions.json": "[{\"finding_id\": \"f1\", \"fingerprint\": \"abc123abc123\", \"status\": \"accepted\", \"reason\": \"ok\", \"target_boundary\": null}]"
    }
   },
   {
@@ -40,7 +40,7 @@
     "stderr": ""
    },
    "先有的檔": {
-    "r/zunenv.decisions.json": "[{\"finding_id\": \"f1\", \"fingerprint\": \"abc123abc123\", \"status\": \"accepted\", \"reason\": \"ok\", \"target_boundary\": null}]"
+    "r/zhiyienv.decisions.json": "[{\"finding_id\": \"f1\", \"fingerprint\": \"abc123abc123\", \"status\": \"accepted\", \"reason\": \"ok\", \"target_boundary\": null}]"
    }
   },
   {
@@ -57,11 +57,11 @@
    ],
    "預期": {
     "exit_code": 0,
-    "stdout": "zunenv: cleared missing\n",
+    "stdout": "zhiyienv: cleared missing\n",
     "stderr": ""
    },
    "先有的檔": {
-    "r/zunenv.decisions.json": "[{\"finding_id\": \"f1\", \"fingerprint\": \"abc123abc123\", \"status\": \"accepted\", \"reason\": \"ok\", \"target_boundary\": null}]"
+    "r/zhiyienv.decisions.json": "[{\"finding_id\": \"f1\", \"fingerprint\": \"abc123abc123\", \"status\": \"accepted\", \"reason\": \"ok\", \"target_boundary\": null}]"
    }
   }
  ]

@@ -25,7 +25,7 @@
      "coverage": {}
     }
    ],
-   "預期": "zunenv: r (mode=service, exit 0)\naligned=1 drift=0 undecided=0 decided=0 stale_decisions=0\n"
+   "預期": "zhiyienv: r (mode=service, exit 0)\naligned=1 drift=0 undecided=0 decided=0 stale_decisions=0\n"
   },
   {
    "名字": "optional_missing_declaration_service_hint_and_drift_cause",
@@ -63,7 +63,7 @@
      "coverage": {}
     }
    ],
-   "預期": "zunenv: r (mode=service, exit 1)\naligned=0 drift=1 undecided=0 decided=0 stale_decisions=0\n[missing_declaration] f1 (A@app_runtime) (optional) a.py:3 — no declaration\nhint: 1 optional read(s) (with defaults) flagged under mode=service (use --mode cli for CLI/library repos, or decide --status ignored_optional)\nexit 1 caused by: 1 drift\n"
+   "預期": "zhiyienv: r (mode=service, exit 1)\naligned=0 drift=1 undecided=0 decided=0 stale_decisions=0\n[missing_declaration] f1 (A@app_runtime) (optional) a.py:3 — no declaration\nhint: 1 optional read(s) (with defaults) flagged under mode=service (use --mode cli for CLI/library repos, or decide --status ignored_optional)\nexit 1 caused by: 1 drift\n"
   },
   {
    "名字": "blind_spot_matching_finding_id_omits_file_location_and_cli_mode_no_hint",
@@ -99,7 +99,7 @@
      "coverage": {}
     }
    ],
-   "預期": "zunenv: r (mode=cli, exit 1)\naligned=0 drift=0 undecided=1 decided=0 stale_decisions=0\n[undecided] blind_spot::foo.py — cannot parse\nexit 1 caused by: 1 undecided\n"
+   "預期": "zhiyienv: r (mode=cli, exit 1)\naligned=0 drift=0 undecided=1 decided=0 stale_decisions=0\n[undecided] blind_spot::foo.py — cannot parse\nexit 1 caused by: 1 undecided\n"
   },
   {
    "名字": "blind_spot_other_finding_id_keeps_location_and_reason_fallback",
@@ -139,7 +139,7 @@
      "coverage": {}
     }
    ],
-   "預期": "zunenv: r (mode=service, exit 0)\naligned=0 drift=0 undecided=0 decided=1 stale_decisions=0\n[drift] blind_spot::x [decided:accepted/active] foo.py:7 — changed\n"
+   "預期": "zhiyienv: r (mode=service, exit 0)\naligned=0 drift=0 undecided=0 decided=1 stale_decisions=0\n[drift] blind_spot::x [decided:accepted/active] foo.py:7 — changed\n"
   },
   {
    "名字": "env_var_required_decided_stale_detail_preferred_and_stale_cause",
@@ -182,7 +182,7 @@
      "coverage": {}
     }
    ],
-   "預期": "zunenv: r (mode=service, exit 1)\naligned=0 drift=1 undecided=0 decided=1 stale_decisions=1\n[drift] f2 (X@test) (required) [decided:accepted/stale] b.py:5 — boom\nexit 1 caused by: 1 drift, 1 stale_decision(s)\n"
+   "預期": "zhiyienv: r (mode=service, exit 1)\naligned=0 drift=1 undecided=0 decided=1 stale_decisions=1\n[drift] f2 (X@test) (required) [decided:accepted/stale] b.py:5 — boom\nexit 1 caused by: 1 drift, 1 stale_decision(s)\n"
   },
   {
    "名字": "more_than_twenty_non_aligned_truncates_with_more_hint",
@@ -290,7 +290,7 @@
      "coverage": {}
     }
    ],
-   "預期": "zunenv: r (mode=service, exit 1)\naligned=0 drift=21 undecided=0 decided=0 stale_decisions=0\n[drift] f0\n[drift] f1\n[drift] f2\n[drift] f3\n[drift] f4\n[drift] f5\n[drift] f6\n[drift] f7\n[drift] f8\n[drift] f9\n[drift] f10\n[drift] f11\n[drift] f12\n[drift] f13\n[drift] f14\n[drift] f15\n[drift] f16\n[drift] f17\n[drift] f18\n[drift] f19\n... and 1 more (use --json to see all)\nexit 1 caused by: 21 drift\n"
+   "預期": "zhiyienv: r (mode=service, exit 1)\naligned=0 drift=21 undecided=0 decided=0 stale_decisions=0\n[drift] f0\n[drift] f1\n[drift] f2\n[drift] f3\n[drift] f4\n[drift] f5\n[drift] f6\n[drift] f7\n[drift] f8\n[drift] f9\n[drift] f10\n[drift] f11\n[drift] f12\n[drift] f13\n[drift] f14\n[drift] f15\n[drift] f16\n[drift] f17\n[drift] f18\n[drift] f19\n... and 1 more (use --json to see all)\nexit 1 caused by: 21 drift\n"
   },
   {
    "名字": "exit_nonzero_with_zero_counts_falls_back_to_unresolved_blind_spots",
@@ -313,7 +313,7 @@
      "coverage": {}
     }
    ],
-   "預期": "zunenv: r (mode=service, exit 1)\naligned=0 drift=0 undecided=0 decided=0 stale_decisions=0\nexit 1 caused by: unresolved blind spots\n"
+   "預期": "zhiyienv: r (mode=service, exit 1)\naligned=0 drift=0 undecided=0 decided=0 stale_decisions=0\nexit 1 caused by: unresolved blind spots\n"
   }
  ]
 }

@@ -1,4 +1,4 @@
-"""Verify `zunenv` package namespace isolation against colliding user modules."""
+"""Verify `zhiyienv` package namespace isolation against colliding user modules."""
 
 from __future__ import annotations
 
@@ -13,9 +13,9 @@ from pathlib import Path
 REPO_ROOT = Path(__file__).resolve().parent.parent
 
 
-class ZunenvPackagingIsolationTest(unittest.TestCase):
-    def test_hostile_user_model_and_cli_in_cwd_do_not_break_zunenv(self):
-        with tempfile.TemporaryDirectory(prefix="zunenv_iso_") as user_dir:
+class ZhiyienvPackagingIsolationTest(unittest.TestCase):
+    def test_hostile_user_model_and_cli_in_cwd_do_not_break_zhiyienv(self):
+        with tempfile.TemporaryDirectory(prefix="zhiyienv_iso_") as user_dir:
             with open(os.path.join(user_dir, "model.py"), "w", encoding="utf-8") as fh:
                 fh.write('raise RuntimeError("USER MODEL COLLISION")\n')
             with open(os.path.join(user_dir, "cli.py"), "w", encoding="utf-8") as fh:
@@ -26,7 +26,7 @@ class ZunenvPackagingIsolationTest(unittest.TestCase):
             env = dict(os.environ)
             env["PYTHONPATH"] = str(REPO_ROOT)
             proc = subprocess.run(
-                [sys.executable, "-m", "zunenv", "check", ".", "--json"],
+                [sys.executable, "-m", "zhiyienv", "check", ".", "--json"],
                 cwd=user_dir,
                 env=env,
                 capture_output=True,
@@ -38,12 +38,12 @@ class ZunenvPackagingIsolationTest(unittest.TestCase):
             found = {(v["boundary"], v["var"]): v["verdict"] for v in report["verdicts"]}
             self.assertEqual(found.get(("app_runtime", "ISOLATED_VAR")), "missing_declaration")
 
-    def test_import_zunenv_does_not_leak_internal_modules_into_sys_modules(self):
+    def test_import_zhiyienv_does_not_leak_internal_modules_into_sys_modules(self):
         env = dict(os.environ)
         env["PYTHONPATH"] = str(REPO_ROOT)
         code = (
-            "import sys, zunenv\n"
-            "res = zunenv.run_cli(['check', '.'])\n"
+            "import sys, zhiyienv\n"
+            "res = zhiyienv.run_cli(['check', '.'])\n"
             "leaked = [m for m in ('model', 'cli', 'store', 'core_reconcile') if m in sys.modules]\n"
             "assert not leaked, f'leaked: {leaked}'\n"
             "print('OK')\n"

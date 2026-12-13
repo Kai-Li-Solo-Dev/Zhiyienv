@@ -35,5 +35,5 @@ REQ-4: PASS - `run_cli` and `main` handle the full lifecycle, including `ValueEr
 VERDICT: PASS
 
 ---
-Next: `zunft build-unit /home/kai/products/zunenv/units/cli`
+Next: `zhiyi build-unit /home/kai/products/zhiyienv/units/cli`
 [MAINTAINER CHECK]: NEVER hand-write unit core code — run `build-unit` so the blind Code Builder + AST simplicity gate prove every function.

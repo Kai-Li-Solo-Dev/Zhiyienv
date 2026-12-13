@@ -666,7 +666,7 @@ def walk_repo(repo_path, exclude_dirs=None, exclude_files=None, max_file_bytes=5
     if type(max_file_bytes) is not int or max_file_bytes <= 0:
         raise ValueError("max_file_bytes must be a positive int")
     dirs = {".git", "node_modules", ".venv", "venv", "target", "dist", "build", "__pycache__", ".next", ".mypy_cache", ".pytest_cache", ".ruff_cache", "vendor", "coverage", ".tox"} | set(exclude_dirs or [])
-    files = {".zunenv.json", "zunenv.decisions.json", "zunenv.toml"} | set(exclude_files or [])
+    files = {".zhiyienv.json", "zhiyienv.decisions.json", "zhiyienv.toml"} | set(exclude_files or [])
     return _walk_collect(base, dirs, files, max_file_bytes)
 
 
@@ -683,7 +683,7 @@ def _default_config():
 
 def _normalize_config(table):
     if not isinstance(table, dict):
-        raise ValueError("zunenv table must be a table")
+        raise ValueError("zhiyienv table must be a table")
     out = _default_config()
     out["exclude_dirs"] = normalize_str_list(table.get("exclude_dirs", []), "exclude_dirs")
     out["exclude_files"] = normalize_str_list(table.get("exclude_files", []), "exclude_files")
@@ -708,19 +708,19 @@ def _normalize_config(table):
 
 def load_config(repo_path):
     base = _require_nonempty_path(repo_path)
-    path = os.path.join(base, "zunenv.toml")
+    path = os.path.join(base, "zhiyienv.toml")
     if not os.path.isfile(path):
         return _default_config()
     try:
         with open(path, "r", encoding="utf-8") as f:
             raw = f.read()
     except (OSError, UnicodeError) as exc:
-        raise ValueError("cannot read zunenv.toml: " + str(exc))
+        raise ValueError("cannot read zhiyienv.toml: " + str(exc))
     try:
         data = tomllib.loads(raw)
     except tomllib.TOMLDecodeError as exc:
-        raise ValueError("invalid zunenv.toml: " + str(exc))
-    return _normalize_config(data.get("zunenv", {}))
+        raise ValueError("invalid zhiyienv.toml: " + str(exc))
+    return _normalize_config(data.get("zhiyienv", {}))
 
 
 def _read_json(path, label):
@@ -758,12 +758,12 @@ def _validate_decision(item):
 
 def load_decisions(repo_path):
     base = _require_nonempty_path(repo_path)
-    path = os.path.join(base, "zunenv.decisions.json")
+    path = os.path.join(base, "zhiyienv.decisions.json")
     if not os.path.isfile(path):
         return []
-    data = _read_json(path, "zunenv.decisions.json")
+    data = _read_json(path, "zhiyienv.decisions.json")
     if not isinstance(data, list):
-        raise ValueError("zunenv.decisions.json must contain a list")
+        raise ValueError("zhiyienv.decisions.json must contain a list")
     return [_validate_decision(item) for item in data]
 
 
@@ -772,19 +772,19 @@ def save_decisions(repo_path, decisions):
     if not isinstance(decisions, list):
         raise ValueError("decisions must be a list")
     cleaned = [_validate_decision(d) for d in decisions]
-    path = os.path.join(base, "zunenv.decisions.json")
-    _write_json(path, cleaned, "zunenv.decisions.json")
+    path = os.path.join(base, "zhiyienv.decisions.json")
+    _write_json(path, cleaned, "zhiyienv.decisions.json")
     return path
 
 
 def load_baseline(repo_path):
     base = _require_nonempty_path(repo_path)
-    path = os.path.join(base, ".zunenv.json")
+    path = os.path.join(base, ".zhiyienv.json")
     if not os.path.isfile(path):
         return None
-    data = _read_json(path, ".zunenv.json")
+    data = _read_json(path, ".zhiyienv.json")
     if not isinstance(data, dict):
-        raise ValueError(".zunenv.json must contain an object")
+        raise ValueError(".zhiyienv.json must contain an object")
     return data
 
 
@@ -792,6 +792,6 @@ def save_baseline(repo_path, baseline):
     base = _require_nonempty_path(repo_path)
     if not isinstance(baseline, dict):
         raise ValueError("baseline must be a dict")
-    path = os.path.join(base, ".zunenv.json")
-    _write_json(path, baseline, ".zunenv.json")
+    path = os.path.join(base, ".zhiyienv.json")
+    _write_json(path, baseline, ".zhiyienv.json")
     return path

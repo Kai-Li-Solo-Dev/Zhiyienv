@@ -1,6 +1,6 @@
 # model — Design
 
-Pure data-contract unit for `zunenv`. It does no I/O and uses only the stdlib (`hashlib`, `re`). The constants `ROLES`, `VERDICTS`, `DECISION_STATUSES` and the compiled regexes `ENV_NAME_RE`, `NAME_PREFIX_RE`, `FINGERPRINT_RE` come from `import.txt`. Do not redefine them.
+Pure data-contract unit for `zhiyienv`. It does no I/O and uses only the stdlib (`hashlib`, `re`). The constants `ROLES`, `VERDICTS`, `DECISION_STATUSES` and the compiled regexes `ENV_NAME_RE`, `NAME_PREFIX_RE`, `FINGERPRINT_RE` come from `import.txt`. Do not redefine them.
 
 Shared conventions:
 - Every validation failure raises `ValueError` through `require(cond, message)`. The exact message strings are given per function.

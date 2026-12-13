@@ -128,7 +128,7 @@ Conventions used everywhere and asserted by tests:
   7. `return {"key": "files", "item": {"path": rel, "kind": kind, "text": text}}`.
 - 例子：
   - `_file_record("/repo", "app.py", set(), 512000)` → `{"key": "files", "item": {"path": "app.py", "kind": "python", "text": "x = 1\n"}}`.
-  - `_file_record("/repo", ".zunenv.json", {".zunenv.json"}, 512000)` → `{"key": "excluded", "item": {"path": ".zunenv.json", "rule": "excluded_file"}}`.
+  - `_file_record("/repo", ".zhiyienv.json", {".zhiyienv.json"}, 512000)` → `{"key": "excluded", "item": {"path": ".zhiyienv.json", "rule": "excluded_file"}}`.
   - `_file_record("/repo", "big.py", set(), 4)` (file is 10 bytes) → `{"key": "excluded", "item": {"path": "big.py", "rule": "max_file_bytes"}}`.
   - `_file_record("/repo", "README", set(), 512000)` with `classify_unsupported_file("README") is None` → `{"key": "skip", "item": None}`.
 
@@ -155,13 +155,13 @@ Conventions used everywhere and asserted by tests:
   2. If `not os.path.isdir(base)` → `raise ValueError("repo_path is not an existing directory: " + base)`.
   3. If `type(max_file_bytes) is not int` or `max_file_bytes <= 0` → `raise ValueError("max_file_bytes must be a positive int")`.
   4. `dirs = {".git", "node_modules", ".venv", "venv", "target", "dist", "build", "__pycache__", ".next", ".mypy_cache", ".pytest_cache", ".ruff_cache", "vendor", "coverage", ".tox"} | set(exclude_dirs or [])`.
-  5. `files = {".zunenv.json", "zunenv.decisions.json", "zunenv.toml"} | set(exclude_files or [])`.
+  5. `files = {".zhiyienv.json", "zhiyienv.decisions.json", "zhiyienv.toml"} | set(exclude_files or [])`.
   6. `return _walk_collect(base, dirs, files, max_file_bytes)` (do NOT re-implement the loop here).
 - 例子：
-  - `walk_repo("/repo")` where `/repo` holds `.env` = `"A=1\n"`, `app.py` = `"x = 1\n"`, `.zunenv.json`, `node_modules/x.js` returns
+  - `walk_repo("/repo")` where `/repo` holds `.env` = `"A=1\n"`, `app.py` = `"x = 1\n"`, `.zhiyienv.json`, `node_modules/x.js` returns
     `{"files": [{"path": ".env", "kind": "env_file", "text": "A=1\n"}, {"path": "app.py", "kind": "python", "text": "x = 1\n"}],
       "scanned": [".env", "app.py"],
-      "excluded": [{"path": ".zunenv.json", "rule": "excluded_file"}, {"path": "node_modules/x.js", "rule": "excluded_dir"}],
+      "excluded": [{"path": ".zhiyienv.json", "rule": "excluded_file"}, {"path": "node_modules/x.js", "rule": "excluded_dir"}],
       "unsupported": [], "unreadable": []}`.
   - `walk_repo("")` → `ValueError("repo_path must be a non-empty string")`.
   - `walk_repo(None)` → `ValueError("repo_path must be a non-empty string")`.
@@ -178,10 +178,10 @@ Conventions used everywhere and asserted by tests:
   - `_default_config()` → `{"exclude_dirs": [], "exclude_files": [], "extra_external": [], "service_owners": {}, "reconcile_boundaries": None, "mode": "service"}`.
 
 ### _normalize_config
-- 拿到：`table: object` (the raw `[zunenv]` TOML table or `{}`)
+- 拿到：`table: object` (the raw `[zhiyienv]` TOML table or `{}`)
 - 交出：`dict` with all 6 config keys, normalized & validated
 - 要做的事：
-  1. If `not isinstance(table, dict)` → `raise ValueError("zunenv table must be a table")`.
+  1. If `not isinstance(table, dict)` → `raise ValueError("zhiyienv table must be a table")`.
   2. `out = _default_config()`.
   3. `out["exclude_dirs"] = normalize_str_list(table.get("exclude_dirs", []), "exclude_dirs")`.
   4. `out["exclude_files"] = normalize_str_list(table.get("exclude_files", []), "exclude_files")`.
@@ -193,7 +193,7 @@ Conventions used everywhere and asserted by tests:
 - 例子：
   - `_normalize_config({})` → `{"exclude_dirs": [], "exclude_files": [], "extra_external": [], "service_owners": {}, "reconcile_boundaries": None, "mode": "service"}`.
   - `_normalize_config({"exclude_dirs": ["tmp"], "reconcile_boundaries": ["runtime"], "mode": "cli"})` → `{"exclude_dirs": ["tmp"], "exclude_files": [], "extra_external": [], "service_owners": {}, "reconcile_boundaries": ["runtime"], "mode": "cli"}`.
-  - `_normalize_config([])` → `ValueError("zunenv table must be a table")`.
+  - `_normalize_config([])` → `ValueError("zhiyienv table must be a table")`.
   - `_normalize_config({"service_owners": ["a"]})` → `ValueError("service_owners must be a map of strings to strings")`.
   - `_normalize_config({"mode": "bogus"})` → `ValueError("mode must be 'service', 'cli', or 'library'")`.
 
@@ -202,25 +202,25 @@ Conventions used everywhere and asserted by tests:
 - 交出：`dict` (normalized config, 6 keys including `mode`)
 - 要做的事：
   1. `base = _require_nonempty_path(repo_path)`.
-  2. `path = os.path.join(base, "zunenv.toml")`; if `not os.path.isfile(path)` → `return _default_config()`.
-  3. `try:` open `path` in `"r"` with `encoding="utf-8"` and read into `raw`; `except (OSError, UnicodeError) as exc:` → `raise ValueError("cannot read zunenv.toml: " + str(exc))`.
-  4. `try: data = tomllib.loads(raw)`; `except tomllib.TOMLDecodeError as exc:` → `raise ValueError("invalid zunenv.toml: " + str(exc))`.
-  5. `return _normalize_config(data.get("zunenv", {}))`.
+  2. `path = os.path.join(base, "zhiyienv.toml")`; if `not os.path.isfile(path)` → `return _default_config()`.
+  3. `try:` open `path` in `"r"` with `encoding="utf-8"` and read into `raw`; `except (OSError, UnicodeError) as exc:` → `raise ValueError("cannot read zhiyienv.toml: " + str(exc))`.
+  4. `try: data = tomllib.loads(raw)`; `except tomllib.TOMLDecodeError as exc:` → `raise ValueError("invalid zhiyienv.toml: " + str(exc))`.
+  5. `return _normalize_config(data.get("zhiyienv", {}))`.
 - 例子：
-  - repo without `zunenv.toml` → `{"exclude_dirs": [], "exclude_files": [], "extra_external": [], "service_owners": {}, "reconcile_boundaries": None, "mode": "service"}`.
-  - `zunenv.toml` = `"[zunenv]\nexclude_dirs = [\"tmp\"]\n"` → `{"exclude_dirs": ["tmp"], "exclude_files": [], "extra_external": [], "service_owners": {}, "reconcile_boundaries": None, "mode": "service"}`.
-  - `zunenv.toml` = `"[zunenv\n"` → `ValueError("invalid zunenv.toml: ...")`.
+  - repo without `zhiyienv.toml` → `{"exclude_dirs": [], "exclude_files": [], "extra_external": [], "service_owners": {}, "reconcile_boundaries": None, "mode": "service"}`.
+  - `zhiyienv.toml` = `"[zhiyienv]\nexclude_dirs = [\"tmp\"]\n"` → `{"exclude_dirs": ["tmp"], "exclude_files": [], "extra_external": [], "service_owners": {}, "reconcile_boundaries": None, "mode": "service"}`.
+  - `zhiyienv.toml` = `"[zhiyienv\n"` → `ValueError("invalid zhiyienv.toml: ...")`.
   - `load_config("")` → `ValueError("repo_path must be a non-empty string")`.
 
 ### _read_json
-- 拿到：`path: str`, `label: str` (file name used in error messages, e.g. `".zunenv.json"`)
+- 拿到：`path: str`, `label: str` (file name used in error messages, e.g. `".zhiyienv.json"`)
 - 交出：`object` (parsed JSON value); raises `ValueError` on read/parse failure
 - 要做的事：
   1. `try:` open `path` in `"r"` with `encoding="utf-8"` and read into `raw`; `except (OSError, UnicodeError) as exc:` → `raise ValueError("cannot read " + label + ": " + str(exc))`.
   2. `try: return json.loads(raw)`; `except json.JSONDecodeError as exc:` → `raise ValueError("invalid JSON in " + label + ": " + str(exc))`.
 - 例子：
   - file content `"[]"` → `[]`.
-  - file content `"{"` with label `".zunenv.json"` → `ValueError("invalid JSON in .zunenv.json: ...")`.
+  - file content `"{"` with label `".zhiyienv.json"` → `ValueError("invalid JSON in .zhiyienv.json: ...")`.
 
 ### _write_json
 - 拿到：`path: str`, `data: object`, `label: str`
@@ -248,28 +248,28 @@ Conventions used everywhere and asserted by tests:
 - 交出：`list[dict]` (each item passed through `_validate_decision`, with keys `finding_id`, `fingerprint`, `status`, `reason`, `target_boundary`)
 - 要做的事：
   1. `base = _require_nonempty_path(repo_path)`.
-  2. `path = os.path.join(base, "zunenv.decisions.json")`; if `not os.path.isfile(path)` → `return []`.
-  3. `data = _read_json(path, "zunenv.decisions.json")`.
-  4. If `not isinstance(data, list)` → `raise ValueError("zunenv.decisions.json must contain a list")`.
+  2. `path = os.path.join(base, "zhiyienv.decisions.json")`; if `not os.path.isfile(path)` → `return []`.
+  3. `data = _read_json(path, "zhiyienv.decisions.json")`.
+  4. If `not isinstance(data, list)` → `raise ValueError("zhiyienv.decisions.json must contain a list")`.
   5. `return [_validate_decision(item) for item in data]`.
 - 例子：
   - missing file → `[]`.
   - file content `"[]"` → `[]`.
-  - file content `"{}"` → `ValueError("zunenv.decisions.json must contain a list")`.
+  - file content `"{}"` → `ValueError("zhiyienv.decisions.json must contain a list")`.
   - file content `'[{"finding_id": "f1", "fingerprint": "abc123abc123", "status": "accepted", "reason": "ok"}]'` → `[make_decision("f1", "abc123abc123", "accepted", "ok", None)]`.
 
 ### save_decisions
 - 拿到：`repo_path: str`, `decisions: list[dict]`
-- 交出：`str` — the written path, exactly `os.path.join(repo_path, "zunenv.decisions.json")`
+- 交出：`str` — the written path, exactly `os.path.join(repo_path, "zhiyienv.decisions.json")`
 - 要做的事：
   1. `base = _require_nonempty_path(repo_path)`.
   2. If `not isinstance(decisions, list)` → `raise ValueError("decisions must be a list")`.
   3. `cleaned = [_validate_decision(d) for d in decisions]` (validates via `make_decision`; raises `ValueError` on bad item).
-  4. `path = os.path.join(base, "zunenv.decisions.json")`.
-  5. `_write_json(path, cleaned, "zunenv.decisions.json")`.
+  4. `path = os.path.join(base, "zhiyienv.decisions.json")`.
+  5. `_write_json(path, cleaned, "zhiyienv.decisions.json")`.
   6. `return path`.
 - 例子：
-  - `save_decisions("/tmp/r", [])` → returns `"/tmp/r/zunenv.decisions.json"`, file content exactly `"[]\n"`.
+  - `save_decisions("/tmp/r", [])` → returns `"/tmp/r/zhiyienv.decisions.json"`, file content exactly `"[]\n"`.
   - `save_decisions("/tmp/r", "x")` → `ValueError("decisions must be a list")`.
   - `save_decisions("", [])` → `ValueError("repo_path must be a non-empty string")`.
 
@@ -278,27 +278,27 @@ Conventions used everywhere and asserted by tests:
 - 交出：`dict | None`
 - 要做的事：
   1. `base = _require_nonempty_path(repo_path)`.
-  2. `path = os.path.join(base, ".zunenv.json")`; if `not os.path.isfile(path)` → `return None`.
-  3. `data = _read_json(path, ".zunenv.json")`.
-  4. If `not isinstance(data, dict)` → `raise ValueError(".zunenv.json must contain an object")`.
+  2. `path = os.path.join(base, ".zhiyienv.json")`; if `not os.path.isfile(path)` → `return None`.
+  3. `data = _read_json(path, ".zhiyienv.json")`.
+  4. If `not isinstance(data, dict)` → `raise ValueError(".zhiyienv.json must contain an object")`.
   5. `return data`.
 - 例子：
   - missing file → `None`.
   - file content `'{"vars": {}}'` → `{"vars": {}}`.
-  - file content `"[]"` → `ValueError(".zunenv.json must contain an object")`.
-  - file content `"{"` → `ValueError("invalid JSON in .zunenv.json: ...")`.
+  - file content `"[]"` → `ValueError(".zhiyienv.json must contain an object")`.
+  - file content `"{"` → `ValueError("invalid JSON in .zhiyienv.json: ...")`.
 
 ### save_baseline
 - 拿到：`repo_path: str`, `baseline: dict`
-- 交出：`str` — the written path, exactly `os.path.join(repo_path, ".zunenv.json")`
+- 交出：`str` — the written path, exactly `os.path.join(repo_path, ".zhiyienv.json")`
 - 要做的事：
   1. `base = _require_nonempty_path(repo_path)`.
   2. If `not isinstance(baseline, dict)` → `raise ValueError("baseline must be a dict")`.
-  3. `path = os.path.join(base, ".zunenv.json")`.
-  4. `_write_json(path, baseline, ".zunenv.json")`.
+  3. `path = os.path.join(base, ".zhiyienv.json")`.
+  4. `_write_json(path, baseline, ".zhiyienv.json")`.
   5. `return path`.
 - 例子：
-  - `save_baseline("/tmp/r", {})` → returns `"/tmp/r/.zunenv.json"`, file content exactly `"{}\n"`.
+  - `save_baseline("/tmp/r", {})` → returns `"/tmp/r/.zhiyienv.json"`, file content exactly `"{}\n"`.
   - `save_baseline("/tmp/r", [])` → `ValueError("baseline must be a dict")`.
   - `save_baseline(None, {})` → `ValueError("repo_path must be a non-empty string")`.
 
@@ -310,6 +310,6 @@ Conventions used everywhere and asserted by tests:
 
 Traceability detail (each clause → where it is implemented):
 - 1 signature/defaults → `walk_repo` step 4–6; 1 `ValueError` cases → `walk_repo` steps 1–3 + `_require_nonempty_path`; 1 built-in dirs → `walk_repo` step 4; 1 self-output files → `walk_repo` step 5; 1 sorted walk → `_walk_files` step 3; 1 dir/file exclusion records → `_dir_exclusion_rule` + `_file_record` step 1; 1 `max_file_bytes` rule → `_file_record` step 4; 1 kind classification → `_file_kind` / `_special_name_kind` / `_classify`; 1 unsupported delegation → `_classify` step 2–4; 1 read + unreadable → `_safe_size` / `_read_text` / `_file_record` steps 3 & 6; 1 output shape → `_walk_collect` step 1–3.
-- 2 validation of `repo_path` → `load_config` step 1; 2 missing file → default dict → `load_config` step 2 + `_default_config`; 2 `tomllib.loads` + invalid TOML error → `load_config` steps 3–4; 2 `[zunenv]` table + field validation/normalization → `_normalize_config` steps 1–8.
+- 2 validation of `repo_path` → `load_config` step 1; 2 missing file → default dict → `load_config` step 2 + `_default_config`; 2 `tomllib.loads` + invalid TOML error → `load_config` steps 3–4; 2 `[zhiyienv]` table + field validation/normalization → `_normalize_config` steps 1–8.
 - 3 `load_decisions` missing → `[]` → step 2; malformed/not-list `ValueError` → `_read_json` + `load_decisions` steps 3–4; per-item validation via `make_decision` → `_validate_decision`; `save_decisions` validation + pretty JSON + trailing newline + returned path → `save_decisions` steps 2–6 + `_write_json`.
 - 4 `load_baseline` missing → `None` → step 2; malformed/not-dict `ValueError` → `load_baseline` steps 3–4; `save_baseline` type check + pretty JSON + trailing newline + returned path → `save_baseline` steps 2–5 + `_write_json`.

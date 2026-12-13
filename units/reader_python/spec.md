@@ -1,7 +1,7 @@
 # reader_python Specification
 
 ## Goal
-Pure Python AST reader for `zunenv` (zero I/O, zero LLM, Python stdlib `ast` + `model` + `rules_default`). Extracts environment-variable `Fact`s and `Undecided` blind spots from Python source text: `os.getenv`, `os.environ.get`/`pop`, `os.environ["KEY"]` (distinguishing `ast.Load` reads from `ast.Store`/`ast.Del` writes), and Pydantic `BaseSettings` class fields (name, required/default, `env_prefix`).
+Pure Python AST reader for `zhiyienv` (zero I/O, zero LLM, Python stdlib `ast` + `model` + `rules_default`). Extracts environment-variable `Fact`s and `Undecided` blind spots from Python source text: `os.getenv`, `os.environ.get`/`pop`, `os.environ["KEY"]` (distinguishing `ast.Load` reads from `ast.Store`/`ast.Del` writes), and Pydantic `BaseSettings` class fields (name, required/default, `env_prefix`).
 
 ## Requirements
 1. **Top-level entry (`scan_python`)**:

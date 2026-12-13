@@ -23,7 +23,7 @@
     "vars": {}
    },
    "先有的檔": {
-    "r/.zunenv.json": "{\"vars\": {}}"
+    "r/.zhiyienv.json": "{\"vars\": {}}"
    }
   },
   {
@@ -38,7 +38,7 @@
     "丟出": "ValueError"
    },
    "先有的檔": {
-    "r/.zunenv.json": "[]"
+    "r/.zhiyienv.json": "[]"
    }
   },
   {
@@ -53,7 +53,7 @@
     "丟出": "ValueError"
    },
    "先有的檔": {
-    "r/.zunenv.json": "{bad json"
+    "r/.zhiyienv.json": "{bad json"
    }
   },
   {

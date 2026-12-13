@@ -31,19 +31,19 @@
    ],
    "參數": [
     "repo",
-    ".zunenv.json",
+    ".zhiyienv.json",
     [
-     ".zunenv.json"
+     ".zhiyienv.json"
     ],
     512000
    ],
    "先有的檔": {
-    "repo/.zunenv.json": "{}"
+    "repo/.zhiyienv.json": "{}"
    },
    "預期": {
     "key": "excluded",
     "item": {
-     "path": ".zunenv.json",
+     "path": ".zhiyienv.json",
      "rule": "excluded_file"
     }
    }

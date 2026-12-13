@@ -31,5 +31,5 @@ REQ-5: PASS - `default_mismatch_rules` returns the correct dictionary structure.
 VERDICT: PASS
 
 ---
-Next: `zunft build-unit /home/kai/products/zunenv/units/rules_default`
+Next: `zhiyi build-unit /home/kai/products/zhiyienv/units/rules_default`
 [MAINTAINER CHECK]: NEVER hand-write unit core code — run `build-unit` so the blind Code Builder + AST simplicity gate prove every function.

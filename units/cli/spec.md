@@ -1,7 +1,7 @@
 # cli Specification
 
 ## Goal
-Top-level CLI orchestration and output formatting for `zunenv`. Connects `store`, all four readers (`reader_python`, `reader_js_ts`, `reader_rust`, `reader_config`), `rules_default`, and `core_reconcile` into a single deterministic CLI supporting both concise human-readable text output and structured JSON output (`--json`) for AI agents and CI pipelines.
+Top-level CLI orchestration and output formatting for `zhiyienv`. Connects `store`, all four readers (`reader_python`, `reader_js_ts`, `reader_rust`, `reader_config`), `rules_default`, and `core_reconcile` into a single deterministic CLI supporting both concise human-readable text output and structured JSON output (`--json`) for AI agents and CI pipelines.
 
 ## Requirements
 1. **Argument parsing (`parse_argv`)**:
@@ -44,7 +44,7 @@ Top-level CLI orchestration and output formatting for `zunenv`. Connects `store`
    - Signature: `format_report(report: dict, as_json: bool = False) -> str`.
    - If `as_json` is `True`: return `json.dumps(report, indent=2, sort_keys=True) + "\n"`.
    - Otherwise return concise plain text showing:
-     - Header line: `zunenv: <repo> (mode=<mode>, exit <exit_code>)` (defaulting `mode` to `"service"` if omitted)
+     - Header line: `zhiyienv: <repo> (mode=<mode>, exit <exit_code>)` (defaulting `mode` to `"service"` if omitted)
      - Summary line with counts of `aligned`, `drift`, `undecided`, `decided`, `stale_decisions` (where `drift` and `undecided` reflect unresolved items only)
      - Up to the first 20 non-aligned verdicts (both env-var verdicts and unified `blind_spot` verdicts):
        - For env-var verdicts (`var` is a string): `[STATUS] <finding_id> (<var>@<boundary>)[ (required)|(optional)][ [decided:<status>/<state>]][ <file>:<line>][ — <detail>]`

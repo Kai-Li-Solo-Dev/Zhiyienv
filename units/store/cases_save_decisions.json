@@ -10,7 +10,7 @@
     "r",
     []
    ],
-   "預期": "r/zunenv.decisions.json",
+   "預期": "r/zhiyienv.decisions.json",
    "先有的檔": {
     "r/.keep": ""
    }
@@ -31,7 +31,7 @@
      }
     ]
    ],
-   "預期": "r/zunenv.decisions.json",
+   "預期": "r/zhiyienv.decisions.json",
    "先有的檔": {
     "r/.keep": ""
    }
