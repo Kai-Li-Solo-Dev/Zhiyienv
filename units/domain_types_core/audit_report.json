@@ -1,0 +1,22 @@
+{
+  "role": "co_auditor",
+  "verdict": "PASS",
+  "rule_findings": [],
+  "ai_findings": [],
+  "unchecked": [],
+  "human_decisions": [],
+  "citations": [
+    {
+      "source": "units/domain_types_core/spec.md",
+      "quote": "- **Layer**: Layer 2 (Zero I/O, Pure Python 3.11+ stdlib, Zero `env_var` logic, Zero Layer 1 imports)"
+    },
+    {
+      "source": "units/domain_types_core/spec.md",
+      "quote": "- Every Domain Type key MUST always be present even when `facts == []`."
+    },
+    {
+      "source": "units/domain_types_core/design.md",
+      "quote": "All 4 `pack` dicts are passed through `compact_pack_to_budget(pack)` before `schema_core.make_domain_envelope(...)`."
+    }
+  ]
+}

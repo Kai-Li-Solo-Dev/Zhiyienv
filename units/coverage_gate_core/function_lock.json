@@ -1,0 +1,65 @@
+[
+  {
+    "name": "_require_non_neg_int",
+    "visibility": "helper",
+    "cc": 4,
+    "nesting": 1,
+    "lines": 4
+  },
+  {
+    "name": "_extract_path",
+    "visibility": "helper",
+    "cc": 4,
+    "nesting": 1,
+    "lines": 6
+  },
+  {
+    "name": "_extract_bucket",
+    "visibility": "helper",
+    "cc": 3,
+    "nesting": 1,
+    "lines": 5
+  },
+  {
+    "name": "_validate_and_extract_buckets",
+    "visibility": "helper",
+    "cc": 2,
+    "nesting": 1,
+    "lines": 6
+  },
+  {
+    "name": "_is_own_state_path",
+    "visibility": "helper",
+    "cc": 3,
+    "nesting": 1,
+    "lines": 5
+  },
+  {
+    "name": "_find_leaked_paths",
+    "visibility": "helper",
+    "cc": 4,
+    "nesting": 2,
+    "lines": 7
+  },
+  {
+    "name": "_find_overlaps",
+    "visibility": "helper",
+    "cc": 4,
+    "nesting": 2,
+    "lines": 6
+  },
+  {
+    "name": "_build_counts",
+    "visibility": "helper",
+    "cc": 2,
+    "nesting": 1,
+    "lines": 4
+  },
+  {
+    "name": "verify_coverage",
+    "visibility": "public",
+    "cc": 5,
+    "nesting": 1,
+    "lines": 20
+  }
+]

@@ -1,0 +1,17 @@
+{
+  "unit": "python_reader_core",
+  "cases": [
+    {
+      "id": "ACC-PYR-01",
+      "spec_id": "SPEC-PYR-01",
+      "kind": "paper",
+      "description": "Conditional alias (os.environ if ... else ...) and constant-table loop never produce silent false clean."
+    },
+    {
+      "id": "ACC-PYR-02",
+      "spec_id": "SPEC-PYR-02",
+      "kind": "paper",
+      "description": "dict(os.environ, K=v) with python -m pkg emits child_process provider; indirect env var emits indirect_spawn_env; pure dict(os.environ) is passthrough."
+    }
+  ]
+}

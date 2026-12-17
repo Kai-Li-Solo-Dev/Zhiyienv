@@ -1,0 +1,18 @@
+{
+  "role": "co_auditor",
+  "verdict": "PASS",
+  "rule_findings": [],
+  "ai_findings": [],
+  "unchecked": [],
+  "human_decisions": [],
+  "citations": [
+    {
+      "source": "units/gha_reader_core/spec.md",
+      "quote": "Parse via `yaml_subset_core.parse_yaml_subset(content, file_path, contract_kind=\"env_var\", boundary=\"ci_workflow\")` and preserve ALL returned `blind_spots` (including `run: |` with `${{ }}`)."
+    },
+    {
+      "source": "units/gha_reader_core/design.md",
+      "quote": "Preserve ALL `blind_spots` from `parsed[\"blind_spots\"]` without filtering or mutation."
+    }
+  ]
+}

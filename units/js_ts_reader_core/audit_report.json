@@ -1,0 +1,22 @@
+{
+  "role": "co_auditor",
+  "verdict": "PASS",
+  "rule_findings": [],
+  "ai_findings": [],
+  "unchecked": [],
+  "human_decisions": [],
+  "citations": [
+    {
+      "source": "units/js_ts_reader_core/spec.md",
+      "quote": "`process.env.KEY`, `process.env[\"KEY\"]`, `process.env['KEY']` -> `boundary=\"app_runtime\"`, `metadata={\"had_default\": None, \"required\": None}` (honest `presence_unknown`)."
+    },
+    {
+      "source": "units/js_ts_reader_core/design.md",
+      "quote": "Any occurrence whose `(start, end)` span does NOT overlap a consumed span (from proven consumers or `...process.env` in `spawn`) MUST emit `schema_core.make_blind_spot` with:"
+    },
+    {
+      "source": "units/js_ts_reader_core/function_lock.json",
+      "quote": "{\"name\": \"extract_js_ts_env\", \"visibility\": \"public\", \"cc\": 5, \"nesting\": 2, \"lines\": 20},"
+    }
+  ]
+}

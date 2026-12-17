@@ -1,0 +1,1913 @@
+{
+  "unit": "pipeline_core",
+  "cases": [
+    {
+      "id": "PIP-01",
+      "function": "run_check_pipeline",
+      "kwargs": {
+        "file_records": [
+          {
+            "path": "app.py",
+            "content": "get('/health')"
+          }
+        ],
+        "coverage": {
+          "total_walked_entries": 1,
+          "scanned": [
+            "app.py"
+          ],
+          "excluded_dirs_files": [],
+          "unsupported": [],
+          "parse_error": [],
+          "unreadable": []
+        },
+        "raw_config": {
+          "contracts": {
+            "http_route": {}
+          }
+        },
+        "decisions": [],
+        "ingest_bundles": [
+          {
+            "contract_kind": "http_route",
+            "source_name": "openapi.json",
+            "residual_taint_checked": true,
+            "records": [
+              {
+                "action": "provider",
+                "fact": {
+                  "fact_id": "ad5b27a73d5b",
+                  "expr_hash": "2f9c25f6b4fa",
+                  "type": "boundary_providers",
+                  "contract_kind": "http_route",
+                  "key": "GET:/health",
+                  "boundary": "http",
+                  "kind": "route_def",
+                  "file": "routes.py",
+                  "enclosing_qualname": "health",
+                  "line": 5,
+                  "norm_snippet": "@app.get('/health')",
+                  "origin": "ingest",
+                  "metadata": {}
+                }
+              }
+            ]
+          }
+        ],
+        "extractors": [
+          {
+            "name": "http_ext",
+            "match_suffix": ".py",
+            "static_result": {
+              "consumers": [
+                {
+                  "fact_id": "6f495bc16671",
+                  "expr_hash": "10ab415e4004",
+                  "type": "boundary_consumers",
+                  "contract_kind": "http_route",
+                  "key": "GET:/health",
+                  "boundary": "http",
+                  "kind": "route_call",
+                  "file": "app.py",
+                  "enclosing_qualname": "main",
+                  "line": 10,
+                  "norm_snippet": "get('/health')",
+                  "origin": "static",
+                  "metadata": {}
+                }
+              ]
+            }
+          }
+        ],
+        "policies": {
+          "http_route": {
+            "mode": "identity",
+            "allowed_decision_statuses": [
+              "ignored_optional"
+            ],
+            "static_verdicts": [
+              {
+                "fact_id": "6f495bc16671",
+                "contract_kind": "http_route",
+                "key": "GET:/health",
+                "boundary": "http",
+                "verdict_kind": "aligned",
+                "blocking": false,
+                "rule_id": "route_match",
+                "summary": "GET:/health aligned",
+                "evidence": [
+                  "consumer:6f495bc16671"
+                ],
+                "confirmed_by": "rule",
+                "envelope_status": "confirmed",
+                "decision": null
+              }
+            ]
+          }
+        },
+        "mode": "service",
+        "command": "check"
+      },
+      "expected": {
+        "exit_code": 0,
+        "envelope": {
+          "schema_version": "1.0.0",
+          "source": "zhiyienv",
+          "checked_scope": [
+            "app.py"
+          ],
+          "unchecked_scope": [],
+          "findings": [],
+          "exit_status": "clean",
+          "packs": {
+            "boundary_consumers": {
+              "total": 1,
+              "by_boundary": {
+                "http": 1
+              },
+              "by_contract_kind": {
+                "http_route": 1
+              },
+              "preview": {
+                "items": [
+                  {
+                    "fact_id": "6f495bc16671",
+                    "key": "GET:/health",
+                    "boundary": "http",
+                    "file": "app.py",
+                    "line": 10
+                  }
+                ],
+                "shown": 1,
+                "total": 1
+              }
+            },
+            "boundary_providers": {
+              "total": 1,
+              "by_boundary": {
+                "http": 1
+              },
+              "by_contract_kind": {
+                "http_route": 1
+              },
+              "preview": {
+                "items": [
+                  {
+                    "fact_id": "ad5b27a73d5b",
+                    "key": "GET:/health",
+                    "boundary": "http",
+                    "file": "routes.py",
+                    "line": 5
+                  }
+                ],
+                "shown": 1,
+                "total": 1
+              }
+            },
+            "boundary_blind_spots": {
+              "total": 0,
+              "by_boundary": {},
+              "by_rule_id": {},
+              "preview": {
+                "items": [],
+                "shown": 0,
+                "total": 0
+              }
+            },
+            "boundary_coverage": {
+              "total": 2,
+              "consumers_total": 1,
+              "providers_total": 1,
+              "blind_spots_total": 0,
+              "unchecked_total": 0,
+              "by_boundary": {
+                "http": 2
+              },
+              "details": {
+                "total_walked_entries": 1
+              }
+            }
+          },
+          "verdicts": [
+            {
+              "fact_id": "6f495bc16671",
+              "contract_kind": "http_route",
+              "key": "GET:/health",
+              "boundary": "http",
+              "verdict_kind": "aligned",
+              "blocking": false,
+              "rule_id": "route_match",
+              "summary": "GET:/health aligned",
+              "evidence": [
+                "consumer:6f495bc16671"
+              ],
+              "confirmed_by": "rule",
+              "envelope_status": "confirmed",
+              "decision": null
+            }
+          ],
+          "coverage": {
+            "total_walked_entries": 1,
+            "scanned": [
+              "app.py"
+            ],
+            "excluded_dirs_files": [],
+            "unsupported": [],
+            "parse_error": [],
+            "unreadable": []
+          }
+        },
+        "text": "zhiyienv check (exit 0: clean)\nSummary: total=1, blocking_drift=0, unresolved_blind_spots=0, stale_decisions=0, decided=0, advisory=0, aligned=1\nCoverage: excluded_dirs_files=0, parse_error=0, scanned=1, total_walked_entries=1, unreadable=0, unsupported=0\nFindings: none\n",
+        "catalog": {
+          "schema_version": "1.0.0",
+          "types": {
+            "boundary_consumers": {
+              "type": "boundary_consumers",
+              "status": "ok",
+              "provider": "zhiyienv",
+              "unchecked": [],
+              "pack": {
+                "total": 1,
+                "by_boundary": {
+                  "http": 1
+                },
+                "by_contract_kind": {
+                  "http_route": 1
+                },
+                "preview": {
+                  "items": [
+                    {
+                      "fact_id": "6f495bc16671",
+                      "key": "GET:/health",
+                      "boundary": "http",
+                      "file": "app.py",
+                      "line": 10
+                    }
+                  ],
+                  "shown": 1,
+                  "total": 1
+                }
+              },
+              "facts": [
+                {
+                  "fact_id": "6f495bc16671",
+                  "expr_hash": "10ab415e4004",
+                  "type": "boundary_consumers",
+                  "contract_kind": "http_route",
+                  "key": "GET:/health",
+                  "boundary": "http",
+                  "kind": "route_call",
+                  "file": "app.py",
+                  "enclosing_qualname": "main",
+                  "line": 10,
+                  "norm_snippet": "get('/health')",
+                  "origin": "static",
+                  "metadata": {}
+                }
+              ]
+            },
+            "boundary_providers": {
+              "type": "boundary_providers",
+              "status": "ok",
+              "provider": "zhiyienv",
+              "unchecked": [],
+              "pack": {
+                "total": 1,
+                "by_boundary": {
+                  "http": 1
+                },
+                "by_contract_kind": {
+                  "http_route": 1
+                },
+                "preview": {
+                  "items": [
+                    {
+                      "fact_id": "ad5b27a73d5b",
+                      "key": "GET:/health",
+                      "boundary": "http",
+                      "file": "routes.py",
+                      "line": 5
+                    }
+                  ],
+                  "shown": 1,
+                  "total": 1
+                }
+              },
+              "facts": [
+                {
+                  "fact_id": "ad5b27a73d5b",
+                  "expr_hash": "2f9c25f6b4fa",
+                  "type": "boundary_providers",
+                  "contract_kind": "http_route",
+                  "key": "GET:/health",
+                  "boundary": "http",
+                  "kind": "route_def",
+                  "file": "routes.py",
+                  "enclosing_qualname": "health",
+                  "line": 5,
+                  "norm_snippet": "@app.get('/health')",
+                  "origin": "ingest",
+                  "metadata": {}
+                }
+              ]
+            },
+            "boundary_blind_spots": {
+              "type": "boundary_blind_spots",
+              "status": "ok",
+              "provider": "zhiyienv",
+              "unchecked": [],
+              "pack": {
+                "total": 0,
+                "by_boundary": {},
+                "by_rule_id": {},
+                "preview": {
+                  "items": [],
+                  "shown": 0,
+                  "total": 0
+                }
+              },
+              "facts": []
+            },
+            "boundary_coverage": {
+              "type": "boundary_coverage",
+              "status": "ok",
+              "provider": "zhiyienv",
+              "unchecked": [],
+              "pack": {
+                "total": 2,
+                "consumers_total": 1,
+                "providers_total": 1,
+                "blind_spots_total": 0,
+                "unchecked_total": 0,
+                "by_boundary": {
+                  "http": 2
+                },
+                "details": {
+                  "total_walked_entries": 1
+                }
+              },
+              "facts": [
+                {
+                  "total_walked_entries": 1,
+                  "scanned": [
+                    "app.py"
+                  ],
+                  "excluded_dirs_files": [],
+                  "unsupported": [],
+                  "parse_error": [],
+                  "unreadable": []
+                }
+              ]
+            }
+          }
+        }
+      }
+    },
+    {
+      "id": "PIP-02",
+      "function": "run_check_pipeline",
+      "kwargs": {
+        "file_records": [
+          {
+            "path": "app.py",
+            "content": "get('/health')"
+          }
+        ],
+        "coverage": {
+          "total_walked_entries": 1,
+          "scanned": [
+            "app.py"
+          ],
+          "excluded_dirs_files": [],
+          "unsupported": [],
+          "parse_error": [],
+          "unreadable": []
+        },
+        "raw_config": {
+          "contracts": {
+            "http_route": {}
+          }
+        },
+        "decisions": [],
+        "ingest_bundles": [
+          {
+            "contract_kind": "http_route",
+            "source_name": "openapi.json",
+            "residual_taint_checked": true,
+            "records": [
+              {
+                "action": "provider",
+                "fact": {
+                  "fact_id": "ad5b27a73d5b",
+                  "expr_hash": "2f9c25f6b4fa",
+                  "type": "boundary_providers",
+                  "contract_kind": "http_route",
+                  "key": "GET:/health",
+                  "boundary": "http",
+                  "kind": "route_def",
+                  "file": "routes.py",
+                  "enclosing_qualname": "health",
+                  "line": 5,
+                  "norm_snippet": "@app.get('/health')",
+                  "origin": "ingest",
+                  "metadata": {}
+                }
+              }
+            ]
+          }
+        ],
+        "extractors": [
+          {
+            "name": "http_ext",
+            "match_suffix": ".py",
+            "static_result": {
+              "consumers": [
+                {
+                  "fact_id": "6f495bc16671",
+                  "expr_hash": "10ab415e4004",
+                  "type": "boundary_consumers",
+                  "contract_kind": "http_route",
+                  "key": "GET:/health",
+                  "boundary": "http",
+                  "kind": "route_call",
+                  "file": "app.py",
+                  "enclosing_qualname": "main",
+                  "line": 10,
+                  "norm_snippet": "get('/health')",
+                  "origin": "static",
+                  "metadata": {}
+                }
+              ]
+            }
+          }
+        ],
+        "policies": {
+          "http_route": {
+            "mode": "identity",
+            "allowed_decision_statuses": [
+              "ignored_optional"
+            ],
+            "static_verdicts": [
+              {
+                "fact_id": "6f495bc16671",
+                "contract_kind": "http_route",
+                "key": "GET:/missing",
+                "boundary": "http",
+                "verdict_kind": "blocking_drift",
+                "blocking": true,
+                "rule_id": "missing_provider",
+                "summary": "GET:/missing has no provider",
+                "evidence": [
+                  "consumer:6f495bc16671"
+                ],
+                "confirmed_by": "rule",
+                "envelope_status": "open",
+                "decision": null
+              }
+            ]
+          }
+        },
+        "mode": "service",
+        "command": "check"
+      },
+      "expected": {
+        "exit_code": 1,
+        "envelope": {
+          "schema_version": "1.0.0",
+          "source": "zhiyienv",
+          "checked_scope": [
+            "app.py"
+          ],
+          "unchecked_scope": [],
+          "findings": [
+            {
+              "logical_id": "6f495bc16671",
+              "summary": "GET:/missing has no provider",
+              "evidence": {
+                "items": [
+                  "consumer:6f495bc16671"
+                ]
+              },
+              "confirmed_by": "rule",
+              "status": "open"
+            }
+          ],
+          "exit_status": "gate_block",
+          "packs": {
+            "boundary_consumers": {
+              "total": 1,
+              "by_boundary": {
+                "http": 1
+              },
+              "by_contract_kind": {
+                "http_route": 1
+              },
+              "preview": {
+                "items": [
+                  {
+                    "fact_id": "6f495bc16671",
+                    "key": "GET:/health",
+                    "boundary": "http",
+                    "file": "app.py",
+                    "line": 10
+                  }
+                ],
+                "shown": 1,
+                "total": 1
+              }
+            },
+            "boundary_providers": {
+              "total": 1,
+              "by_boundary": {
+                "http": 1
+              },
+              "by_contract_kind": {
+                "http_route": 1
+              },
+              "preview": {
+                "items": [
+                  {
+                    "fact_id": "ad5b27a73d5b",
+                    "key": "GET:/health",
+                    "boundary": "http",
+                    "file": "routes.py",
+                    "line": 5
+                  }
+                ],
+                "shown": 1,
+                "total": 1
+              }
+            },
+            "boundary_blind_spots": {
+              "total": 0,
+              "by_boundary": {},
+              "by_rule_id": {},
+              "preview": {
+                "items": [],
+                "shown": 0,
+                "total": 0
+              }
+            },
+            "boundary_coverage": {
+              "total": 2,
+              "consumers_total": 1,
+              "providers_total": 1,
+              "blind_spots_total": 0,
+              "unchecked_total": 0,
+              "by_boundary": {
+                "http": 2
+              },
+              "details": {
+                "total_walked_entries": 1
+              }
+            }
+          },
+          "verdicts": [
+            {
+              "fact_id": "6f495bc16671",
+              "contract_kind": "http_route",
+              "key": "GET:/missing",
+              "boundary": "http",
+              "verdict_kind": "blocking_drift",
+              "blocking": true,
+              "rule_id": "missing_provider",
+              "summary": "GET:/missing has no provider",
+              "evidence": [
+                "consumer:6f495bc16671"
+              ],
+              "confirmed_by": "rule",
+              "envelope_status": "open",
+              "decision": null
+            }
+          ],
+          "coverage": {
+            "total_walked_entries": 1,
+            "scanned": [
+              "app.py"
+            ],
+            "excluded_dirs_files": [],
+            "unsupported": [],
+            "parse_error": [],
+            "unreadable": []
+          }
+        },
+        "text": "zhiyienv check (exit 1: gate_block)\nSummary: total=1, blocking_drift=1, unresolved_blind_spots=0, stale_decisions=0, decided=0, advisory=0, aligned=0\nCoverage: excluded_dirs_files=0, parse_error=0, scanned=1, total_walked_entries=1, unreadable=0, unsupported=0\nFindings:\n- [blocking_drift] [http_route:6f495bc16671] GET:/missing has no provider\n",
+        "catalog": {
+          "schema_version": "1.0.0",
+          "types": {
+            "boundary_consumers": {
+              "type": "boundary_consumers",
+              "status": "ok",
+              "provider": "zhiyienv",
+              "unchecked": [],
+              "pack": {
+                "total": 1,
+                "by_boundary": {
+                  "http": 1
+                },
+                "by_contract_kind": {
+                  "http_route": 1
+                },
+                "preview": {
+                  "items": [
+                    {
+                      "fact_id": "6f495bc16671",
+                      "key": "GET:/health",
+                      "boundary": "http",
+                      "file": "app.py",
+                      "line": 10
+                    }
+                  ],
+                  "shown": 1,
+                  "total": 1
+                }
+              },
+              "facts": [
+                {
+                  "fact_id": "6f495bc16671",
+                  "expr_hash": "10ab415e4004",
+                  "type": "boundary_consumers",
+                  "contract_kind": "http_route",
+                  "key": "GET:/health",
+                  "boundary": "http",
+                  "kind": "route_call",
+                  "file": "app.py",
+                  "enclosing_qualname": "main",
+                  "line": 10,
+                  "norm_snippet": "get('/health')",
+                  "origin": "static",
+                  "metadata": {}
+                }
+              ]
+            },
+            "boundary_providers": {
+              "type": "boundary_providers",
+              "status": "ok",
+              "provider": "zhiyienv",
+              "unchecked": [],
+              "pack": {
+                "total": 1,
+                "by_boundary": {
+                  "http": 1
+                },
+                "by_contract_kind": {
+                  "http_route": 1
+                },
+                "preview": {
+                  "items": [
+                    {
+                      "fact_id": "ad5b27a73d5b",
+                      "key": "GET:/health",
+                      "boundary": "http",
+                      "file": "routes.py",
+                      "line": 5
+                    }
+                  ],
+                  "shown": 1,
+                  "total": 1
+                }
+              },
+              "facts": [
+                {
+                  "fact_id": "ad5b27a73d5b",
+                  "expr_hash": "2f9c25f6b4fa",
+                  "type": "boundary_providers",
+                  "contract_kind": "http_route",
+                  "key": "GET:/health",
+                  "boundary": "http",
+                  "kind": "route_def",
+                  "file": "routes.py",
+                  "enclosing_qualname": "health",
+                  "line": 5,
+                  "norm_snippet": "@app.get('/health')",
+                  "origin": "ingest",
+                  "metadata": {}
+                }
+              ]
+            },
+            "boundary_blind_spots": {
+              "type": "boundary_blind_spots",
+              "status": "ok",
+              "provider": "zhiyienv",
+              "unchecked": [],
+              "pack": {
+                "total": 0,
+                "by_boundary": {},
+                "by_rule_id": {},
+                "preview": {
+                  "items": [],
+                  "shown": 0,
+                  "total": 0
+                }
+              },
+              "facts": []
+            },
+            "boundary_coverage": {
+              "type": "boundary_coverage",
+              "status": "ok",
+              "provider": "zhiyienv",
+              "unchecked": [],
+              "pack": {
+                "total": 2,
+                "consumers_total": 1,
+                "providers_total": 1,
+                "blind_spots_total": 0,
+                "unchecked_total": 0,
+                "by_boundary": {
+                  "http": 2
+                },
+                "details": {
+                  "total_walked_entries": 1
+                }
+              },
+              "facts": [
+                {
+                  "total_walked_entries": 1,
+                  "scanned": [
+                    "app.py"
+                  ],
+                  "excluded_dirs_files": [],
+                  "unsupported": [],
+                  "parse_error": [],
+                  "unreadable": []
+                }
+              ]
+            }
+          }
+        }
+      }
+    },
+    {
+      "id": "PIP-03",
+      "function": "run_check_pipeline",
+      "kwargs": {
+        "file_records": [
+          {
+            "path": "app.py",
+            "content": "get('/health')"
+          }
+        ],
+        "coverage": {
+          "total_walked_entries": 1,
+          "scanned": [
+            "app.py"
+          ],
+          "excluded_dirs_files": [],
+          "unsupported": [],
+          "parse_error": [],
+          "unreadable": []
+        },
+        "raw_config": {
+          "contracts": {
+            "http_route": {}
+          }
+        },
+        "decisions": [],
+        "ingest_bundles": [
+          {
+            "contract_kind": "http_route",
+            "source_name": "openapi.json",
+            "residual_taint_checked": true,
+            "records": [
+              {
+                "action": "provider",
+                "fact": {
+                  "fact_id": "ad5b27a73d5b",
+                  "expr_hash": "2f9c25f6b4fa",
+                  "type": "boundary_providers",
+                  "contract_kind": "http_route",
+                  "key": "GET:/health",
+                  "boundary": "http",
+                  "kind": "route_def",
+                  "file": "routes.py",
+                  "enclosing_qualname": "health",
+                  "line": 5,
+                  "norm_snippet": "@app.get('/health')",
+                  "origin": "ingest",
+                  "metadata": {}
+                }
+              }
+            ]
+          }
+        ],
+        "extractors": [
+          {
+            "name": "http_ext",
+            "match_suffix": ".py",
+            "static_result": {
+              "consumers": [
+                {
+                  "fact_id": "6f495bc16671",
+                  "expr_hash": "10ab415e4004",
+                  "type": "boundary_consumers",
+                  "contract_kind": "http_route",
+                  "key": "GET:/health",
+                  "boundary": "http",
+                  "kind": "route_call",
+                  "file": "app.py",
+                  "enclosing_qualname": "main",
+                  "line": 10,
+                  "norm_snippet": "get('/health')",
+                  "origin": "static",
+                  "metadata": {}
+                }
+              ]
+            }
+          }
+        ],
+        "policies": {
+          "http_route": {
+            "mode": "identity",
+            "allowed_decision_statuses": [
+              "ignored_optional"
+            ],
+            "static_verdicts": [
+              {
+                "fact_id": "6f495bc16671",
+                "contract_kind": "http_route",
+                "key": "GET:/missing",
+                "boundary": "http",
+                "verdict_kind": "blocking_drift",
+                "blocking": true,
+                "rule_id": "missing_provider",
+                "summary": "GET:/missing has no provider",
+                "evidence": [
+                  "consumer:6f495bc16671"
+                ],
+                "confirmed_by": "rule",
+                "envelope_status": "open",
+                "decision": null
+              }
+            ]
+          }
+        },
+        "mode": "service",
+        "command": "inventory"
+      },
+      "expected": {
+        "exit_code": 0,
+        "envelope": {
+          "schema_version": "1.0.0",
+          "source": "zhiyienv",
+          "checked_scope": [
+            "app.py"
+          ],
+          "unchecked_scope": [],
+          "findings": [
+            {
+              "logical_id": "6f495bc16671",
+              "summary": "GET:/missing has no provider",
+              "evidence": {
+                "items": [
+                  "consumer:6f495bc16671"
+                ]
+              },
+              "confirmed_by": "rule",
+              "status": "open"
+            }
+          ],
+          "exit_status": "clean",
+          "packs": {
+            "boundary_consumers": {
+              "total": 1,
+              "by_boundary": {
+                "http": 1
+              },
+              "by_contract_kind": {
+                "http_route": 1
+              },
+              "preview": {
+                "items": [
+                  {
+                    "fact_id": "6f495bc16671",
+                    "key": "GET:/health",
+                    "boundary": "http",
+                    "file": "app.py",
+                    "line": 10
+                  }
+                ],
+                "shown": 1,
+                "total": 1
+              }
+            },
+            "boundary_providers": {
+              "total": 1,
+              "by_boundary": {
+                "http": 1
+              },
+              "by_contract_kind": {
+                "http_route": 1
+              },
+              "preview": {
+                "items": [
+                  {
+                    "fact_id": "ad5b27a73d5b",
+                    "key": "GET:/health",
+                    "boundary": "http",
+                    "file": "routes.py",
+                    "line": 5
+                  }
+                ],
+                "shown": 1,
+                "total": 1
+              }
+            },
+            "boundary_blind_spots": {
+              "total": 0,
+              "by_boundary": {},
+              "by_rule_id": {},
+              "preview": {
+                "items": [],
+                "shown": 0,
+                "total": 0
+              }
+            },
+            "boundary_coverage": {
+              "total": 2,
+              "consumers_total": 1,
+              "providers_total": 1,
+              "blind_spots_total": 0,
+              "unchecked_total": 0,
+              "by_boundary": {
+                "http": 2
+              },
+              "details": {
+                "total_walked_entries": 1
+              }
+            }
+          },
+          "verdicts": [
+            {
+              "fact_id": "6f495bc16671",
+              "contract_kind": "http_route",
+              "key": "GET:/missing",
+              "boundary": "http",
+              "verdict_kind": "blocking_drift",
+              "blocking": true,
+              "rule_id": "missing_provider",
+              "summary": "GET:/missing has no provider",
+              "evidence": [
+                "consumer:6f495bc16671"
+              ],
+              "confirmed_by": "rule",
+              "envelope_status": "open",
+              "decision": null
+            }
+          ],
+          "coverage": {
+            "total_walked_entries": 1,
+            "scanned": [
+              "app.py"
+            ],
+            "excluded_dirs_files": [],
+            "unsupported": [],
+            "parse_error": [],
+            "unreadable": []
+          }
+        },
+        "text": "zhiyienv inventory (total: 1)\nSummary: total=1, blocking_drift=1, unresolved_blind_spots=0, stale_decisions=0, decided=0, advisory=0, aligned=0\nCoverage: excluded_dirs_files=0, parse_error=0, scanned=1, total_walked_entries=1, unreadable=0, unsupported=0\nFindings:\n- [blocking_drift] [http_route:6f495bc16671] GET:/missing has no provider\n",
+        "catalog": {
+          "schema_version": "1.0.0",
+          "types": {
+            "boundary_consumers": {
+              "type": "boundary_consumers",
+              "status": "ok",
+              "provider": "zhiyienv",
+              "unchecked": [],
+              "pack": {
+                "total": 1,
+                "by_boundary": {
+                  "http": 1
+                },
+                "by_contract_kind": {
+                  "http_route": 1
+                },
+                "preview": {
+                  "items": [
+                    {
+                      "fact_id": "6f495bc16671",
+                      "key": "GET:/health",
+                      "boundary": "http",
+                      "file": "app.py",
+                      "line": 10
+                    }
+                  ],
+                  "shown": 1,
+                  "total": 1
+                }
+              },
+              "facts": [
+                {
+                  "fact_id": "6f495bc16671",
+                  "expr_hash": "10ab415e4004",
+                  "type": "boundary_consumers",
+                  "contract_kind": "http_route",
+                  "key": "GET:/health",
+                  "boundary": "http",
+                  "kind": "route_call",
+                  "file": "app.py",
+                  "enclosing_qualname": "main",
+                  "line": 10,
+                  "norm_snippet": "get('/health')",
+                  "origin": "static",
+                  "metadata": {}
+                }
+              ]
+            },
+            "boundary_providers": {
+              "type": "boundary_providers",
+              "status": "ok",
+              "provider": "zhiyienv",
+              "unchecked": [],
+              "pack": {
+                "total": 1,
+                "by_boundary": {
+                  "http": 1
+                },
+                "by_contract_kind": {
+                  "http_route": 1
+                },
+                "preview": {
+                  "items": [
+                    {
+                      "fact_id": "ad5b27a73d5b",
+                      "key": "GET:/health",
+                      "boundary": "http",
+                      "file": "routes.py",
+                      "line": 5
+                    }
+                  ],
+                  "shown": 1,
+                  "total": 1
+                }
+              },
+              "facts": [
+                {
+                  "fact_id": "ad5b27a73d5b",
+                  "expr_hash": "2f9c25f6b4fa",
+                  "type": "boundary_providers",
+                  "contract_kind": "http_route",
+                  "key": "GET:/health",
+                  "boundary": "http",
+                  "kind": "route_def",
+                  "file": "routes.py",
+                  "enclosing_qualname": "health",
+                  "line": 5,
+                  "norm_snippet": "@app.get('/health')",
+                  "origin": "ingest",
+                  "metadata": {}
+                }
+              ]
+            },
+            "boundary_blind_spots": {
+              "type": "boundary_blind_spots",
+              "status": "ok",
+              "provider": "zhiyienv",
+              "unchecked": [],
+              "pack": {
+                "total": 0,
+                "by_boundary": {},
+                "by_rule_id": {},
+                "preview": {
+                  "items": [],
+                  "shown": 0,
+                  "total": 0
+                }
+              },
+              "facts": []
+            },
+            "boundary_coverage": {
+              "type": "boundary_coverage",
+              "status": "ok",
+              "provider": "zhiyienv",
+              "unchecked": [],
+              "pack": {
+                "total": 2,
+                "consumers_total": 1,
+                "providers_total": 1,
+                "blind_spots_total": 0,
+                "unchecked_total": 0,
+                "by_boundary": {
+                  "http": 2
+                },
+                "details": {
+                  "total_walked_entries": 1
+                }
+              },
+              "facts": [
+                {
+                  "total_walked_entries": 1,
+                  "scanned": [
+                    "app.py"
+                  ],
+                  "excluded_dirs_files": [],
+                  "unsupported": [],
+                  "parse_error": [],
+                  "unreadable": []
+                }
+              ]
+            }
+          }
+        }
+      }
+    },
+    {
+      "id": "PIP-04",
+      "function": "run_check_pipeline",
+      "kwargs": {
+        "file_records": [
+          {
+            "path": "app.py",
+            "content": "get('/health')"
+          }
+        ],
+        "coverage": {
+          "total_walked_entries": 1,
+          "scanned": [
+            "app.py"
+          ],
+          "excluded_dirs_files": [],
+          "unsupported": [],
+          "parse_error": [],
+          "unreadable": []
+        },
+        "raw_config": {
+          "unknown_key": true
+        },
+        "decisions": [],
+        "ingest_bundles": [
+          {
+            "contract_kind": "http_route",
+            "source_name": "openapi.json",
+            "residual_taint_checked": true,
+            "records": [
+              {
+                "action": "provider",
+                "fact": {
+                  "fact_id": "ad5b27a73d5b",
+                  "expr_hash": "2f9c25f6b4fa",
+                  "type": "boundary_providers",
+                  "contract_kind": "http_route",
+                  "key": "GET:/health",
+                  "boundary": "http",
+                  "kind": "route_def",
+                  "file": "routes.py",
+                  "enclosing_qualname": "health",
+                  "line": 5,
+                  "norm_snippet": "@app.get('/health')",
+                  "origin": "ingest",
+                  "metadata": {}
+                }
+              }
+            ]
+          }
+        ],
+        "extractors": [
+          {
+            "name": "http_ext",
+            "match_suffix": ".py",
+            "static_result": {
+              "consumers": [
+                {
+                  "fact_id": "6f495bc16671",
+                  "expr_hash": "10ab415e4004",
+                  "type": "boundary_consumers",
+                  "contract_kind": "http_route",
+                  "key": "GET:/health",
+                  "boundary": "http",
+                  "kind": "route_call",
+                  "file": "app.py",
+                  "enclosing_qualname": "main",
+                  "line": 10,
+                  "norm_snippet": "get('/health')",
+                  "origin": "static",
+                  "metadata": {}
+                }
+              ]
+            }
+          }
+        ],
+        "policies": {
+          "http_route": {
+            "mode": "identity",
+            "allowed_decision_statuses": [
+              "ignored_optional"
+            ],
+            "static_verdicts": [
+              {
+                "fact_id": "6f495bc16671",
+                "contract_kind": "http_route",
+                "key": "GET:/health",
+                "boundary": "http",
+                "verdict_kind": "aligned",
+                "blocking": false,
+                "rule_id": "route_match",
+                "summary": "GET:/health aligned",
+                "evidence": [
+                  "consumer:6f495bc16671"
+                ],
+                "confirmed_by": "rule",
+                "envelope_status": "confirmed",
+                "decision": null
+              }
+            ]
+          }
+        },
+        "mode": "service",
+        "command": "check"
+      },
+      "expected": {
+        "exit_code": 2,
+        "envelope": {
+          "schema_version": "1.0.0",
+          "source": "zhiyienv",
+          "checked_scope": [
+            "app.py"
+          ],
+          "unchecked_scope": [
+            {
+              "item": "zhiyienv",
+              "reason": "unknown config key: unknown_key"
+            }
+          ],
+          "findings": [],
+          "exit_status": "usage_or_contract_error",
+          "packs": {},
+          "verdicts": [],
+          "coverage": {}
+        },
+        "text": "zhiyienv check (exit 2: usage_or_contract_error)\nSummary: total=0, blocking_drift=0, unresolved_blind_spots=0, stale_decisions=0, decided=0, advisory=0, aligned=0\nCoverage: excluded_dirs_files=0, parse_error=0, scanned=1, total_walked_entries=1, unreadable=0, unsupported=0\nFindings: none\n",
+        "catalog": null
+      }
+    },
+    {
+      "id": "PIP-05",
+      "function": "run_check_pipeline",
+      "kwargs": {
+        "file_records": [
+          {
+            "path": "app.txt",
+            "content": "ok"
+          },
+          {
+            "path": "bad.py",
+            "content": "def ("
+          }
+        ],
+        "coverage": {
+          "total_walked_entries": 2,
+          "scanned": [
+            "app.txt",
+            "bad.py"
+          ],
+          "excluded_dirs_files": [],
+          "unsupported": [],
+          "parse_error": [],
+          "unreadable": []
+        },
+        "raw_config": {},
+        "decisions": [],
+        "ingest_bundles": [],
+        "extractors": [
+          {
+            "name": "py_ext",
+            "match_suffix": ".py",
+            "static_result": {
+              "parse_error": "syntax error"
+            }
+          }
+        ],
+        "policies": {
+          "http_route": {
+            "mode": "identity",
+            "static_verdicts": []
+          }
+        },
+        "mode": "service",
+        "command": "check"
+      },
+      "expected": {
+        "exit_code": 0,
+        "envelope": {
+          "schema_version": "1.0.0",
+          "source": "zhiyienv",
+          "checked_scope": [
+            "app.txt"
+          ],
+          "unchecked_scope": [
+            {
+              "item": "bad.py",
+              "reason": "parse_error"
+            }
+          ],
+          "findings": [],
+          "exit_status": "clean",
+          "packs": {
+            "boundary_consumers": {
+              "total": 0,
+              "by_boundary": {},
+              "by_contract_kind": {},
+              "preview": {
+                "items": [],
+                "shown": 0,
+                "total": 0
+              }
+            },
+            "boundary_providers": {
+              "total": 0,
+              "by_boundary": {},
+              "by_contract_kind": {},
+              "preview": {
+                "items": [],
+                "shown": 0,
+                "total": 0
+              }
+            },
+            "boundary_blind_spots": {
+              "total": 0,
+              "by_boundary": {},
+              "by_rule_id": {},
+              "preview": {
+                "items": [],
+                "shown": 0,
+                "total": 0
+              }
+            },
+            "boundary_coverage": {
+              "total": 0,
+              "consumers_total": 0,
+              "providers_total": 0,
+              "blind_spots_total": 0,
+              "unchecked_total": 0,
+              "by_boundary": {},
+              "details": {
+                "total_walked_entries": 2
+              }
+            }
+          },
+          "verdicts": [],
+          "coverage": {
+            "total_walked_entries": 2,
+            "scanned": [
+              "app.txt"
+            ],
+            "excluded_dirs_files": [],
+            "unsupported": [],
+            "parse_error": [
+              "bad.py"
+            ],
+            "unreadable": []
+          }
+        },
+        "text": "zhiyienv check (exit 0: clean)\nSummary: total=0, blocking_drift=0, unresolved_blind_spots=0, stale_decisions=0, decided=0, advisory=0, aligned=0\nCoverage: excluded_dirs_files=0, parse_error=1, scanned=1, total_walked_entries=2, unreadable=0, unsupported=0\nFindings: none\n",
+        "catalog": {
+          "schema_version": "1.0.0",
+          "types": {
+            "boundary_consumers": {
+              "type": "boundary_consumers",
+              "status": "ok",
+              "provider": "zhiyienv",
+              "unchecked": [],
+              "pack": {
+                "total": 0,
+                "by_boundary": {},
+                "by_contract_kind": {},
+                "preview": {
+                  "items": [],
+                  "shown": 0,
+                  "total": 0
+                }
+              },
+              "facts": []
+            },
+            "boundary_providers": {
+              "type": "boundary_providers",
+              "status": "ok",
+              "provider": "zhiyienv",
+              "unchecked": [],
+              "pack": {
+                "total": 0,
+                "by_boundary": {},
+                "by_contract_kind": {},
+                "preview": {
+                  "items": [],
+                  "shown": 0,
+                  "total": 0
+                }
+              },
+              "facts": []
+            },
+            "boundary_blind_spots": {
+              "type": "boundary_blind_spots",
+              "status": "ok",
+              "provider": "zhiyienv",
+              "unchecked": [],
+              "pack": {
+                "total": 0,
+                "by_boundary": {},
+                "by_rule_id": {},
+                "preview": {
+                  "items": [],
+                  "shown": 0,
+                  "total": 0
+                }
+              },
+              "facts": []
+            },
+            "boundary_coverage": {
+              "type": "boundary_coverage",
+              "status": "ok",
+              "provider": "zhiyienv",
+              "unchecked": [],
+              "pack": {
+                "total": 0,
+                "consumers_total": 0,
+                "providers_total": 0,
+                "blind_spots_total": 0,
+                "unchecked_total": 0,
+                "by_boundary": {},
+                "details": {
+                  "total_walked_entries": 2
+                }
+              },
+              "facts": [
+                {
+                  "total_walked_entries": 2,
+                  "scanned": [
+                    "app.txt"
+                  ],
+                  "excluded_dirs_files": [],
+                  "unsupported": [],
+                  "parse_error": [
+                    "bad.py"
+                  ],
+                  "unreadable": []
+                }
+              ]
+            }
+          }
+        }
+      }
+    },
+    {
+      "id": "PIP-06",
+      "function": "run_check_pipeline",
+      "kwargs": {
+        "file_records": [
+          {
+            "path": "app.py",
+            "content": "get('/health')"
+          }
+        ],
+        "coverage": {
+          "total_walked_entries": 1,
+          "scanned": [
+            "app.py"
+          ],
+          "excluded_dirs_files": [],
+          "unsupported": [],
+          "parse_error": [],
+          "unreadable": []
+        },
+        "raw_config": {
+          "contracts": {
+            "http_route": {}
+          }
+        },
+        "decisions": [],
+        "ingest_bundles": [
+          {
+            "contract_kind": "unknown_kind",
+            "source_name": "s",
+            "residual_taint_checked": true,
+            "records": []
+          }
+        ],
+        "extractors": [
+          {
+            "name": "http_ext",
+            "match_suffix": ".py",
+            "static_result": {
+              "consumers": [
+                {
+                  "fact_id": "6f495bc16671",
+                  "expr_hash": "10ab415e4004",
+                  "type": "boundary_consumers",
+                  "contract_kind": "http_route",
+                  "key": "GET:/health",
+                  "boundary": "http",
+                  "kind": "route_call",
+                  "file": "app.py",
+                  "enclosing_qualname": "main",
+                  "line": 10,
+                  "norm_snippet": "get('/health')",
+                  "origin": "static",
+                  "metadata": {}
+                }
+              ]
+            }
+          }
+        ],
+        "policies": {
+          "http_route": {
+            "mode": "identity",
+            "allowed_decision_statuses": [
+              "ignored_optional"
+            ],
+            "static_verdicts": [
+              {
+                "fact_id": "6f495bc16671",
+                "contract_kind": "http_route",
+                "key": "GET:/health",
+                "boundary": "http",
+                "verdict_kind": "aligned",
+                "blocking": false,
+                "rule_id": "route_match",
+                "summary": "GET:/health aligned",
+                "evidence": [
+                  "consumer:6f495bc16671"
+                ],
+                "confirmed_by": "rule",
+                "envelope_status": "confirmed",
+                "decision": null
+              }
+            ]
+          }
+        },
+        "mode": "service",
+        "command": "check"
+      },
+      "expected": {
+        "exit_code": 2,
+        "envelope": {
+          "schema_version": "1.0.0",
+          "source": "zhiyienv",
+          "checked_scope": [
+            "app.py"
+          ],
+          "unchecked_scope": [
+            {
+              "item": "zhiyienv",
+              "reason": "unknown contract_kind: unknown_kind"
+            }
+          ],
+          "findings": [],
+          "exit_status": "usage_or_contract_error",
+          "packs": {},
+          "verdicts": [],
+          "coverage": {}
+        },
+        "text": "zhiyienv check (exit 2: usage_or_contract_error)\nSummary: total=0, blocking_drift=0, unresolved_blind_spots=0, stale_decisions=0, decided=0, advisory=0, aligned=0\nCoverage: excluded_dirs_files=0, parse_error=0, scanned=1, total_walked_entries=1, unreadable=0, unsupported=0\nFindings: none\n",
+        "catalog": null
+      }
+    },
+    {
+      "id": "PIP-07",
+      "function": "run_check_pipeline",
+      "kwargs": {
+        "file_records": [
+          {
+            "path": "app.py",
+            "content": "get('/health')"
+          }
+        ],
+        "coverage": {
+          "total_walked_entries": 1,
+          "scanned": [
+            "app.py"
+          ],
+          "excluded_dirs_files": [],
+          "unsupported": [],
+          "parse_error": [],
+          "unreadable": []
+        },
+        "raw_config": {
+          "contracts": {
+            "http_route": {}
+          }
+        },
+        "decisions": [
+          {
+            "fact_id": "bad"
+          }
+        ],
+        "ingest_bundles": [
+          {
+            "contract_kind": "http_route",
+            "source_name": "openapi.json",
+            "residual_taint_checked": true,
+            "records": [
+              {
+                "action": "provider",
+                "fact": {
+                  "fact_id": "ad5b27a73d5b",
+                  "expr_hash": "2f9c25f6b4fa",
+                  "type": "boundary_providers",
+                  "contract_kind": "http_route",
+                  "key": "GET:/health",
+                  "boundary": "http",
+                  "kind": "route_def",
+                  "file": "routes.py",
+                  "enclosing_qualname": "health",
+                  "line": 5,
+                  "norm_snippet": "@app.get('/health')",
+                  "origin": "ingest",
+                  "metadata": {}
+                }
+              }
+            ]
+          }
+        ],
+        "extractors": [
+          {
+            "name": "http_ext",
+            "match_suffix": ".py",
+            "static_result": {
+              "consumers": [
+                {
+                  "fact_id": "6f495bc16671",
+                  "expr_hash": "10ab415e4004",
+                  "type": "boundary_consumers",
+                  "contract_kind": "http_route",
+                  "key": "GET:/health",
+                  "boundary": "http",
+                  "kind": "route_call",
+                  "file": "app.py",
+                  "enclosing_qualname": "main",
+                  "line": 10,
+                  "norm_snippet": "get('/health')",
+                  "origin": "static",
+                  "metadata": {}
+                }
+              ]
+            }
+          }
+        ],
+        "policies": {
+          "http_route": {
+            "mode": "identity",
+            "allowed_decision_statuses": [
+              "ignored_optional"
+            ],
+            "static_verdicts": [
+              {
+                "fact_id": "6f495bc16671",
+                "contract_kind": "http_route",
+                "key": "GET:/health",
+                "boundary": "http",
+                "verdict_kind": "aligned",
+                "blocking": false,
+                "rule_id": "route_match",
+                "summary": "GET:/health aligned",
+                "evidence": [
+                  "consumer:6f495bc16671"
+                ],
+                "confirmed_by": "rule",
+                "envelope_status": "confirmed",
+                "decision": null
+              }
+            ]
+          }
+        },
+        "mode": "service",
+        "command": "check"
+      },
+      "expected": {
+        "exit_code": 3,
+        "envelope": {
+          "schema_version": "1.0.0",
+          "source": "zhiyienv",
+          "checked_scope": [
+            "app.py"
+          ],
+          "unchecked_scope": [
+            {
+              "item": "zhiyienv",
+              "reason": "corrupted_decision_ledger"
+            }
+          ],
+          "findings": [],
+          "exit_status": "system_error",
+          "packs": {},
+          "verdicts": [],
+          "coverage": {}
+        },
+        "text": "zhiyienv check (exit 3: system_error)\nSummary: total=0, blocking_drift=0, unresolved_blind_spots=0, stale_decisions=0, decided=0, advisory=0, aligned=0\nCoverage: excluded_dirs_files=0, parse_error=0, scanned=1, total_walked_entries=1, unreadable=0, unsupported=0\nFindings: none\n",
+        "catalog": null
+      }
+    },
+    {
+      "id": "PIP-08",
+      "function": "run_check_pipeline",
+      "kwargs": {
+        "file_records": "not_a_list",
+        "coverage": {
+          "total_walked_entries": 1,
+          "scanned": [
+            "app.py"
+          ],
+          "excluded_dirs_files": [],
+          "unsupported": [],
+          "parse_error": [],
+          "unreadable": []
+        },
+        "raw_config": {
+          "contracts": {
+            "http_route": {}
+          }
+        },
+        "decisions": [],
+        "ingest_bundles": [
+          {
+            "contract_kind": "http_route",
+            "source_name": "openapi.json",
+            "residual_taint_checked": true,
+            "records": [
+              {
+                "action": "provider",
+                "fact": {
+                  "fact_id": "ad5b27a73d5b",
+                  "expr_hash": "2f9c25f6b4fa",
+                  "type": "boundary_providers",
+                  "contract_kind": "http_route",
+                  "key": "GET:/health",
+                  "boundary": "http",
+                  "kind": "route_def",
+                  "file": "routes.py",
+                  "enclosing_qualname": "health",
+                  "line": 5,
+                  "norm_snippet": "@app.get('/health')",
+                  "origin": "ingest",
+                  "metadata": {}
+                }
+              }
+            ]
+          }
+        ],
+        "extractors": [
+          {
+            "name": "http_ext",
+            "match_suffix": ".py",
+            "static_result": {
+              "consumers": [
+                {
+                  "fact_id": "6f495bc16671",
+                  "expr_hash": "10ab415e4004",
+                  "type": "boundary_consumers",
+                  "contract_kind": "http_route",
+                  "key": "GET:/health",
+                  "boundary": "http",
+                  "kind": "route_call",
+                  "file": "app.py",
+                  "enclosing_qualname": "main",
+                  "line": 10,
+                  "norm_snippet": "get('/health')",
+                  "origin": "static",
+                  "metadata": {}
+                }
+              ]
+            }
+          }
+        ],
+        "policies": {
+          "http_route": {
+            "mode": "identity",
+            "allowed_decision_statuses": [
+              "ignored_optional"
+            ],
+            "static_verdicts": [
+              {
+                "fact_id": "6f495bc16671",
+                "contract_kind": "http_route",
+                "key": "GET:/health",
+                "boundary": "http",
+                "verdict_kind": "aligned",
+                "blocking": false,
+                "rule_id": "route_match",
+                "summary": "GET:/health aligned",
+                "evidence": [
+                  "consumer:6f495bc16671"
+                ],
+                "confirmed_by": "rule",
+                "envelope_status": "confirmed",
+                "decision": null
+              }
+            ]
+          }
+        },
+        "mode": "service",
+        "command": "check"
+      },
+      "raises": "ValueError"
+    },
+    {
+      "id": "PIP-09",
+      "function": "run_check_pipeline",
+      "kwargs": {
+        "file_records": [
+          {
+            "path": "app.py",
+            "content": "get('/health')"
+          }
+        ],
+        "coverage": {
+          "total_walked_entries": 1,
+          "scanned": [
+            "app.py"
+          ],
+          "excluded_dirs_files": [],
+          "unsupported": [],
+          "parse_error": [],
+          "unreadable": []
+        },
+        "raw_config": {
+          "contracts": {
+            "http_route": {}
+          }
+        },
+        "decisions": [],
+        "ingest_bundles": [
+          {
+            "contract_kind": "http_route",
+            "source_name": "openapi.json",
+            "residual_taint_checked": true,
+            "records": [
+              {
+                "action": "provider",
+                "fact": {
+                  "fact_id": "ad5b27a73d5b",
+                  "expr_hash": "2f9c25f6b4fa",
+                  "type": "boundary_providers",
+                  "contract_kind": "http_route",
+                  "key": "GET:/health",
+                  "boundary": "http",
+                  "kind": "route_def",
+                  "file": "routes.py",
+                  "enclosing_qualname": "health",
+                  "line": 5,
+                  "norm_snippet": "@app.get('/health')",
+                  "origin": "ingest",
+                  "metadata": {}
+                }
+              }
+            ]
+          }
+        ],
+        "extractors": [
+          {
+            "name": "http_ext",
+            "match_suffix": ".py",
+            "static_result": {
+              "consumers": [
+                {
+                  "fact_id": "6f495bc16671",
+                  "expr_hash": "10ab415e4004",
+                  "type": "boundary_consumers",
+                  "contract_kind": "http_route",
+                  "key": "GET:/health",
+                  "boundary": "http",
+                  "kind": "route_call",
+                  "file": "app.py",
+                  "enclosing_qualname": "main",
+                  "line": 10,
+                  "norm_snippet": "get('/health')",
+                  "origin": "static",
+                  "metadata": {}
+                }
+              ]
+            }
+          }
+        ],
+        "policies": {
+          "http_route": {
+            "mode": "identity",
+            "allowed_decision_statuses": [
+              "ignored_optional"
+            ],
+            "static_verdicts": [
+              {
+                "fact_id": "6f495bc16671",
+                "contract_kind": "http_route",
+                "key": "GET:/health",
+                "boundary": "http",
+                "verdict_kind": "aligned",
+                "blocking": false,
+                "rule_id": "route_match",
+                "summary": "GET:/health aligned",
+                "evidence": [
+                  "consumer:6f495bc16671"
+                ],
+                "confirmed_by": "rule",
+                "envelope_status": "confirmed",
+                "decision": null
+              }
+            ]
+          }
+        },
+        "mode": "service",
+        "command": "deploy"
+      },
+      "raises": "ValueError"
+    }
+  ]
+}

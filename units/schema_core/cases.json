@@ -1,0 +1,776 @@
+{
+  "unit": "schema_core",
+  "cases": [
+    {
+      "id": "CASE-SCH-01",
+      "spec_id": "SPEC-SCH-02",
+      "function": "normalize_snippet",
+      "kwargs": {
+        "text": "  os.getenv(\n    'API_KEY'\t )  "
+      },
+      "expected": "os.getenv( 'API_KEY' )"
+    },
+    {
+      "id": "CASE-SCH-02",
+      "spec_id": "SPEC-SCH-02",
+      "function": "normalize_snippet",
+      "kwargs": {
+        "text": "   \n\t  "
+      },
+      "expected": ""
+    },
+    {
+      "id": "CASE-SCH-03",
+      "spec_id": "SPEC-SCH-02",
+      "function": "normalize_snippet",
+      "kwargs": {
+        "text": 123
+      },
+      "raises": "ValueError"
+    },
+    {
+      "id": "CASE-SCH-04",
+      "spec_id": "SPEC-SCH-02",
+      "function": "compute_fact_id",
+      "kwargs": {
+        "domain_type": "boundary_consumers",
+        "contract_kind": "env_var",
+        "file_path": "app/config.py",
+        "enclosing_qualname": "load_config",
+        "kind": "os.getenv",
+        "key": "API_KEY",
+        "ordinal": 0
+      },
+      "expected": "f5513b757e3a"
+    },
+    {
+      "id": "CASE-SCH-05",
+      "spec_id": "SPEC-SCH-02",
+      "function": "compute_fact_id",
+      "kwargs": {
+        "domain_type": "boundary_consumers",
+        "contract_kind": "env_var",
+        "file_path": "app/config.py",
+        "enclosing_qualname": "load_config",
+        "kind": "os.getenv",
+        "key": "API_KEY",
+        "ordinal": 2
+      },
+      "expected": "f5513b757e3a#2"
+    },
+    {
+      "id": "CASE-SCH-06",
+      "spec_id": "SPEC-SCH-02",
+      "function": "compute_fact_id",
+      "kwargs": {
+        "domain_type": "boundary_consumers",
+        "contract_kind": "env_var",
+        "file_path": "app/config.py",
+        "enclosing_qualname": "load_config",
+        "kind": "os.getenv",
+        "key": "",
+        "ordinal": 0
+      },
+      "raises": "ValueError"
+    },
+    {
+      "id": "CASE-SCH-07",
+      "spec_id": "SPEC-SCH-02",
+      "function": "compute_fact_id",
+      "kwargs": {
+        "domain_type": "boundary_consumers",
+        "contract_kind": "env_var",
+        "file_path": "app/config.py",
+        "enclosing_qualname": "load_config",
+        "kind": "os.getenv",
+        "key": "API_KEY",
+        "ordinal": true
+      },
+      "raises": "ValueError"
+    },
+    {
+      "id": "CASE-SCH-08",
+      "spec_id": "SPEC-SCH-02",
+      "function": "compute_expr_hash",
+      "kwargs": {
+        "norm_snippet": "os.getenv('API_KEY')"
+      },
+      "expected": "25e4ebd3ff0c"
+    },
+    {
+      "id": "CASE-SCH-09",
+      "spec_id": "SPEC-SCH-02",
+      "function": "compute_expr_hash",
+      "kwargs": {
+        "norm_snippet": ""
+      },
+      "expected": "da39a3ee5e6b"
+    },
+    {
+      "id": "CASE-SCH-10",
+      "spec_id": "SPEC-SCH-02",
+      "function": "compute_expr_hash",
+      "kwargs": {
+        "norm_snippet": null
+      },
+      "raises": "ValueError"
+    },
+    {
+      "id": "CASE-SCH-11",
+      "spec_id": "SPEC-SCH-02",
+      "function": "compute_decision_fp",
+      "kwargs": {
+        "fact_id": "f5513b757e3a",
+        "expr_hash": "25e4ebd3ff0c",
+        "status": "confirmed",
+        "reason": "documented in .env.example",
+        "approver": "alice@example.com",
+        "created_at": "2026-12-16T00:00:00Z"
+      },
+      "expected": "a868387ddb428112"
+    },
+    {
+      "id": "CASE-SCH-12",
+      "spec_id": "SPEC-SCH-02",
+      "function": "compute_decision_fp",
+      "kwargs": {
+        "fact_id": "f5513b757e3a",
+        "expr_hash": "25e4ebd3ff0c",
+        "status": "confirmed",
+        "reason": "",
+        "approver": "alice@example.com",
+        "created_at": "2026-12-16T00:00:00Z"
+      },
+      "raises": "ValueError"
+    },
+    {
+      "id": "CASE-SCH-13",
+      "spec_id": "SPEC-SCH-03",
+      "function": "make_boundary_fact",
+      "kwargs": {
+        "domain_type": "boundary_consumers",
+        "contract_kind": "env_var",
+        "key": "API_KEY",
+        "boundary": "process_env",
+        "kind": "os.getenv",
+        "file_path": "app/config.py",
+        "enclosing_qualname": "load_config",
+        "line": 12,
+        "norm_snippet": "os.getenv('API_KEY')",
+        "origin": "static",
+        "ordinal": 0,
+        "metadata": {
+          "has_default": false
+        }
+      },
+      "expected": {
+        "fact_id": "f5513b757e3a",
+        "expr_hash": "25e4ebd3ff0c",
+        "type": "boundary_consumers",
+        "contract_kind": "env_var",
+        "key": "API_KEY",
+        "boundary": "process_env",
+        "kind": "os.getenv",
+        "file": "app/config.py",
+        "enclosing_qualname": "load_config",
+        "line": 12,
+        "norm_snippet": "os.getenv('API_KEY')",
+        "origin": "static",
+        "metadata": {
+          "has_default": false
+        }
+      }
+    },
+    {
+      "id": "CASE-SCH-14",
+      "spec_id": "SPEC-SCH-03",
+      "function": "make_boundary_fact",
+      "kwargs": {
+        "domain_type": "boundary_providers",
+        "contract_kind": "env_var",
+        "key": "DATABASE_URL",
+        "boundary": "dotenv",
+        "kind": "dotenv_key",
+        "file_path": ".env.example",
+        "enclosing_qualname": "module",
+        "line": 1,
+        "norm_snippet": "DATABASE_URL=postgres://localhost/db"
+      },
+      "expected": {
+        "fact_id": "c07d38c46bb4",
+        "expr_hash": "5b76ab145a83",
+        "type": "boundary_providers",
+        "contract_kind": "env_var",
+        "key": "DATABASE_URL",
+        "boundary": "dotenv",
+        "kind": "dotenv_key",
+        "file": ".env.example",
+        "enclosing_qualname": "module",
+        "line": 1,
+        "norm_snippet": "DATABASE_URL=postgres://localhost/db",
+        "origin": "static",
+        "metadata": {}
+      }
+    },
+    {
+      "id": "CASE-SCH-15",
+      "spec_id": "SPEC-SCH-03",
+      "function": "make_boundary_fact",
+      "kwargs": {
+        "domain_type": "boundary_blind_spots",
+        "contract_kind": "env_var",
+        "key": "API_KEY",
+        "boundary": "process_env",
+        "kind": "os.getenv",
+        "file_path": "app/config.py",
+        "enclosing_qualname": "load_config",
+        "line": 12,
+        "norm_snippet": "os.getenv('API_KEY')"
+      },
+      "raises": "ValueError"
+    },
+    {
+      "id": "CASE-SCH-16",
+      "spec_id": "SPEC-SCH-03",
+      "function": "make_boundary_fact",
+      "kwargs": {
+        "domain_type": "boundary_consumers",
+        "contract_kind": "env_var",
+        "key": "API_KEY",
+        "boundary": "process_env",
+        "kind": "os.getenv",
+        "file_path": "app/config.py",
+        "enclosing_qualname": "load_config",
+        "line": -1,
+        "norm_snippet": "os.getenv('API_KEY')"
+      },
+      "raises": "ValueError"
+    },
+    {
+      "id": "CASE-SCH-17",
+      "spec_id": "SPEC-SCH-03",
+      "function": "make_blind_spot",
+      "kwargs": {
+        "contract_kind": "env_var",
+        "rule_id": "DYNAMIC_ENV_KEY",
+        "file_path": "app/dyn.py",
+        "enclosing_qualname": "get_var",
+        "line": 7,
+        "norm_snippet": "os.environ[k]",
+        "boundary": "process_env",
+        "detail": "os.environ[k]",
+        "ordinal": 1,
+        "runtime_evidence": [
+          {
+            "observed_key": "FOO"
+          }
+        ]
+      },
+      "expected": {
+        "fact_id": "34c95fa17059#1",
+        "expr_hash": "a9ab24d2b6fe",
+        "type": "boundary_blind_spots",
+        "contract_kind": "env_var",
+        "rule_id": "DYNAMIC_ENV_KEY",
+        "file": "app/dyn.py",
+        "enclosing_qualname": "get_var",
+        "line": 7,
+        "norm_snippet": "os.environ[k]",
+        "boundary": "process_env",
+        "detail": "os.environ[k]",
+        "runtime_evidence": [
+          {
+            "observed_key": "FOO"
+          }
+        ]
+      }
+    },
+    {
+      "id": "CASE-SCH-18",
+      "spec_id": "SPEC-SCH-03",
+      "function": "make_blind_spot",
+      "kwargs": {
+        "contract_kind": "env_var",
+        "rule_id": "DYNAMIC_ENV_KEY",
+        "file_path": "app/dyn.py",
+        "enclosing_qualname": "get_var",
+        "line": 7,
+        "norm_snippet": "os.environ[k]",
+        "boundary": "process_env",
+        "detail": ""
+      },
+      "raises": "ValueError"
+    },
+    {
+      "id": "CASE-SCH-19",
+      "spec_id": "SPEC-SCH-03",
+      "function": "make_decision",
+      "kwargs": {
+        "fact_id": "f5513b757e3a",
+        "expr_hash": "25e4ebd3ff0c",
+        "status": "confirmed",
+        "reason": "documented in .env.example",
+        "approver": "alice@example.com",
+        "created_at": "2026-12-16T00:00:00Z"
+      },
+      "expected": {
+        "fact_id": "f5513b757e3a",
+        "expr_hash": "25e4ebd3ff0c",
+        "status": "confirmed",
+        "reason": "documented in .env.example",
+        "approver": "alice@example.com",
+        "created_at": "2026-12-16T00:00:00Z",
+        "decision_fp": "a868387ddb428112"
+      }
+    },
+    {
+      "id": "CASE-SCH-20",
+      "spec_id": "SPEC-SCH-03",
+      "function": "make_decision",
+      "kwargs": {
+        "fact_id": "f5513b757e3a",
+        "expr_hash": "25e4ebd3ff0c",
+        "status": "confirmed",
+        "reason": "documented in .env.example",
+        "approver": "alice@example.com",
+        "created_at": "2026-12-16T00:00:00Z",
+        "decision_fp": "a868387ddb428112"
+      },
+      "expected": {
+        "fact_id": "f5513b757e3a",
+        "expr_hash": "25e4ebd3ff0c",
+        "status": "confirmed",
+        "reason": "documented in .env.example",
+        "approver": "alice@example.com",
+        "created_at": "2026-12-16T00:00:00Z",
+        "decision_fp": "a868387ddb428112"
+      }
+    },
+    {
+      "id": "CASE-SCH-21",
+      "spec_id": "SPEC-SCH-03",
+      "function": "make_decision",
+      "kwargs": {
+        "fact_id": "f5513b757e3a",
+        "expr_hash": "25e4ebd3ff0c",
+        "status": "confirmed",
+        "reason": "documented in .env.example",
+        "approver": "alice@example.com",
+        "created_at": "2026-12-16T00:00:00Z",
+        "decision_fp": "0000000000000000"
+      },
+      "raises": "ValueError"
+    },
+    {
+      "id": "CASE-SCH-22",
+      "spec_id": "SPEC-SCH-03",
+      "function": "make_verdict",
+      "kwargs": {
+        "fact_id": "f5513b757e3a",
+        "contract_kind": "env_var",
+        "key": "API_KEY",
+        "boundary": "process_env",
+        "verdict_kind": "missing_provider",
+        "blocking": true,
+        "rule_id": "RULE-01",
+        "summary": "API_KEY consumed without provider",
+        "evidence": [
+          "app/config.py:12"
+        ],
+        "confirmed_by": "rule",
+        "envelope_status": "open",
+        "decision": null
+      },
+      "expected": {
+        "fact_id": "f5513b757e3a",
+        "contract_kind": "env_var",
+        "key": "API_KEY",
+        "boundary": "process_env",
+        "verdict_kind": "missing_provider",
+        "blocking": true,
+        "rule_id": "RULE-01",
+        "summary": "API_KEY consumed without provider",
+        "evidence": [
+          "app/config.py:12"
+        ],
+        "confirmed_by": "rule",
+        "envelope_status": "open",
+        "decision": null
+      }
+    },
+    {
+      "id": "CASE-SCH-23",
+      "spec_id": "SPEC-SCH-03",
+      "function": "make_verdict",
+      "kwargs": {
+        "fact_id": "f5513b757e3a",
+        "contract_kind": "env_var",
+        "key": "API_KEY",
+        "boundary": "process_env",
+        "verdict_kind": "missing_provider",
+        "blocking": true,
+        "rule_id": "RULE-01",
+        "summary": "API_KEY consumed without provider",
+        "evidence": [
+          "app/config.py:12"
+        ],
+        "confirmed_by": "guess",
+        "envelope_status": "open"
+      },
+      "raises": "ValueError"
+    },
+    {
+      "id": "CASE-SCH-24",
+      "spec_id": "SPEC-SCH-03",
+      "function": "make_verdict",
+      "kwargs": {
+        "fact_id": "f5513b757e3a",
+        "contract_kind": "env_var",
+        "key": "API_KEY",
+        "boundary": "process_env",
+        "verdict_kind": "missing_provider",
+        "blocking": "yes",
+        "rule_id": "RULE-01",
+        "summary": "API_KEY consumed without provider",
+        "evidence": [
+          "app/config.py:12"
+        ],
+        "confirmed_by": "rule",
+        "envelope_status": "open"
+      },
+      "raises": "ValueError"
+    },
+    {
+      "id": "CASE-SCH-25",
+      "spec_id": "SPEC-SCH-04",
+      "function": "validate_pack_budget",
+      "kwargs": {
+        "pack": {
+          "items": [
+            1,
+            2,
+            3
+          ],
+          "summary": "ok"
+        }
+      },
+      "expected": {
+        "valid": true,
+        "bytes": 32
+      }
+    },
+    {
+      "id": "CASE-SCH-26",
+      "spec_id": "SPEC-SCH-04",
+      "function": "validate_pack_budget",
+      "kwargs": {
+        "pack": {
+          "items": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7,
+            8,
+            9
+          ]
+        }
+      },
+      "expected": {
+        "valid": true,
+        "bytes": 31
+      }
+    },
+    {
+      "id": "CASE-SCH-27",
+      "spec_id": "SPEC-SCH-04",
+      "function": "validate_pack_budget",
+      "kwargs": {
+        "pack": {
+          "items": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7,
+            8,
+            9,
+            10
+          ]
+        }
+      },
+      "raises": "ValueError"
+    },
+    {
+      "id": "CASE-SCH-28",
+      "spec_id": "SPEC-SCH-04",
+      "function": "validate_pack_budget",
+      "kwargs": {
+        "pack": {
+          "blob": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+        }
+      },
+      "expected": {
+        "valid": true,
+        "bytes": 211
+      }
+    },
+    {
+      "id": "CASE-SCH-29",
+      "spec_id": "SPEC-SCH-04",
+      "function": "validate_pack_budget",
+      "kwargs": {
+        "pack": "not-a-dict"
+      },
+      "raises": "ValueError"
+    },
+    {
+      "id": "CASE-SCH-30",
+      "spec_id": "SPEC-SCH-04",
+      "function": "make_domain_envelope",
+      "kwargs": {
+        "domain_type": "boundary_consumers",
+        "status": "ok",
+        "provider": "env_var",
+        "unchecked": [],
+        "pack": {},
+        "facts": []
+      },
+      "expected": {
+        "type": "boundary_consumers",
+        "status": "ok",
+        "provider": "env_var",
+        "unchecked": [],
+        "pack": {},
+        "facts": []
+      }
+    },
+    {
+      "id": "CASE-SCH-31",
+      "spec_id": "SPEC-SCH-04",
+      "function": "make_domain_envelope",
+      "kwargs": {
+        "domain_type": "unknown_domain",
+        "status": "ok",
+        "provider": "env_var",
+        "unchecked": [],
+        "pack": {},
+        "facts": []
+      },
+      "raises": "ValueError"
+    },
+    {
+      "id": "CASE-SCH-32",
+      "spec_id": "SPEC-SCH-04",
+      "function": "make_domain_envelope",
+      "kwargs": {
+        "domain_type": "boundary_consumers",
+        "status": "ok",
+        "provider": "env_var",
+        "unchecked": [],
+        "pack": {
+          "too_many": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7,
+            8,
+            9,
+            10
+          ]
+        },
+        "facts": []
+      },
+      "raises": "ValueError"
+    },
+    {
+      "id": "CASE-SCH-33",
+      "spec_id": "SPEC-SCH-04",
+      "function": "make_fact_envelope",
+      "kwargs": {
+        "checked_scope": [
+          "app/config.py"
+        ],
+        "unchecked_scope": [],
+        "findings": [
+          {
+            "logical_id": "f5513b757e3a",
+            "summary": "Missing API_KEY provider",
+            "evidence": {
+              "file": "app/config.py",
+              "line": 12
+            },
+            "confirmed_by": "rule",
+            "status": "open"
+          }
+        ],
+        "exit_status": "gate_block",
+        "packs": {},
+        "verdicts": [],
+        "coverage": {
+          "checked_files": 1
+        }
+      },
+      "expected": {
+        "source": "zhiyienv",
+        "schema_version": "1.0.0",
+        "checked_scope": [
+          "app/config.py"
+        ],
+        "unchecked_scope": [],
+        "findings": [
+          {
+            "logical_id": "f5513b757e3a",
+            "summary": "Missing API_KEY provider",
+            "evidence": {
+              "file": "app/config.py",
+              "line": 12
+            },
+            "confirmed_by": "rule",
+            "status": "open"
+          }
+        ],
+        "exit_status": "gate_block",
+        "packs": {},
+        "verdicts": [],
+        "coverage": {
+          "checked_files": 1
+        }
+      }
+    },
+    {
+      "id": "CASE-SCH-34",
+      "spec_id": "SPEC-SCH-04",
+      "function": "make_fact_envelope",
+      "kwargs": {
+        "checked_scope": [
+          "app/config.py"
+        ],
+        "unchecked_scope": [],
+        "findings": [
+          {
+            "logical_id": "f5513b757e3a",
+            "summary": "Missing API_KEY provider",
+            "evidence": {
+              "file": "app/config.py",
+              "line": 12
+            },
+            "confirmed_by": "rule",
+            "status": "invalid_status"
+          }
+        ],
+        "exit_status": "gate_block",
+        "packs": {},
+        "verdicts": [],
+        "coverage": {}
+      },
+      "raises": "ValueError"
+    },
+    {
+      "id": "CASE-SCH-35",
+      "spec_id": "SPEC-SCH-04",
+      "function": "make_fact_envelope",
+      "kwargs": {
+        "checked_scope": [],
+        "unchecked_scope": [],
+        "findings": [],
+        "exit_status": "unknown_exit",
+        "packs": {},
+        "verdicts": [],
+        "coverage": {}
+      },
+      "raises": "ValueError"
+    },
+    {
+      "id": "CASE-SCH-36",
+      "spec_id": "SPEC-SCH-04",
+      "function": "make_fact_envelope",
+      "kwargs": {
+        "checked_scope": [
+          "app/config.py"
+        ],
+        "unchecked_scope": [
+          {
+            "item": "legacy.sh",
+            "reason": "unsupported_shell"
+          }
+        ],
+        "findings": [],
+        "exit_status": "clean",
+        "packs": {},
+        "verdicts": [],
+        "coverage": {}
+      },
+      "expected": {
+        "source": "zhiyienv",
+        "schema_version": "1.0.0",
+        "checked_scope": [
+          "app/config.py"
+        ],
+        "unchecked_scope": [
+          {
+            "item": "legacy.sh",
+            "reason": "unsupported_shell"
+          }
+        ],
+        "findings": [],
+        "exit_status": "clean",
+        "packs": {},
+        "verdicts": [],
+        "coverage": {}
+      }
+    },
+    {
+      "id": "CASE-SCH-37",
+      "spec_id": "SPEC-SCH-04",
+      "function": "make_fact_envelope",
+      "kwargs": {
+        "checked_scope": [],
+        "unchecked_scope": [
+          "bare-string-not-allowed"
+        ],
+        "findings": [],
+        "exit_status": "clean",
+        "packs": {},
+        "verdicts": [],
+        "coverage": {}
+      },
+      "raises": "ValueError"
+    },
+    {
+      "id": "CASE-SCH-38",
+      "spec_id": "SPEC-SCH-04",
+      "function": "make_fact_envelope",
+      "kwargs": {
+        "checked_scope": [],
+        "unchecked_scope": [],
+        "findings": [
+          {
+            "logical_id": "f5513b757e3a",
+            "summary": "Bad list evidence",
+            "evidence": [
+              "app/config.py:12"
+            ],
+            "confirmed_by": "rule",
+            "status": "open"
+          }
+        ],
+        "exit_status": "gate_block",
+        "packs": {},
+        "verdicts": [],
+        "coverage": {}
+      },
+      "raises": "ValueError"
+    }
+  ]
+}

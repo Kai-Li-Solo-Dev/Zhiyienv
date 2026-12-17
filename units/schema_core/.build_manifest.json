@@ -1,0 +1,13 @@
+{
+  "unit": "schema_core",
+  "shipped_path": "zhiyienv/core/schema_core.py",
+  "shipped_sha256": "1cb0ed5f632765b03d8bea4f895d1110b2902dd76254d4ea1c42576f24f58a74",
+  "spec_sha256": "f4b434065a540da3d7e5961eb00f0e681abfad24bcd4abe4a6e07ca5f071f6a4",
+  "design_sha256": "4a3306504055f62010d37fe21338a4df6230c528199facf4d87953c4cb7d56c2",
+  "cases_sha256": "f4371206a30607cb0472bc9e9bd9bbe207bd62272cbec0cedb2d2583c0100ab1",
+  "tests_passed": 38,
+  "tests_total": 38,
+  "max_cc": 6,
+  "max_nesting": 2,
+  "max_non_empty_lines": 25
+}

@@ -1,0 +1,93 @@
+[
+  {
+    "name": "_validate_dict_list",
+    "visibility": "helper",
+    "cc": 4,
+    "nesting": 2,
+    "lines": 7
+  },
+  {
+    "name": "_validate_ingest_record",
+    "visibility": "helper",
+    "cc": 6,
+    "nesting": 2,
+    "lines": 18
+  },
+  {
+    "name": "_compute_ingest_blocking",
+    "visibility": "helper",
+    "cc": 4,
+    "nesting": 1,
+    "lines": 7
+  },
+  {
+    "name": "filter_ingest_record",
+    "visibility": "public",
+    "cc": 5,
+    "nesting": 1,
+    "lines": 21
+  },
+  {
+    "name": "attach_runtime_evidence",
+    "visibility": "public",
+    "cc": 4,
+    "nesting": 2,
+    "lines": 15
+  },
+  {
+    "name": "_matches_child_pattern",
+    "visibility": "helper",
+    "cc": 4,
+    "nesting": 1,
+    "lines": 7
+  },
+  {
+    "name": "provider_satisfies_consumer",
+    "visibility": "public",
+    "cc": 6,
+    "nesting": 1,
+    "lines": 15
+  },
+  {
+    "name": "_is_exempt_fact",
+    "visibility": "helper",
+    "cc": 4,
+    "nesting": 1,
+    "lines": 6
+  },
+  {
+    "name": "_missing_is_blocking",
+    "visibility": "helper",
+    "cc": 5,
+    "nesting": 1,
+    "lines": 7
+  },
+  {
+    "name": "_evaluate_consumer",
+    "visibility": "helper",
+    "cc": 5,
+    "nesting": 1,
+    "lines": 18
+  },
+  {
+    "name": "_same_scope_blind_spot_ids",
+    "visibility": "helper",
+    "cc": 5,
+    "nesting": 2,
+    "lines": 9
+  },
+  {
+    "name": "_evaluate_unused_provider",
+    "visibility": "helper",
+    "cc": 4,
+    "nesting": 1,
+    "lines": 17
+  },
+  {
+    "name": "classify_env_verdicts",
+    "visibility": "public",
+    "cc": 6,
+    "nesting": 2,
+    "lines": 19
+  }
+]

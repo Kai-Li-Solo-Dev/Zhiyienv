@@ -1,0 +1,160 @@
+{
+  "unit": "gha_reader_core",
+  "cases": [
+    {
+      "id": "ACC-GHA-01",
+      "spec_id": "SPEC-GHA-01",
+      "function": "extract_gha_workflow",
+      "kwargs": {
+        "file_path": ".github/workflows/ci.yml",
+        "content": "name: CI\non:\n  push:\n    branches:\n      - main\nenv:\n  LOG_LEVEL: info\njobs:\n  build:\n    env:\n      NODE_ENV: production\n    steps:\n      - name: Run tests\n        env:\n          API_TOKEN: ${{ secrets.API_TOKEN }}\n          APP_REGION: ${{ vars.APP_REGION }}\n        run: |\n          echo \"${{ secrets.EXTRA_SECRET }}\"\n"
+      },
+      "expected": {
+        "consumers": [
+          {
+            "fact_id": "4d832fefb3cd",
+            "expr_hash": "9baa50114d63",
+            "type": "boundary_consumers",
+            "contract_kind": "env_var",
+            "key": "API_TOKEN",
+            "boundary": "ci_workflow",
+            "kind": "gha_secret",
+            "file": ".github/workflows/ci.yml",
+            "enclosing_qualname": "jobs.build.steps.0.env.API_TOKEN",
+            "line": 15,
+            "norm_snippet": "${{ secrets.API_TOKEN }}",
+            "origin": "static",
+            "metadata": {}
+          },
+          {
+            "fact_id": "4e718ac056c4",
+            "expr_hash": "9dd98ea82df3",
+            "type": "boundary_consumers",
+            "contract_kind": "env_var",
+            "key": "APP_REGION",
+            "boundary": "ci_workflow",
+            "kind": "gha_var",
+            "file": ".github/workflows/ci.yml",
+            "enclosing_qualname": "jobs.build.steps.0.env.APP_REGION",
+            "line": 16,
+            "norm_snippet": "${{ vars.APP_REGION }}",
+            "origin": "static",
+            "metadata": {}
+          },
+          {
+            "fact_id": "34213135fc8b",
+            "expr_hash": "f40014659e8a",
+            "type": "boundary_consumers",
+            "contract_kind": "env_var",
+            "key": "EXTRA_SECRET",
+            "boundary": "ci_workflow",
+            "kind": "gha_secret",
+            "file": ".github/workflows/ci.yml",
+            "enclosing_qualname": "jobs.build.steps.0.run",
+            "line": 17,
+            "norm_snippet": "echo \"${{ secrets.EXTRA_SECRET }}\"",
+            "origin": "static",
+            "metadata": {}
+          }
+        ],
+        "providers": [
+          {
+            "fact_id": "78fca08c61a6",
+            "expr_hash": "e3ff61be3672",
+            "type": "boundary_providers",
+            "contract_kind": "env_var",
+            "key": "LOG_LEVEL",
+            "boundary": "ci_workflow",
+            "kind": "gha_env",
+            "file": ".github/workflows/ci.yml",
+            "enclosing_qualname": "workflow.env",
+            "line": 7,
+            "norm_snippet": "LOG_LEVEL: info",
+            "origin": "static",
+            "metadata": {}
+          },
+          {
+            "fact_id": "e5d92b0b1a0e",
+            "expr_hash": "cffaf0a3aa44",
+            "type": "boundary_providers",
+            "contract_kind": "env_var",
+            "key": "NODE_ENV",
+            "boundary": "ci_workflow",
+            "kind": "gha_env",
+            "file": ".github/workflows/ci.yml",
+            "enclosing_qualname": "jobs.build.env",
+            "line": 11,
+            "norm_snippet": "NODE_ENV: production",
+            "origin": "static",
+            "metadata": {}
+          },
+          {
+            "fact_id": "9fdf50d7d413",
+            "expr_hash": "be5d09124cd6",
+            "type": "boundary_providers",
+            "contract_kind": "env_var",
+            "key": "API_TOKEN",
+            "boundary": "ci_workflow",
+            "kind": "gha_env",
+            "file": ".github/workflows/ci.yml",
+            "enclosing_qualname": "jobs.build.steps.0",
+            "line": 15,
+            "norm_snippet": "API_TOKEN: ${{ secrets.API_TOKEN }}",
+            "origin": "static",
+            "metadata": {}
+          },
+          {
+            "fact_id": "cb265f9b9f33",
+            "expr_hash": "18e67243d3ae",
+            "type": "boundary_providers",
+            "contract_kind": "env_var",
+            "key": "APP_REGION",
+            "boundary": "ci_workflow",
+            "kind": "gha_env",
+            "file": ".github/workflows/ci.yml",
+            "enclosing_qualname": "jobs.build.steps.0",
+            "line": 16,
+            "norm_snippet": "APP_REGION: ${{ vars.APP_REGION }}",
+            "origin": "static",
+            "metadata": {}
+          }
+        ],
+        "blind_spots": []
+      }
+    },
+    {
+      "id": "CASE-GHA-EMPTY",
+      "spec_id": "SPEC-GHA-01",
+      "function": "extract_gha_workflow",
+      "kwargs": {
+        "file_path": ".github/workflows/empty.yml",
+        "content": ""
+      },
+      "expected": {
+        "consumers": [],
+        "providers": [],
+        "blind_spots": []
+      }
+    },
+    {
+      "id": "CASE-GHA-INVALID-PATH",
+      "spec_id": "SPEC-GHA-01",
+      "function": "extract_gha_workflow",
+      "kwargs": {
+        "file_path": "",
+        "content": "name: CI\n"
+      },
+      "raises": "ValueError"
+    },
+    {
+      "id": "CASE-GHA-INVALID-CONTENT",
+      "spec_id": "SPEC-GHA-01",
+      "function": "extract_gha_workflow",
+      "kwargs": {
+        "file_path": ".github/workflows/ci.yml",
+        "content": 123
+      },
+      "raises": "ValueError"
+    }
+  ]
+}

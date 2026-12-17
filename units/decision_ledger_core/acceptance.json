@@ -1,0 +1,17 @@
+{
+  "unit": "decision_ledger_core",
+  "cases": [
+    {
+      "id": "ACC-DEC-01",
+      "spec_id": "SPEC-DEC-01",
+      "kind": "paper",
+      "description": "Detects tampered decision_fp fail-closed with exit 3."
+    },
+    {
+      "id": "ACC-DEC-02",
+      "spec_id": "SPEC-DEC-02",
+      "kind": "paper",
+      "description": "Separates active decisions from expr_hash_changed and orphan_fact_missing stale_decisions."
+    }
+  ]
+}

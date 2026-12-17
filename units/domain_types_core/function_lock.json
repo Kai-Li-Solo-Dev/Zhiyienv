@@ -1,0 +1,100 @@
+[
+  {
+    "name": "build_bounded_list",
+    "visibility": "public",
+    "cc": 4,
+    "nesting": 1,
+    "lines": 10
+  },
+  {
+    "name": "compact_pack_to_budget",
+    "visibility": "public",
+    "cc": 5,
+    "nesting": 2,
+    "lines": 18
+  },
+  {
+    "name": "materialize_domain_types",
+    "visibility": "public",
+    "cc": 4,
+    "nesting": 1,
+    "lines": 22
+  },
+  {
+    "name": "_require_dict_list",
+    "visibility": "helper",
+    "cc": 4,
+    "nesting": 2,
+    "lines": 10
+  },
+  {
+    "name": "_pack_bytes",
+    "visibility": "helper",
+    "cc": 1,
+    "nesting": 0,
+    "lines": 4
+  },
+  {
+    "name": "_clone_pack",
+    "visibility": "helper",
+    "cc": 4,
+    "nesting": 2,
+    "lines": 11
+  },
+  {
+    "name": "_cap_pack_lists",
+    "visibility": "helper",
+    "cc": 6,
+    "nesting": 3,
+    "lines": 14
+  },
+  {
+    "name": "_find_longest_shrinkable",
+    "visibility": "helper",
+    "cc": 6,
+    "nesting": 3,
+    "lines": 15
+  },
+  {
+    "name": "_shrink_pack_once",
+    "visibility": "helper",
+    "cc": 3,
+    "nesting": 2,
+    "lines": 10
+  },
+  {
+    "name": "_fact_sort_key",
+    "visibility": "helper",
+    "cc": 3,
+    "nesting": 1,
+    "lines": 6
+  },
+  {
+    "name": "_count_by_field",
+    "visibility": "helper",
+    "cc": 3,
+    "nesting": 1,
+    "lines": 8
+  },
+  {
+    "name": "_make_preview_items",
+    "visibility": "helper",
+    "cc": 4,
+    "nesting": 2,
+    "lines": 10
+  },
+  {
+    "name": "_build_fact_pack",
+    "visibility": "helper",
+    "cc": 1,
+    "nesting": 0,
+    "lines": 11
+  },
+  {
+    "name": "_build_coverage_pack",
+    "visibility": "helper",
+    "cc": 5,
+    "nesting": 2,
+    "lines": 18
+  }
+]

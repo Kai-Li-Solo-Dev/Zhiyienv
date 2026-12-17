@@ -1,0 +1,130 @@
+{"event_type": "config_set", "payload": {"key": "harness.target_src_root"}, "timestamp": "2026-12-16T12:50:58Z", "unit": "_repo"}
+{"event_type": "check_prep", "payload": {"blocking_reasons": ["invalid_acceptance"], "ready": false}, "timestamp": "2026-12-16T12:52:43Z", "unit": "schema_core"}
+{"event_type": "check_prep", "payload": {"blocking_reasons": ["invalid_acceptance"], "ready": false}, "timestamp": "2026-12-16T12:52:55Z", "unit": "schema_core"}
+{"event_type": "check_prep", "payload": {"blocking_reasons": [], "ready": true}, "timestamp": "2026-12-16T12:53:05Z", "unit": "schema_core"}
+{"event_type": "decide", "payload": {"decision_id": "HD-ENV-1", "status": "confirmed"}, "timestamp": "2026-12-16T12:56:31Z", "unit": "_repo"}
+{"event_type": "decide", "payload": {"decision_id": "HD-ENV-2", "status": "confirmed"}, "timestamp": "2026-12-16T12:56:31Z", "unit": "_repo"}
+{"event_type": "decide", "payload": {"decision_id": "HD-ENV-3", "status": "confirmed"}, "timestamp": "2026-12-16T12:56:32Z", "unit": "_repo"}
+{"event_type": "decide", "payload": {"decision_id": "HD-ENV-4", "status": "confirmed"}, "timestamp": "2026-12-16T12:56:32Z", "unit": "_repo"}
+{"event_type": "check_prep", "payload": {"blocking_reasons": [], "ready": true}, "timestamp": "2026-12-16T13:51:56Z", "unit": "schema_core"}
+{"event_type": "check_prep", "payload": {"blocking_reasons": [], "ready": true}, "timestamp": "2026-12-16T13:52:58Z", "unit": "rules_core"}
+{"event_type": "check_prep", "payload": {"blocking_reasons": [], "ready": true}, "timestamp": "2026-12-16T13:52:58Z", "unit": "env_var_rules_core"}
+{"event_type": "check_prep", "payload": {"blocking_reasons": [], "ready": true}, "timestamp": "2026-12-16T13:52:58Z", "unit": "yaml_subset_core"}
+{"event_type": "check_prep", "payload": {"blocking_reasons": [], "ready": true}, "timestamp": "2026-12-16T13:52:58Z", "unit": "dotenv_reader_core"}
+{"event_type": "design", "payload": {"has_cases": true, "has_spec_ids": true, "ok": true}, "timestamp": "2026-12-16T13:53:51Z", "unit": "schema_core"}
+{"event_type": "check_prep", "payload": {"blocking_reasons": [], "ready": true}, "timestamp": "2026-12-16T13:53:51Z", "unit": "domain_types_core"}
+{"event_type": "check_prep", "payload": {"blocking_reasons": [], "ready": true}, "timestamp": "2026-12-16T13:53:51Z", "unit": "coverage_gate_core"}
+{"event_type": "check_prep", "payload": {"blocking_reasons": [], "ready": true}, "timestamp": "2026-12-16T13:53:51Z", "unit": "decision_ledger_core"}
+{"event_type": "check_prep", "payload": {"blocking_reasons": [], "ready": true}, "timestamp": "2026-12-16T13:53:51Z", "unit": "query_verify_core"}
+{"event_type": "check_prep", "payload": {"blocking_reasons": [], "ready": true}, "timestamp": "2026-12-16T13:53:51Z", "unit": "report_render_core"}
+{"event_type": "check_prep", "payload": {"blocking_reasons": [], "ready": true}, "timestamp": "2026-12-16T13:53:51Z", "unit": "intake_receiver_core"}
+{"event_type": "auditor_report_verify", "payload": {"ok": false, "summary": {"citation_hallucinations": 0, "missing_unchecked": 0, "relitigation_violations": 0, "schema_violations": 6, "total_violations": 6}}, "timestamp": "2026-12-16T13:55:11Z", "unit": "schema_core"}
+{"event_type": "check_prep", "payload": {"blocking_reasons": [], "ready": true}, "timestamp": "2026-12-16T13:55:12Z", "unit": "python_reader_core"}
+{"event_type": "check_prep", "payload": {"blocking_reasons": [], "ready": true}, "timestamp": "2026-12-16T13:55:12Z", "unit": "js_ts_reader_core"}
+{"event_type": "check_prep", "payload": {"blocking_reasons": [], "ready": true}, "timestamp": "2026-12-16T13:55:12Z", "unit": "rust_reader_core"}
+{"event_type": "check_prep", "payload": {"blocking_reasons": [], "ready": true}, "timestamp": "2026-12-16T13:55:12Z", "unit": "env_var_policy_core"}
+{"event_type": "check_prep", "payload": {"blocking_reasons": [], "ready": true}, "timestamp": "2026-12-16T13:55:12Z", "unit": "docker_compose_reader_core"}
+{"event_type": "check_prep", "payload": {"blocking_reasons": [], "ready": true}, "timestamp": "2026-12-16T13:55:12Z", "unit": "gha_reader_core"}
+{"event_type": "check_prep", "payload": {"blocking_reasons": [], "ready": true}, "timestamp": "2026-12-16T13:55:12Z", "unit": "reconcile_core"}
+{"event_type": "check_prep", "payload": {"blocking_reasons": [], "ready": true}, "timestamp": "2026-12-16T13:55:12Z", "unit": "pipeline_core"}
+{"event_type": "auditor_report_verify", "payload": {"ok": true, "summary": {"citation_hallucinations": 0, "missing_unchecked": 0, "relitigation_violations": 0, "schema_violations": 0, "total_violations": 0}}, "timestamp": "2026-12-16T13:55:47Z", "unit": "schema_core"}
+{"event_type": "build", "payload": {"shipped_sha256": "9649b6777ca705259270af76e11dd8f7f24fca22e42d2112cfc8720f0c68794f", "tests_passed": 35, "tests_total": 35}, "timestamp": "2026-12-16T13:58:11Z", "unit": "schema_core"}
+{"event_type": "design", "payload": {"has_cases": true, "has_spec_ids": true, "ok": true}, "timestamp": "2026-12-16T14:00:20Z", "unit": "rules_core"}
+{"event_type": "design", "payload": {"has_cases": true, "has_spec_ids": true, "ok": true}, "timestamp": "2026-12-16T14:00:21Z", "unit": "env_var_rules_core"}
+{"event_type": "design", "payload": {"has_cases": true, "has_spec_ids": true, "ok": true}, "timestamp": "2026-12-16T14:00:21Z", "unit": "yaml_subset_core"}
+{"event_type": "design", "payload": {"has_cases": true, "has_spec_ids": true, "ok": true}, "timestamp": "2026-12-16T14:00:21Z", "unit": "dotenv_reader_core"}
+{"event_type": "design", "payload": {"has_cases": true, "has_spec_ids": true, "ok": true}, "timestamp": "2026-12-16T14:00:21Z", "unit": "domain_types_core"}
+{"event_type": "design", "payload": {"has_cases": true, "has_spec_ids": true, "ok": true}, "timestamp": "2026-12-16T14:00:21Z", "unit": "coverage_gate_core"}
+{"event_type": "design", "payload": {"has_cases": true, "has_spec_ids": true, "ok": true}, "timestamp": "2026-12-16T14:00:21Z", "unit": "decision_ledger_core"}
+{"event_type": "auditor_report_verify", "payload": {"ok": true, "summary": {"citation_hallucinations": 0, "missing_unchecked": 0, "relitigation_violations": 0, "schema_violations": 0, "total_violations": 0}}, "timestamp": "2026-12-16T15:52:39Z", "unit": "domain_types_core"}
+{"event_type": "auditor_report_verify", "payload": {"ok": true, "summary": {"citation_hallucinations": 0, "missing_unchecked": 0, "relitigation_violations": 0, "schema_violations": 0, "total_violations": 0}}, "timestamp": "2026-12-16T15:52:39Z", "unit": "coverage_gate_core"}
+{"event_type": "auditor_report_verify", "payload": {"ok": true, "summary": {"citation_hallucinations": 0, "missing_unchecked": 0, "relitigation_violations": 0, "schema_violations": 0, "total_violations": 0}}, "timestamp": "2026-12-16T15:52:39Z", "unit": "decision_ledger_core"}
+{"event_type": "auditor_report_verify", "payload": {"ok": true, "summary": {"citation_hallucinations": 0, "missing_unchecked": 0, "relitigation_violations": 0, "schema_violations": 0, "total_violations": 0}}, "timestamp": "2026-12-16T15:52:58Z", "unit": "rules_core"}
+{"event_type": "auditor_report_verify", "payload": {"ok": true, "summary": {"citation_hallucinations": 0, "missing_unchecked": 0, "relitigation_violations": 0, "schema_violations": 0, "total_violations": 0}}, "timestamp": "2026-12-16T15:52:58Z", "unit": "env_var_rules_core"}
+{"event_type": "auditor_report_verify", "payload": {"ok": true, "summary": {"citation_hallucinations": 0, "missing_unchecked": 0, "relitigation_violations": 0, "schema_violations": 0, "total_violations": 0}}, "timestamp": "2026-12-16T15:52:59Z", "unit": "yaml_subset_core"}
+{"event_type": "auditor_report_verify", "payload": {"ok": true, "summary": {"citation_hallucinations": 0, "missing_unchecked": 0, "relitigation_violations": 0, "schema_violations": 0, "total_violations": 0}}, "timestamp": "2026-12-16T15:52:59Z", "unit": "dotenv_reader_core"}
+{"event_type": "design", "payload": {"has_cases": true, "has_spec_ids": true, "ok": true}, "timestamp": "2026-12-16T15:53:31Z", "unit": "query_verify_core"}
+{"event_type": "design", "payload": {"has_cases": true, "has_spec_ids": true, "ok": true}, "timestamp": "2026-12-16T15:53:31Z", "unit": "report_render_core"}
+{"event_type": "design", "payload": {"has_cases": true, "has_spec_ids": true, "ok": true}, "timestamp": "2026-12-16T15:54:06Z", "unit": "python_reader_core"}
+{"event_type": "design", "payload": {"has_cases": true, "has_spec_ids": true, "ok": true}, "timestamp": "2026-12-16T15:54:06Z", "unit": "js_ts_reader_core"}
+{"event_type": "design", "payload": {"has_cases": true, "has_spec_ids": true, "ok": true}, "timestamp": "2026-12-16T15:54:06Z", "unit": "rust_reader_core"}
+{"event_type": "auditor_report_verify", "payload": {"ok": true, "summary": {"citation_hallucinations": 0, "missing_unchecked": 0, "relitigation_violations": 0, "schema_violations": 0, "total_violations": 0}}, "timestamp": "2026-12-16T15:55:28Z", "unit": "query_verify_core"}
+{"event_type": "auditor_report_verify", "payload": {"ok": true, "summary": {"citation_hallucinations": 0, "missing_unchecked": 0, "relitigation_violations": 0, "schema_violations": 0, "total_violations": 0}}, "timestamp": "2026-12-16T15:55:28Z", "unit": "report_render_core"}
+{"event_type": "auditor_report_verify", "payload": {"ok": true, "summary": {"citation_hallucinations": 0, "missing_unchecked": 0, "relitigation_violations": 0, "schema_violations": 0, "total_violations": 0}}, "timestamp": "2026-12-16T15:55:28Z", "unit": "python_reader_core"}
+{"event_type": "auditor_report_verify", "payload": {"ok": true, "summary": {"citation_hallucinations": 0, "missing_unchecked": 0, "relitigation_violations": 0, "schema_violations": 0, "total_violations": 0}}, "timestamp": "2026-12-16T15:55:28Z", "unit": "js_ts_reader_core"}
+{"event_type": "auditor_report_verify", "payload": {"ok": true, "summary": {"citation_hallucinations": 0, "missing_unchecked": 0, "relitigation_violations": 0, "schema_violations": 0, "total_violations": 0}}, "timestamp": "2026-12-16T15:55:28Z", "unit": "rust_reader_core"}
+{"event_type": "build", "payload": {"shipped_sha256": "0759d86e956157cc6517b40f50dcaad96bceba536ec302833a974bbaebe07273", "tests_passed": 22, "tests_total": 22}, "timestamp": "2026-12-16T15:56:01Z", "unit": "rules_core"}
+{"event_type": "build", "payload": {"shipped_sha256": "5664b656e259e01025bd2a83e7b7496206158ce2fcb6a8ac7318df54b42e941c", "tests_passed": 28, "tests_total": 28}, "timestamp": "2026-12-16T15:56:01Z", "unit": "env_var_rules_core"}
+{"event_type": "build", "payload": {"shipped_sha256": "4eeb52cc94362812ff6fcfa1ed67182a7a3ec21358ea4c6ed4e14a87f3bd323c", "tests_passed": 17, "tests_total": 17}, "timestamp": "2026-12-16T15:56:37Z", "unit": "coverage_gate_core"}
+{"event_type": "build", "payload": {"shipped_sha256": "0ecf1013d36b3875ded32d6a0aa98ab9bbfa37216038db01f0a9dea0b973a98a", "tests_passed": 17, "tests_total": 17}, "timestamp": "2026-12-16T15:56:37Z", "unit": "decision_ledger_core"}
+{"event_type": "build", "payload": {"shipped_sha256": "bef6b1af6df957d5d10ab6a75a2e38c9f7efbd2926e1085b495939051fe974fa", "tests_passed": 20, "tests_total": 20}, "timestamp": "2026-12-16T15:58:18Z", "unit": "dotenv_reader_core"}
+{"event_type": "build", "payload": {"shipped_sha256": "a17678bfcfd59522a481b10929946a80194e38cf0048d4f92762db632b9da5db", "tests_passed": 18, "tests_total": 18}, "timestamp": "2026-12-16T15:59:18Z", "unit": "domain_types_core"}
+{"event_type": "build", "payload": {"shipped_sha256": "da4443ac1103d9b2d26f068f1bfafaa4439ed8ffd686f7da1cfe408f3dc6ec04", "tests_passed": 16, "tests_total": 16}, "timestamp": "2026-12-16T16:00:18Z", "unit": "report_render_core"}
+{"event_type": "build", "payload": {"shipped_sha256": "e305c353584e54cd88f5afb2468f26cda4630a8854b098fa8d86b03c6c4040be", "tests_passed": 18, "tests_total": 18}, "timestamp": "2026-12-16T16:00:37Z", "unit": "yaml_subset_core"}
+{"event_type": "build", "payload": {"shipped_sha256": "3aea2a75cbdd49af1aa5980e42aa267b57e6adf5710e6386416eebb1d813ec48", "tests_passed": 12, "tests_total": 12}, "timestamp": "2026-12-16T16:00:37Z", "unit": "js_ts_reader_core"}
+{"event_type": "build", "payload": {"shipped_sha256": "19d9d3c045a3a98cdb5a3e4e2a4b99a5320d70f7dd451a6e40330667c67b09f4", "tests_passed": 12, "tests_total": 12}, "timestamp": "2026-12-16T16:00:37Z", "unit": "rust_reader_core"}
+{"event_type": "design", "payload": {"has_cases": true, "has_spec_ids": true, "ok": true}, "timestamp": "2026-12-16T16:03:40Z", "unit": "intake_receiver_core"}
+{"event_type": "design", "payload": {"has_cases": true, "has_spec_ids": true, "ok": true}, "timestamp": "2026-12-16T16:03:40Z", "unit": "env_var_policy_core"}
+{"event_type": "design", "payload": {"has_cases": true, "has_spec_ids": true, "ok": true}, "timestamp": "2026-12-16T16:03:41Z", "unit": "docker_compose_reader_core"}
+{"event_type": "design", "payload": {"has_cases": true, "has_spec_ids": true, "ok": true}, "timestamp": "2026-12-16T16:03:41Z", "unit": "gha_reader_core"}
+{"event_type": "design", "payload": {"has_cases": true, "has_spec_ids": true, "ok": true}, "timestamp": "2026-12-16T16:03:41Z", "unit": "reconcile_core"}
+{"event_type": "build", "payload": {"shipped_sha256": "508d6d144b91b59fcb1538826401018d4b50a76b20d8881e526e4a0663831ff8", "tests_passed": 18, "tests_total": 18}, "timestamp": "2026-12-16T16:05:42Z", "unit": "query_verify_core"}
+{"event_type": "build", "payload": {"shipped_sha256": "05b22b1ffd0c98395169b3397b1a9646b3fe8c0709ed62b0a3dce2d04f376f44", "tests_passed": 15, "tests_total": 15}, "timestamp": "2026-12-16T16:07:28Z", "unit": "python_reader_core"}
+{"event_type": "auditor_report_verify", "payload": {"ok": true, "summary": {"citation_hallucinations": 0, "missing_unchecked": 0, "relitigation_violations": 0, "schema_violations": 0, "total_violations": 0}}, "timestamp": "2026-12-16T18:07:23Z", "unit": "intake_receiver_core"}
+{"event_type": "auditor_report_verify", "payload": {"ok": true, "summary": {"citation_hallucinations": 0, "missing_unchecked": 0, "relitigation_violations": 0, "schema_violations": 0, "total_violations": 0}}, "timestamp": "2026-12-16T18:07:23Z", "unit": "env_var_policy_core"}
+{"event_type": "auditor_report_verify", "payload": {"ok": true, "summary": {"citation_hallucinations": 0, "missing_unchecked": 0, "relitigation_violations": 0, "schema_violations": 0, "total_violations": 0}}, "timestamp": "2026-12-16T18:07:23Z", "unit": "docker_compose_reader_core"}
+{"event_type": "auditor_report_verify", "payload": {"ok": true, "summary": {"citation_hallucinations": 0, "missing_unchecked": 0, "relitigation_violations": 0, "schema_violations": 0, "total_violations": 0}}, "timestamp": "2026-12-16T18:07:23Z", "unit": "gha_reader_core"}
+{"event_type": "auditor_report_verify", "payload": {"ok": true, "summary": {"citation_hallucinations": 0, "missing_unchecked": 0, "relitigation_violations": 0, "schema_violations": 0, "total_violations": 0}}, "timestamp": "2026-12-16T18:07:23Z", "unit": "reconcile_core"}
+{"event_type": "build", "payload": {"shipped_sha256": "f2c173dff4784ba6855f62dbd0afbece005a9b109ea95590bd3f611177631737", "tests_passed": 5, "tests_total": 5}, "timestamp": "2026-12-16T18:11:47Z", "unit": "intake_receiver_core"}
+{"event_type": "build", "payload": {"shipped_sha256": "488c1d520a222128e9daa125c8b783d319d9b9f7f6808284a1f63a8bcfd9257c", "tests_passed": 4, "tests_total": 4}, "timestamp": "2026-12-16T18:11:47Z", "unit": "gha_reader_core"}
+{"event_type": "build", "payload": {"shipped_sha256": "5cd4e2f720efaab72227f1fa2abec53f70b2ff91a97d99ef89cc95cb58a4c86f", "tests_passed": 10, "tests_total": 10}, "timestamp": "2026-12-16T18:13:16Z", "unit": "env_var_policy_core"}
+{"event_type": "build", "payload": {"shipped_sha256": "1d6bbc6a257a03f720eb52e008159d8c8b89ad8f236bd2b3d441c3b6f45a9c72", "tests_passed": 4, "tests_total": 4}, "timestamp": "2026-12-16T18:13:16Z", "unit": "docker_compose_reader_core"}
+{"event_type": "build", "payload": {"shipped_sha256": "66cd7682f7bdce71891a2de929669e01cece38ebe5c755cb1ba5587a45ab2598", "tests_passed": 5, "tests_total": 5}, "timestamp": "2026-12-16T18:13:16Z", "unit": "reconcile_core"}
+{"event_type": "design", "payload": {"has_cases": true, "has_spec_ids": true, "ok": true}, "timestamp": "2026-12-16T18:14:31Z", "unit": "pipeline_core"}
+{"event_type": "auditor_report_verify", "payload": {"ok": true, "summary": {"citation_hallucinations": 0, "missing_unchecked": 0, "relitigation_violations": 0, "schema_violations": 0, "total_violations": 0}}, "timestamp": "2026-12-17T02:00:39Z", "unit": "pipeline_core"}
+{"event_type": "build", "payload": {"shipped_sha256": "a8cc3b6f57455e211d1bd147f1911630902043e59be588ea9cb7359db6f9e78e", "tests_passed": 9, "tests_total": 9}, "timestamp": "2026-12-17T02:03:27Z", "unit": "pipeline_core"}
+{"event_type": "check_prep", "payload": {"blocking_reasons": [], "ready": true}, "timestamp": "2026-12-17T02:06:27Z", "unit": "reconcile_core"}
+{"event_type": "check_prep", "payload": {"blocking_reasons": [], "ready": true}, "timestamp": "2026-12-17T02:06:27Z", "unit": "env_var_policy_core"}
+{"event_type": "design", "payload": {"has_cases": true, "has_spec_ids": true, "ok": true}, "timestamp": "2026-12-17T02:08:09Z", "unit": "env_var_policy_core"}
+{"event_type": "design", "payload": {"has_cases": true, "has_spec_ids": true, "ok": true}, "timestamp": "2026-12-17T02:09:12Z", "unit": "reconcile_core"}
+{"event_type": "auditor_report_verify", "payload": {"ok": true, "summary": {"citation_hallucinations": 0, "missing_unchecked": 0, "relitigation_violations": 0, "schema_violations": 0, "total_violations": 0}}, "timestamp": "2026-12-17T02:09:54Z", "unit": "reconcile_core"}
+{"event_type": "auditor_report_verify", "payload": {"ok": true, "summary": {"citation_hallucinations": 0, "missing_unchecked": 0, "relitigation_violations": 0, "schema_violations": 0, "total_violations": 0}}, "timestamp": "2026-12-17T02:09:54Z", "unit": "env_var_policy_core"}
+{"event_type": "build", "payload": {"shipped_sha256": "6ded3ff285d18ae40bdc30fd32bca32654bf65fd0c11dadd23a00e4d94ab5204", "tests_passed": 11, "tests_total": 11}, "timestamp": "2026-12-17T02:11:07Z", "unit": "env_var_policy_core"}
+{"event_type": "build", "payload": {"shipped_sha256": "af84878ea1f1e72810dd1d67836b47c04adc5f82a0fab5d904b797840a9bdc35", "tests_passed": 6, "tests_total": 6}, "timestamp": "2026-12-17T02:11:07Z", "unit": "reconcile_core"}
+{"event_type": "build", "payload": {"shipped_sha256": "a8cc3b6f57455e211d1bd147f1911630902043e59be588ea9cb7359db6f9e78e", "tests_passed": 9, "tests_total": 9}, "timestamp": "2026-12-17T02:11:08Z", "unit": "pipeline_core"}
+{"event_type": "verify", "payload": {"exit_code": 3, "preset": "strict", "status": "block"}, "timestamp": "2026-12-17T02:11:53Z", "unit": "_repo"}
+{"event_type": "check_prep", "payload": {"blocking_reasons": [], "ready": true}, "timestamp": "2026-12-17T02:14:00Z", "unit": "report_render_core"}
+{"event_type": "design", "payload": {"has_cases": true, "has_spec_ids": true, "ok": true}, "timestamp": "2026-12-17T02:15:41Z", "unit": "report_render_core"}
+{"event_type": "auditor_report_verify", "payload": {"ok": true, "summary": {"citation_hallucinations": 0, "missing_unchecked": 0, "relitigation_violations": 0, "schema_violations": 0, "total_violations": 0}}, "timestamp": "2026-12-17T02:34:45Z", "unit": "report_render_core"}
+{"event_type": "build", "payload": {"shipped_sha256": "7e4c09a4e1d470da52fd69cb6a0c01b8fa1da68747ca8b7c5edaf62d2f88f007", "tests_passed": 19, "tests_total": 19}, "timestamp": "2026-12-17T02:36:09Z", "unit": "report_render_core"}
+{"event_type": "build", "payload": {"shipped_sha256": "a8cc3b6f57455e211d1bd147f1911630902043e59be588ea9cb7359db6f9e78e", "tests_passed": 9, "tests_total": 9}, "timestamp": "2026-12-17T02:36:09Z", "unit": "pipeline_core"}
+{"event_type": "check_prep", "payload": {"blocking_reasons": [], "ready": true}, "timestamp": "2026-12-17T03:07:15Z", "unit": "schema_core"}
+{"event_type": "check_prep", "payload": {"blocking_reasons": [], "ready": true}, "timestamp": "2026-12-17T03:07:15Z", "unit": "rules_core"}
+{"event_type": "check_prep", "payload": {"blocking_reasons": [], "ready": true}, "timestamp": "2026-12-17T03:07:15Z", "unit": "env_var_policy_core"}
+{"event_type": "check_prep", "payload": {"blocking_reasons": [], "ready": true}, "timestamp": "2026-12-17T03:07:15Z", "unit": "python_reader_core"}
+{"event_type": "check_prep", "payload": {"blocking_reasons": [], "ready": true}, "timestamp": "2026-12-17T03:07:57Z", "unit": "yaml_subset_core"}
+{"event_type": "check_prep", "payload": {"blocking_reasons": [], "ready": true}, "timestamp": "2026-12-17T03:07:57Z", "unit": "report_render_core"}
+{"event_type": "check_prep", "payload": {"blocking_reasons": [], "ready": true}, "timestamp": "2026-12-17T03:07:57Z", "unit": "pipeline_core"}
+{"event_type": "design", "payload": {"has_cases": true, "has_spec_ids": true, "ok": true}, "timestamp": "2026-12-17T03:11:10Z", "unit": "schema_core"}
+{"event_type": "design", "payload": {"has_cases": true, "has_spec_ids": true, "ok": true}, "timestamp": "2026-12-17T03:11:10Z", "unit": "rules_core"}
+{"event_type": "design", "payload": {"has_cases": true, "has_spec_ids": true, "ok": true}, "timestamp": "2026-12-17T03:11:10Z", "unit": "env_var_policy_core"}
+{"event_type": "design", "payload": {"has_cases": true, "has_spec_ids": true, "ok": true}, "timestamp": "2026-12-17T03:11:11Z", "unit": "python_reader_core"}
+{"event_type": "design", "payload": {"has_cases": true, "has_spec_ids": true, "ok": true}, "timestamp": "2026-12-17T03:11:11Z", "unit": "yaml_subset_core"}
+{"event_type": "design", "payload": {"has_cases": true, "has_spec_ids": true, "ok": true}, "timestamp": "2026-12-17T03:11:11Z", "unit": "report_render_core"}
+{"event_type": "design", "payload": {"has_cases": true, "has_spec_ids": true, "ok": true}, "timestamp": "2026-12-17T03:11:11Z", "unit": "pipeline_core"}
+{"event_type": "auditor_report_verify", "payload": {"ok": true, "summary": {"citation_hallucinations": 0, "missing_unchecked": 0, "relitigation_violations": 0, "schema_violations": 0, "total_violations": 0}}, "timestamp": "2026-12-17T03:12:21Z", "unit": "schema_core"}
+{"event_type": "auditor_report_verify", "payload": {"ok": true, "summary": {"citation_hallucinations": 0, "missing_unchecked": 0, "relitigation_violations": 0, "schema_violations": 0, "total_violations": 0}}, "timestamp": "2026-12-17T03:12:21Z", "unit": "rules_core"}
+{"event_type": "auditor_report_verify", "payload": {"ok": true, "summary": {"citation_hallucinations": 0, "missing_unchecked": 0, "relitigation_violations": 0, "schema_violations": 0, "total_violations": 0}}, "timestamp": "2026-12-17T03:12:21Z", "unit": "env_var_policy_core"}
+{"event_type": "auditor_report_verify", "payload": {"ok": true, "summary": {"citation_hallucinations": 0, "missing_unchecked": 0, "relitigation_violations": 0, "schema_violations": 0, "total_violations": 0}}, "timestamp": "2026-12-17T09:20:58Z", "unit": "python_reader_core"}
+{"event_type": "auditor_report_verify", "payload": {"ok": true, "summary": {"citation_hallucinations": 0, "missing_unchecked": 0, "relitigation_violations": 0, "schema_violations": 0, "total_violations": 0}}, "timestamp": "2026-12-17T09:20:58Z", "unit": "yaml_subset_core"}
+{"event_type": "auditor_report_verify", "payload": {"ok": true, "summary": {"citation_hallucinations": 0, "missing_unchecked": 0, "relitigation_violations": 0, "schema_violations": 0, "total_violations": 0}}, "timestamp": "2026-12-17T09:20:58Z", "unit": "report_render_core"}
+{"event_type": "auditor_report_verify", "payload": {"ok": true, "summary": {"citation_hallucinations": 0, "missing_unchecked": 0, "relitigation_violations": 0, "schema_violations": 0, "total_violations": 0}}, "timestamp": "2026-12-17T09:20:58Z", "unit": "pipeline_core"}
+{"event_type": "build", "payload": {"shipped_sha256": "1cb0ed5f632765b03d8bea4f895d1110b2902dd76254d4ea1c42576f24f58a74", "tests_passed": 38, "tests_total": 38}, "timestamp": "2026-12-17T09:22:05Z", "unit": "schema_core"}
+{"event_type": "build", "payload": {"shipped_sha256": "beb8aaff534be6482d440fbfcf2e6b72f870de46b373f9cd4bf3babdc497fa3c", "tests_passed": 28, "tests_total": 28}, "timestamp": "2026-12-17T09:22:06Z", "unit": "rules_core"}
+{"event_type": "build", "payload": {"shipped_sha256": "0c7fff177a1451398c7499e3f59eb565684851325c47d11b0e4500701624cbb6", "tests_passed": 13, "tests_total": 13}, "timestamp": "2026-12-17T09:22:06Z", "unit": "env_var_policy_core"}
+{"event_type": "build", "payload": {"shipped_sha256": "1e1a0498530c5e7e92a8df3312c9869b4ec2231757b8cf4cb85e7161e186695a", "tests_passed": 17, "tests_total": 17}, "timestamp": "2026-12-17T09:23:14Z", "unit": "python_reader_core"}
+{"event_type": "build", "payload": {"shipped_sha256": "0938fbab9fe497809583cf67238e0f3476277d3b6f3ccfc24cca06aaf6435a8f", "tests_passed": 21, "tests_total": 21}, "timestamp": "2026-12-17T09:23:14Z", "unit": "report_render_core"}
+{"event_type": "build", "payload": {"shipped_sha256": "ccd613315e38827ce710771d7eb975874f6437cda7561a57112c762554137510", "tests_passed": 22, "tests_total": 22}, "timestamp": "2026-12-17T09:26:37Z", "unit": "yaml_subset_core"}
+{"event_type": "build", "payload": {"shipped_sha256": "1d6bbc6a257a03f720eb52e008159d8c8b89ad8f236bd2b3d441c3b6f45a9c72", "tests_passed": 4, "tests_total": 4}, "timestamp": "2026-12-17T09:26:37Z", "unit": "docker_compose_reader_core"}
+{"event_type": "build", "payload": {"shipped_sha256": "488c1d520a222128e9daa125c8b783d319d9b9f7f6808284a1f63a8bcfd9257c", "tests_passed": 4, "tests_total": 4}, "timestamp": "2026-12-17T09:27:06Z", "unit": "gha_reader_core"}
+{"event_type": "build", "payload": {"shipped_sha256": "ff05f31707e281675cc895222499ceb907bfe858a20cf10a9975618ae6c0521c", "tests_passed": 9, "tests_total": 9}, "timestamp": "2026-12-17T09:50:58Z", "unit": "pipeline_core"}

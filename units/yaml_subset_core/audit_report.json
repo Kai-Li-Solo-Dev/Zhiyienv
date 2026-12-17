@@ -1,0 +1,30 @@
+{
+  "role": "co_auditor",
+  "verdict": "PASS",
+  "rule_findings": [],
+  "ai_findings": [],
+  "unchecked": [],
+  "human_decisions": [],
+  "citations": [
+    {
+      "source": "units/yaml_subset_core/spec.md",
+      "quote": "SPEC-YML-01 (Fail-Closed Unsupported YAML Construct Detector)"
+    },
+    {
+      "source": "units/yaml_subset_core/spec.md",
+      "quote": "SPEC-YML-02 (Minimal Indentation-Based YAML Subset Parser)"
+    },
+    {
+      "source": "units/yaml_subset_core/design.md",
+      "quote": "Every function `CC <= 6`, `nesting <= 3`, `lines <= 25`; module `<= 350` lines."
+    },
+    {
+      "source": "units/yaml_subset_core/function_lock.json",
+      "quote": "{\"name\": \"detect_unsupported_yaml\", \"visibility\": \"public\", \"cc\": 6, \"nesting\": 2, \"lines\": 24}"
+    },
+    {
+      "source": "units/yaml_subset_core/cases.json",
+      "quote": "\"id\": \"YML-19\""
+    }
+  ]
+}

@@ -1,4 +1,0 @@
-language: python
-mode: direct
-writer: deepseek
-structure_map: ../../structure_map.md

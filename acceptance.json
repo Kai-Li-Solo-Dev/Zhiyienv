@@ -1,55 +1,57 @@
 {
-  "case": "zhiyienv v1 boundary-aware reconciliation and honest undecided handling",
-  "method": "real_run",
-  "expected": {
-    "separates_third_party_and_ci_zero_false_unused": true,
-    "reads_pydantic_base_settings_fields": true,
-    "distinguishes_python_write_from_read": true,
-    "propagates_undecided_to_prevent_false_clean": true,
-    "reports_explicit_coverage_and_exit_code": true
+  "case": "Replay Zhiyienv v0.3.1 field failures on real Zhiyi repo (conditional os.environ alias, subprocess code_spawn, single-channel coverage, YAML fail-closed, runtime evidence attachment)",
+  "method": "real_run_oracle",
+  "oracle_baseline_v031": {
+    "zhiyi_config_mgr_line191_reads": 0,
+    "zhiyi_config_mgr_line191_blind_spots": 0,
+    "dict_os_environ_code_spawn_misflagged_as_blind_spot": true,
+    "summary_vs_json_undecided_mismatch": "84 vs 33 (and 22 -> 44 duplicate parse errors)",
+    "git_dir_file_noise_entries": 54,
+    "line_insert_shifts_sequential_ids": true
   },
-  "actual": {
-    "separates_third_party_and_ci_zero_false_unused": true,
-    "reads_pydantic_base_settings_fields": true,
-    "distinguishes_python_write_from_read": true,
-    "propagates_undecided_to_prevent_false_clean": true,
-    "reports_explicit_coverage_and_exit_code": true,
-    "prototype_v2_measured": {
-      "fastapi_template_ms": 88.6,
-      "fastapi_template_false_unused": 0,
-      "umami_ms": 672.9,
-      "umami_false_unused": 0,
-      "httpx_false_positives": 0,
-      "ripgrep_false_unused": 0,
-      "harness_dynamic_undecided_detected": 5
-    }
+  "expected_v1": {
+    "zhiyi_config_mgr_line191_proven_or_blind_spot": true,
+    "dict_os_environ_K_v_classified_as_boundary_provider": true,
+    "summary_undecided_equals_json_verdicts_count": true,
+    "git_dir_pruned_as_single_directory_entry": true,
+    "line_insert_preserves_fact_id_zero_false_stale": true,
+    "yaml_unsupported_construct_emits_blind_spot": true,
+    "runtime_ingest_attaches_evidence_without_auto_clearing_blind_spot": true,
+    "exit_2_and_3_emit_valid_fact_envelope_json_on_stdout": true
   },
-  "structure_review": {
-    "unit": "cli",
-    "reason": "v0.3.0 unified blind-spot verdicts (rebuilt via Zhiyi core_reconcile + cli): blind spots use stable logical finding_ids (blind_spot::<file>::<kind>#<n> and blind_spot::<file>), share the same decide/fingerprint/stale lifecycle, unresolved-only summary counts, 20-item text truncation notice, and explicit exit-1 cause summary.",
-    "changed_files": [
-      "README.md",
-      "README.zh-TW.md",
-      "cli.py",
-      "core_reconcile.py",
-      "pyproject.toml",
-      "tests/test_zhiyienv.py",
-      "units/cli/.build_manifest.json",
-      "units/cli/audit_report.md",
-      "units/cli/cases__format_text.json",
-      "units/cli/cases__summarize.json",
-      "units/cli/cases_format_report.json",
-      "units/cli/design.md",
-      "units/cli/import.txt",
-      "units/cli/spec.md",
-      "units/core_reconcile/.build_manifest.json",
-      "units/core_reconcile/audit_report.md",
-      "units/core_reconcile/cases_compute_exit_code.json",
-      "units/core_reconcile/cases_reconcile.json",
-      "units/core_reconcile/design.md",
-      "units/core_reconcile/spec.md",
-      "zhiyienv/__init__.py"
+  "delivered_v1": {
+    "status": "verified",
+    "sealed_pure_cores": "19/19",
+    "tier1_bwrap_unit_tests": "309/309",
+    "max_cc": 6,
+    "max_nesting": 3,
+    "max_non_empty_lines": 25,
+    "layer0_05_2_zero_layer1_imports": true,
+    "zhiyi_config_mgr_line191_proven_or_blind_spot": true,
+    "zhiyi_config_mgr_detected_blind_spot_lines": [
+      193,
+      194
     ],
-    "owner_decision": "Kai approved v0.3.0 unified blind-spot architecture with logical IDs decoupled from content fingerprints, unresolved summary counts, truncation notice, and exit-1 cause line after prototype validation on httpx, ripgrep, and full-stack-fastapi-template."
+    "zhiyi_repo_total_walked_entries": 1274,
+    "zhiyi_repo_scanned": 363,
+    "zhiyi_repo_coverage_conservation_holds": true,
+    "git_dir_pruned_as_single_directory_entry": true,
+    "git_dir_entries": [
+      ".git/"
+    ],
+    "zhiyi_repo_pack_bytes_max": 1956,
+    "dict_os_environ_K_v_classified_as_boundary_provider": true,
+    "summary_undecided_equals_json_verdicts_count": true,
+    "line_insert_preserves_fact_id_zero_false_stale": true,
+    "yaml_unsupported_construct_emits_blind_spot": true,
+    "runtime_ingest_attaches_evidence_without_auto_clearing_blind_spot": true,
+    "exit_2_and_3_emit_valid_fact_envelope_json_on_stdout": true,
+    "golden_matrix_e2e_passed": "10/10 (covering all 12 Golden Matrix scenarios)",
+    "zhiyi_bridge_schema_incompatible_count": 0,
+    "ordinary_gha_workflow_blind_spots": 0,
+    "python_env_writes_blind_spots": 0,
+    "cli_vs_service_mode_verified": true,
+    "self_ci_unittest_passed": "10/10",
+    "self_zhiyienv_check_exit": 0
   }
 }

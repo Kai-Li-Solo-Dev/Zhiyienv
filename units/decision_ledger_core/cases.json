@@ -1,0 +1,494 @@
+{
+  "unit": "decision_ledger_core",
+  "cases": [
+    {
+      "id": "DEC-01",
+      "spec_id": "SPEC-DEC-01",
+      "function": "verify_ledger_entries",
+      "kind": "normal",
+      "description": "Valid single decision entry with list allowed_statuses returns ok=True and exit_code=0.",
+      "args": [
+        [
+          {
+            "fact_id": "fact_001",
+            "expr_hash": "hash_aaa111",
+            "status": "confirmed",
+            "reason": "Verified boundary consumer",
+            "approver": "alice@example.com",
+            "created_at": "2026-12-01T10:00:00Z",
+            "decision_fp": "88d273f586615954"
+          }
+        ],
+        [
+          "confirmed",
+          "rejected"
+        ]
+      ],
+      "expected": {
+        "ok": true,
+        "exit_code": 0,
+        "by_fact_id": {
+          "fact_001": {
+            "fact_id": "fact_001",
+            "expr_hash": "hash_aaa111",
+            "status": "confirmed",
+            "reason": "Verified boundary consumer",
+            "approver": "alice@example.com",
+            "created_at": "2026-12-01T10:00:00Z",
+            "decision_fp": "88d273f586615954"
+          }
+        }
+      }
+    },
+    {
+      "id": "DEC-02",
+      "spec_id": "SPEC-DEC-01",
+      "function": "verify_ledger_entries",
+      "kind": "normal",
+      "description": "Multiple valid decision entries are indexed by fact_id.",
+      "args": [
+        [
+          {
+            "fact_id": "fact_001",
+            "expr_hash": "hash_aaa111",
+            "status": "confirmed",
+            "reason": "Verified boundary consumer",
+            "approver": "alice@example.com",
+            "created_at": "2026-12-01T10:00:00Z",
+            "decision_fp": "88d273f586615954"
+          },
+          {
+            "fact_id": "fact_002",
+            "expr_hash": "hash_bbb222",
+            "status": "rejected",
+            "reason": "False positive in test helper",
+            "approver": "bob@example.com",
+            "created_at": "2026-12-02T12:30:00Z",
+            "decision_fp": "9b8afd50bd939810"
+          }
+        ],
+        [
+          "confirmed",
+          "rejected"
+        ]
+      ],
+      "expected": {
+        "ok": true,
+        "exit_code": 0,
+        "by_fact_id": {
+          "fact_001": {
+            "fact_id": "fact_001",
+            "expr_hash": "hash_aaa111",
+            "status": "confirmed",
+            "reason": "Verified boundary consumer",
+            "approver": "alice@example.com",
+            "created_at": "2026-12-01T10:00:00Z",
+            "decision_fp": "88d273f586615954"
+          },
+          "fact_002": {
+            "fact_id": "fact_002",
+            "expr_hash": "hash_bbb222",
+            "status": "rejected",
+            "reason": "False positive in test helper",
+            "approver": "bob@example.com",
+            "created_at": "2026-12-02T12:30:00Z",
+            "decision_fp": "9b8afd50bd939810"
+          }
+        }
+      }
+    },
+    {
+      "id": "DEC-03",
+      "spec_id": "SPEC-DEC-01",
+      "function": "verify_ledger_entries",
+      "kind": "normal",
+      "description": "Empty decisions list returns ok=True with empty by_fact_id.",
+      "args": [
+        [],
+        [
+          "confirmed"
+        ]
+      ],
+      "expected": {
+        "ok": true,
+        "exit_code": 0,
+        "by_fact_id": {}
+      }
+    },
+    {
+      "id": "DEC-04",
+      "spec_id": "SPEC-DEC-01",
+      "function": "verify_ledger_entries",
+      "kind": "error_return",
+      "description": "Detects tampered decision_fp fail-closed with exit 3.",
+      "args": [
+        [
+          {
+            "fact_id": "fact_001",
+            "expr_hash": "hash_aaa111",
+            "status": "confirmed",
+            "reason": "Verified boundary consumer",
+            "approver": "alice@example.com",
+            "created_at": "2026-12-01T10:00:00Z",
+            "decision_fp": "0000000000000000"
+          }
+        ],
+        [
+          "confirmed",
+          "rejected"
+        ]
+      ],
+      "expected": {
+        "ok": false,
+        "exit_code": 3,
+        "error": "corrupted_decision_ledger",
+        "details": [
+          "decisions[0]: decision_fp mismatch for fact_001"
+        ]
+      }
+    },
+    {
+      "id": "DEC-05",
+      "spec_id": "SPEC-DEC-01",
+      "function": "verify_ledger_entries",
+      "kind": "error_return",
+      "description": "Rejects duplicate fact_id as corrupted_decision_ledger with exit 3.",
+      "args": [
+        [
+          {
+            "fact_id": "fact_001",
+            "expr_hash": "hash_aaa111",
+            "status": "confirmed",
+            "reason": "Verified boundary consumer",
+            "approver": "alice@example.com",
+            "created_at": "2026-12-01T10:00:00Z",
+            "decision_fp": "88d273f586615954"
+          },
+          {
+            "fact_id": "fact_001",
+            "expr_hash": "hash_dup999",
+            "status": "confirmed",
+            "reason": "Duplicate entry",
+            "approver": "dave@example.com",
+            "created_at": "2026-12-04T08:00:00Z",
+            "decision_fp": "bf4cb7127817b05d"
+          }
+        ],
+        [
+          "confirmed",
+          "rejected"
+        ]
+      ],
+      "expected": {
+        "ok": false,
+        "exit_code": 3,
+        "error": "corrupted_decision_ledger",
+        "details": [
+          "decisions[1]: duplicate fact_id fact_001"
+        ]
+      }
+    },
+    {
+      "id": "DEC-06",
+      "spec_id": "SPEC-DEC-01",
+      "function": "verify_ledger_entries",
+      "kind": "error_return",
+      "description": "Rejects entry with disallowed status as corrupted_decision_ledger with exit 3.",
+      "args": [
+        [
+          {
+            "fact_id": "fact_003",
+            "expr_hash": "hash_ccc333",
+            "status": "open",
+            "reason": "Pending review",
+            "approver": "carol@example.com",
+            "created_at": "2026-12-03T09:15:00Z",
+            "decision_fp": "dd003981ff9d2b1f"
+          }
+        ],
+        [
+          "confirmed",
+          "rejected"
+        ]
+      ],
+      "expected": {
+        "ok": false,
+        "exit_code": 3,
+        "error": "corrupted_decision_ledger",
+        "details": [
+          "decisions[0]: disallowed status 'open'"
+        ]
+      }
+    },
+    {
+      "id": "DEC-07",
+      "spec_id": "SPEC-DEC-01",
+      "function": "verify_ledger_entries",
+      "kind": "error_return",
+      "description": "Rejects entry missing required field as corrupted_decision_ledger with exit 3.",
+      "args": [
+        [
+          {
+            "fact_id": "fact_001",
+            "expr_hash": "hash_aaa111",
+            "status": "confirmed",
+            "reason": "Verified boundary consumer",
+            "created_at": "2026-12-01T10:00:00Z",
+            "decision_fp": "88d273f586615954"
+          }
+        ],
+        [
+          "confirmed"
+        ]
+      ],
+      "expected": {
+        "ok": false,
+        "exit_code": 3,
+        "error": "corrupted_decision_ledger",
+        "details": [
+          "decisions[0]: invalid or missing approver"
+        ]
+      }
+    },
+    {
+      "id": "DEC-08",
+      "spec_id": "SPEC-DEC-01",
+      "function": "verify_ledger_entries",
+      "kind": "error_return",
+      "description": "Rejects non-dict entry in decisions as corrupted_decision_ledger with exit 3.",
+      "args": [
+        [
+          "not_a_dict"
+        ],
+        [
+          "confirmed"
+        ]
+      ],
+      "expected": {
+        "ok": false,
+        "exit_code": 3,
+        "error": "corrupted_decision_ledger",
+        "details": [
+          "decisions[0]: entry must be a dict"
+        ]
+      }
+    },
+    {
+      "id": "DEC-09",
+      "spec_id": "SPEC-DEC-01",
+      "function": "verify_ledger_entries",
+      "kind": "raises",
+      "description": "Raises ValueError when decisions is not a list.",
+      "args": [
+        {},
+        [
+          "confirmed"
+        ]
+      ],
+      "raises": "ValueError"
+    },
+    {
+      "id": "DEC-10",
+      "spec_id": "SPEC-DEC-01",
+      "function": "verify_ledger_entries",
+      "kind": "raises",
+      "description": "Raises ValueError when allowed_statuses is empty.",
+      "args": [
+        [],
+        []
+      ],
+      "raises": "ValueError"
+    },
+    {
+      "id": "DEC-11",
+      "spec_id": "SPEC-DEC-01",
+      "function": "verify_ledger_entries",
+      "kind": "raises",
+      "description": "Raises ValueError when allowed_statuses contains an empty string.",
+      "args": [
+        [],
+        [
+          ""
+        ]
+      ],
+      "raises": "ValueError"
+    },
+    {
+      "id": "DEC-12",
+      "spec_id": "SPEC-DEC-02",
+      "function": "reconcile_decisions",
+      "kind": "normal",
+      "description": "All decisions with matching expr_hash are classified as active.",
+      "args": [
+        {
+          "fact_001": {
+            "fact_id": "fact_001",
+            "expr_hash": "hash_aaa111",
+            "status": "confirmed",
+            "reason": "Verified boundary consumer",
+            "approver": "alice@example.com",
+            "created_at": "2026-12-01T10:00:00Z",
+            "decision_fp": "88d273f586615954"
+          }
+        },
+        {
+          "fact_001": "hash_aaa111"
+        }
+      ],
+      "expected": {
+        "active": {
+          "fact_001": {
+            "fact_id": "fact_001",
+            "expr_hash": "hash_aaa111",
+            "status": "confirmed",
+            "reason": "Verified boundary consumer",
+            "approver": "alice@example.com",
+            "created_at": "2026-12-01T10:00:00Z",
+            "decision_fp": "88d273f586615954"
+          }
+        },
+        "stale_decisions": []
+      }
+    },
+    {
+      "id": "DEC-13",
+      "spec_id": "SPEC-DEC-02",
+      "function": "reconcile_decisions",
+      "kind": "normal",
+      "description": "Separates active decisions from expr_hash_changed and orphan_fact_missing stale_decisions sorted by fact_id.",
+      "args": [
+        {
+          "fact_003": {
+            "fact_id": "fact_003",
+            "expr_hash": "hash_ccc333",
+            "status": "open",
+            "reason": "Pending review",
+            "approver": "carol@example.com",
+            "created_at": "2026-12-03T09:15:00Z",
+            "decision_fp": "dd003981ff9d2b1f"
+          },
+          "fact_001": {
+            "fact_id": "fact_001",
+            "expr_hash": "hash_aaa111",
+            "status": "confirmed",
+            "reason": "Verified boundary consumer",
+            "approver": "alice@example.com",
+            "created_at": "2026-12-01T10:00:00Z",
+            "decision_fp": "88d273f586615954"
+          },
+          "fact_002": {
+            "fact_id": "fact_002",
+            "expr_hash": "hash_bbb222",
+            "status": "rejected",
+            "reason": "False positive in test helper",
+            "approver": "bob@example.com",
+            "created_at": "2026-12-02T12:30:00Z",
+            "decision_fp": "9b8afd50bd939810"
+          }
+        },
+        {
+          "fact_001": "hash_aaa111",
+          "fact_002": "hash_bbb999"
+        }
+      ],
+      "expected": {
+        "active": {
+          "fact_001": {
+            "fact_id": "fact_001",
+            "expr_hash": "hash_aaa111",
+            "status": "confirmed",
+            "reason": "Verified boundary consumer",
+            "approver": "alice@example.com",
+            "created_at": "2026-12-01T10:00:00Z",
+            "decision_fp": "88d273f586615954"
+          }
+        },
+        "stale_decisions": [
+          {
+            "fact_id": "fact_002",
+            "decision": {
+              "fact_id": "fact_002",
+              "expr_hash": "hash_bbb222",
+              "status": "rejected",
+              "reason": "False positive in test helper",
+              "approver": "bob@example.com",
+              "created_at": "2026-12-02T12:30:00Z",
+              "decision_fp": "9b8afd50bd939810"
+            },
+            "stale_reason": "expr_hash_changed"
+          },
+          {
+            "fact_id": "fact_003",
+            "decision": {
+              "fact_id": "fact_003",
+              "expr_hash": "hash_ccc333",
+              "status": "open",
+              "reason": "Pending review",
+              "approver": "carol@example.com",
+              "created_at": "2026-12-03T09:15:00Z",
+              "decision_fp": "dd003981ff9d2b1f"
+            },
+            "stale_reason": "orphan_fact_missing"
+          }
+        ]
+      }
+    },
+    {
+      "id": "DEC-14",
+      "spec_id": "SPEC-DEC-02",
+      "function": "reconcile_decisions",
+      "kind": "normal",
+      "description": "Empty decisions_by_id returns empty active and stale_decisions.",
+      "args": [
+        {},
+        {
+          "fact_001": "hash_aaa111"
+        }
+      ],
+      "expected": {
+        "active": {},
+        "stale_decisions": []
+      }
+    },
+    {
+      "id": "DEC-15",
+      "spec_id": "SPEC-DEC-02",
+      "function": "reconcile_decisions",
+      "kind": "raises",
+      "description": "Raises ValueError when decisions_by_id is not a dict.",
+      "args": [
+        [],
+        {}
+      ],
+      "raises": "ValueError"
+    },
+    {
+      "id": "DEC-16",
+      "spec_id": "SPEC-DEC-02",
+      "function": "reconcile_decisions",
+      "kind": "raises",
+      "description": "Raises ValueError when current_expr_hashes is not a dict.",
+      "args": [
+        {},
+        "not_a_dict"
+      ],
+      "raises": "ValueError"
+    },
+    {
+      "id": "DEC-17",
+      "spec_id": "SPEC-DEC-02",
+      "function": "reconcile_decisions",
+      "kind": "raises",
+      "description": "Raises ValueError when a decision value inside decisions_by_id is not a dict.",
+      "args": [
+        {
+          "fact_001": "invalid_entry"
+        },
+        {
+          "fact_001": "hash_aaa111"
+        }
+      ],
+      "raises": "ValueError"
+    }
+  ]
+}

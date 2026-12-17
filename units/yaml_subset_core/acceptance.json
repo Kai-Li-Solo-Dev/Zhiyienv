@@ -1,0 +1,17 @@
+{
+  "unit": "yaml_subset_core",
+  "cases": [
+    {
+      "id": "ACC-YML-01",
+      "spec_id": "SPEC-YML-01",
+      "kind": "paper",
+      "description": "YAML anchors &, aliases *, merge <<, flow mappings {...}, and run: | with ${{ }} emit yaml_unsupported_construct blind spots."
+    },
+    {
+      "id": "ACC-YML-02",
+      "spec_id": "SPEC-YML-02",
+      "kind": "paper",
+      "description": "Standard indentation-based compose/GHA mappings and sequences parse cleanly with accurate line numbers."
+    }
+  ]
+}

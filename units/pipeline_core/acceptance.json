@@ -1,0 +1,11 @@
+{
+  "unit": "pipeline_core",
+  "cases": [
+    {
+      "id": "ACC-PIP-01",
+      "spec_id": "SPEC-PIP-01",
+      "kind": "paper",
+      "description": "Wires injected extractors & policies through intake -> domain_types -> reconcile -> render with zero Layer 1 imports."
+    }
+  ]
+}

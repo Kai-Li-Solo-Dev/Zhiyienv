@@ -1,0 +1,11 @@
+{
+  "unit": "rust_reader_core",
+  "cases": [
+    {
+      "id": "ACC-RSR-01",
+      "spec_id": "SPEC-RSR-01",
+      "kind": "paper",
+      "description": "Extracts Rust env::var/var_os/option_env!/env!/Command::env and emits residual_env_taint on dynamic key."
+    }
+  ]
+}

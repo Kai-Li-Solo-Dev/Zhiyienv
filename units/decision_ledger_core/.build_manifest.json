@@ -1,0 +1,13 @@
+{
+  "unit": "decision_ledger_core",
+  "shipped_path": "zhiyienv/core/decision_ledger_core.py",
+  "shipped_sha256": "0ecf1013d36b3875ded32d6a0aa98ab9bbfa37216038db01f0a9dea0b973a98a",
+  "spec_sha256": "7e964ae3ed7c0386bc83e4a293b9e942de90a6fa3e7c9d200ff024f2f527cf47",
+  "design_sha256": "83dad5a020ca98aa680553f4f35c4c4f95d6cf8be168a8fe162cb018f47a4a72",
+  "cases_sha256": "681a039ce531dfdf2a9320cef63a1535f6dc4cb6d8a79f681e6ef1ab963ca51a",
+  "tests_passed": 17,
+  "tests_total": 17,
+  "max_cc": 6,
+  "max_nesting": 2,
+  "max_non_empty_lines": 22
+}

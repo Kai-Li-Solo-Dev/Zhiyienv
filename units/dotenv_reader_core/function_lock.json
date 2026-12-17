@@ -1,0 +1,79 @@
+[
+  {
+    "name": "_require_str_arg",
+    "visibility": "helper",
+    "cc": 4,
+    "nesting": 1,
+    "lines": 7
+  },
+  {
+    "name": "_find_closing_quote",
+    "visibility": "helper",
+    "cc": 5,
+    "nesting": 3,
+    "lines": 12
+  },
+  {
+    "name": "_is_valid_trailing",
+    "visibility": "helper",
+    "cc": 2,
+    "nesting": 0,
+    "lines": 3
+  },
+  {
+    "name": "_unescape_quoted",
+    "visibility": "helper",
+    "cc": 5,
+    "nesting": 2,
+    "lines": 15
+  },
+  {
+    "name": "_strip_inline_comment",
+    "visibility": "helper",
+    "cc": 3,
+    "nesting": 1,
+    "lines": 7
+  },
+  {
+    "name": "_parse_section_header",
+    "visibility": "helper",
+    "cc": 3,
+    "nesting": 1,
+    "lines": 6
+  },
+  {
+    "name": "_parse_env_line",
+    "visibility": "helper",
+    "cc": 4,
+    "nesting": 1,
+    "lines": 11
+  },
+  {
+    "name": "_build_provider_fact",
+    "visibility": "helper",
+    "cc": 2,
+    "nesting": 0,
+    "lines": 17
+  },
+  {
+    "name": "split_dotenv_value",
+    "visibility": "public",
+    "cc": 5,
+    "nesting": 2,
+    "lines": 9
+  },
+  {
+    "name": "extract_substitutions",
+    "visibility": "public",
+    "cc": 3,
+    "nesting": 1,
+    "lines": 16
+  },
+  {
+    "name": "extract_dotenv",
+    "visibility": "public",
+    "cc": 5,
+    "nesting": 2,
+    "lines": 24
+  }
+]

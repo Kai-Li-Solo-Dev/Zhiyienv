@@ -1,0 +1,15 @@
+[
+  {"name": "_validate_catalog", "visibility": "helper", "cc": 3, "nesting": 1, "lines": 4},
+  {"name": "_validate_filter_pair", "visibility": "helper", "cc": 4, "nesting": 1, "lines": 9},
+  {"name": "_matches_filter", "visibility": "helper", "cc": 3, "nesting": 1, "lines": 7},
+  {"name": "_fact_matches_all", "visibility": "helper", "cc": 3, "nesting": 2, "lines": 5},
+  {"name": "_summarize_pack_entry", "visibility": "helper", "cc": 3, "nesting": 1, "lines": 14},
+  {"name": "_fact_matches_query", "visibility": "helper", "cc": 4, "nesting": 2, "lines": 6},
+  {"name": "_build_fact_id_index", "visibility": "helper", "cc": 5, "nesting": 1, "lines": 9},
+  {"name": "parse_filters", "visibility": "public", "cc": 4, "nesting": 2, "lines": 11},
+  {"name": "filter_facts", "visibility": "public", "cc": 5, "nesting": 2, "lines": 10},
+  {"name": "query_packs", "visibility": "public", "cc": 2, "nesting": 1, "lines": 6},
+  {"name": "query_get", "visibility": "public", "cc": 4, "nesting": 1, "lines": 14},
+  {"name": "query_search", "visibility": "public", "cc": 5, "nesting": 2, "lines": 13},
+  {"name": "verify_report_citations", "visibility": "public", "cc": 4, "nesting": 1, "lines": 17}
+]

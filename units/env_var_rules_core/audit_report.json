@@ -1,0 +1,26 @@
+{
+  "role": "co_auditor",
+  "verdict": "PASS",
+  "rule_findings": [],
+  "ai_findings": [],
+  "unchecked": [],
+  "human_decisions": [],
+  "citations": [
+    {
+      "source": "units/env_var_rules_core/spec.md",
+      "quote": "Allowed keys ONLY: `{\"wrapper_calls\", \"spawn_boundaries\", \"strict_test_env\", \"strict_third_party_env\"}`. Unknown keys raise `ValueError`."
+    },
+    {
+      "source": "units/env_var_rules_core/design.md",
+      "quote": "Note: stripping `/` before `:` preserves registry ports such as `localhost:5000/postgres:16`."
+    },
+    {
+      "source": "units/env_var_rules_core/function_lock.json",
+      "quote": "\"name\": \"validate_env_var_config\""
+    },
+    {
+      "source": "units/env_var_rules_core/cases.json",
+      "quote": "\"id\": \"EVR-22\""
+    }
+  ]
+}

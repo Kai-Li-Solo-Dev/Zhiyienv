@@ -1,0 +1,51 @@
+[
+  {
+    "name": "_normalize_allowed_statuses",
+    "visibility": "helper",
+    "cc": 6,
+    "nesting": 2,
+    "lines": 8
+  },
+  {
+    "name": "_validate_entry_fields",
+    "visibility": "helper",
+    "cc": 6,
+    "nesting": 2,
+    "lines": 11
+  },
+  {
+    "name": "_verify_entry_fp",
+    "visibility": "helper",
+    "cc": 2,
+    "nesting": 1,
+    "lines": 9
+  },
+  {
+    "name": "_process_ledger_entry",
+    "visibility": "helper",
+    "cc": 4,
+    "nesting": 1,
+    "lines": 13
+  },
+  {
+    "name": "verify_ledger_entries",
+    "visibility": "public",
+    "cc": 4,
+    "nesting": 1,
+    "lines": 17
+  },
+  {
+    "name": "_classify_decision",
+    "visibility": "helper",
+    "cc": 3,
+    "nesting": 1,
+    "lines": 20
+  },
+  {
+    "name": "reconcile_decisions",
+    "visibility": "public",
+    "cc": 5,
+    "nesting": 2,
+    "lines": 14
+  }
+]

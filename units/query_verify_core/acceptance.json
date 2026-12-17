@@ -1,0 +1,17 @@
+{
+  "unit": "query_verify_core",
+  "cases": [
+    {
+      "id": "ACC-QRY-01",
+      "spec_id": "SPEC-QRY-01",
+      "kind": "paper",
+      "description": "Parses and applies repeatable --filter key=value predicates with glob matching for file and key."
+    },
+    {
+      "id": "ACC-QRY-02",
+      "spec_id": "SPEC-QRY-03",
+      "kind": "paper",
+      "description": "verify_report_citations returns exit 1 on hallucinated [type:fact_id] and exit 0 when all citations exist."
+    }
+  ]
+}

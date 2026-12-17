@@ -1,2 +1,3 @@
 [zhiyienv]
 exclude_dirs = ["units", "tests"]
+mode = "cli"

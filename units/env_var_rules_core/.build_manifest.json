@@ -1,0 +1,13 @@
+{
+  "unit": "env_var_rules_core",
+  "shipped_path": "zhiyienv/policies/env_var_rules_core.py",
+  "shipped_sha256": "5664b656e259e01025bd2a83e7b7496206158ce2fcb6a8ac7318df54b42e941c",
+  "spec_sha256": "d7e53a51044828dd236301667e348edda4d5398efe776069ebff1c043802b032",
+  "design_sha256": "47808b68bf8d899d143d7953c9e656145ff0bde3c9050057981f79fc7b85f40a",
+  "cases_sha256": "cb516061ca536b39b120208cdbe7821b4786139dfd5f1c415ad435bba1b95f15",
+  "tests_passed": 28,
+  "tests_total": 28,
+  "max_cc": 6,
+  "max_nesting": 1,
+  "max_non_empty_lines": 12
+}

@@ -1,0 +1,22 @@
+[
+  {"name": "_validate_inputs", "visibility": "helper", "cc": 3, "nesting": 1, "lines": 8},
+  {"name": "_strip_quotes_and_comment", "visibility": "helper", "cc": 6, "nesting": 3, "lines": 22},
+  {"name": "_strip_inline_comment", "visibility": "helper", "cc": 5, "nesting": 2, "lines": 14},
+  {"name": "_unquote_scalar", "visibility": "helper", "cc": 3, "nesting": 1, "lines": 6},
+  {"name": "_check_flow_construct", "visibility": "helper", "cc": 5, "nesting": 1, "lines": 10},
+  {"name": "_check_line_construct", "visibility": "helper", "cc": 5, "nesting": 1, "lines": 10},
+  {"name": "_check_block_scalar", "visibility": "helper", "cc": 6, "nesting": 2, "lines": 18},
+  {"name": "_make_yaml_blind_spot", "visibility": "helper", "cc": 1, "nesting": 0, "lines": 11},
+  {"name": "detect_unsupported_yaml", "visibility": "public", "cc": 6, "nesting": 2, "lines": 24},
+  {"name": "_format_block_lines", "visibility": "helper", "cc": 5, "nesting": 1, "lines": 12},
+  {"name": "_consume_block_scalar", "visibility": "helper", "cc": 6, "nesting": 2, "lines": 20},
+  {"name": "_tokenize_lines", "visibility": "helper", "cc": 5, "nesting": 2, "lines": 18},
+  {"name": "_split_key_value", "visibility": "helper", "cc": 5, "nesting": 2, "lines": 14},
+  {"name": "_parse_flow_sequence", "visibility": "helper", "cc": 6, "nesting": 2, "lines": 18},
+  {"name": "_parse_scalar_value", "visibility": "helper", "cc": 4, "nesting": 1, "lines": 8},
+  {"name": "_record_indent_error", "visibility": "helper", "cc": 1, "nesting": 0, "lines": 10},
+  {"name": "_parse_sequence_item", "visibility": "helper", "cc": 6, "nesting": 2, "lines": 22},
+  {"name": "_parse_mapping_entry", "visibility": "helper", "cc": 5, "nesting": 2, "lines": 18},
+  {"name": "_parse_block", "visibility": "helper", "cc": 6, "nesting": 2, "lines": 18},
+  {"name": "parse_yaml_subset", "visibility": "public", "cc": 3, "nesting": 1, "lines": 16}
+]
