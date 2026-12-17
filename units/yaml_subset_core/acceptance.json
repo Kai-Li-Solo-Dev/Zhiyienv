@@ -1,0 +1,11 @@
+{
+  "unit": "yaml_subset_core",
+  "cases": [
+    {
+      "id": "ACC-SPEC-YML-01",
+      "spec_id": "SPEC-YML-01",
+      "kind": "paper",
+      "description": "Verify SPEC-YML-01"
+    }
+  ]
+}

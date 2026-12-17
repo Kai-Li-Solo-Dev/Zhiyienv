@@ -1,0 +1,13 @@
+{
+  "unit": "rust_reader_core",
+  "shipped_path": "zhiyienv/readers/rust_reader_core.py",
+  "shipped_sha256": "7083f4349b0ee142f5571165c4d58be07e9f335a6ac44f2abfb969e1f0dbb9c9",
+  "spec_sha256": "9e3b5785ed7ec23c80aff7e7c25e42f790cfa33dfd1ea67eb6af3df16fa92168",
+  "design_sha256": "61aa11f76725a1508c1faa738179218ec4e55fbf6089ccc991195690d9b5900d",
+  "cases_sha256": "2dd410d8086fd9351281946ff609563e2bc56039fbfd19e8fdf468c37768d57f",
+  "tests_passed": 3,
+  "tests_total": 3,
+  "max_cc": 4,
+  "max_nesting": 2,
+  "max_non_empty_lines": 23
+}

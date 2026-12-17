@@ -1,0 +1,16 @@
+{
+  "role": "co_auditor",
+  "unit": "dotenv_reader_core",
+  "verdict": "PASS",
+  "findings": [],
+  "unchecked": [],
+  "human_decisions": [],
+  "citations": [
+    {
+      "source": "units/dotenv_reader_core/spec.md",
+      "quote": "extract_dotenv(file_path: str, content: str) -> dict"
+    }
+  ],
+  "rule_findings": [],
+  "ai_findings": []
+}

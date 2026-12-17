@@ -1,0 +1,220 @@
+{
+  "unit": "rules_core",
+  "cases": [
+    {
+      "id": "RUL-01",
+      "spec_id": "SPEC-RUL-01",
+      "function": "is_excluded_dir",
+      "kwargs": {
+        "name": ".git"
+      },
+      "expected": true
+    },
+    {
+      "id": "RUL-02",
+      "spec_id": "SPEC-RUL-01",
+      "function": "is_excluded_dir",
+      "kwargs": {
+        "name": "src"
+      },
+      "expected": false
+    },
+    {
+      "id": "RUL-03",
+      "spec_id": "SPEC-RUL-01",
+      "function": "is_excluded_dir",
+      "kwargs": {
+        "name": "units",
+        "extra_excludes": [
+          "units",
+          "tests"
+        ]
+      },
+      "expected": true
+    },
+    {
+      "id": "RUL-04",
+      "spec_id": "SPEC-RUL-01",
+      "function": "classify_unsupported_path",
+      "kwargs": {
+        "rel_path": "app/main.py"
+      },
+      "expected": null
+    },
+    {
+      "id": "RUL-05",
+      "spec_id": "SPEC-RUL-01",
+      "function": "classify_unsupported_path",
+      "kwargs": {
+        "rel_path": ".github/workflows/ci.yml"
+      },
+      "expected": null
+    },
+    {
+      "id": "RUL-06",
+      "spec_id": "SPEC-RUL-01",
+      "function": "classify_unsupported_path",
+      "kwargs": {
+        "rel_path": "k8s/deployment.yaml"
+      },
+      "expected": "unsupported_yaml"
+    },
+    {
+      "id": "RUL-07",
+      "spec_id": "SPEC-RUL-01",
+      "function": "classify_unsupported_path",
+      "kwargs": {
+        "rel_path": "scripts/deploy.sh"
+      },
+      "expected": "unsupported_shell"
+    },
+    {
+      "id": "RUL-08",
+      "spec_id": "SPEC-RUL-01",
+      "function": "classify_unsupported_path",
+      "kwargs": {
+        "rel_path": "Makefile"
+      },
+      "expected": "unsupported_build_file"
+    },
+    {
+      "id": "RUL-09",
+      "spec_id": "SPEC-RUL-01",
+      "function": "detect_legacy_root_files",
+      "kwargs": {
+        "root_entries": [
+          "app.py",
+          "zhiyienv.decisions.json",
+          ".zhiyienv.json"
+        ]
+      },
+      "expected": [
+        ".zhiyienv.json",
+        "zhiyienv.decisions.json"
+      ]
+    },
+    {
+      "id": "RUL-10",
+      "spec_id": "SPEC-RUL-01",
+      "function": "is_os_builtin_key",
+      "kwargs": {
+        "key": "GITHUB_SHA"
+      },
+      "expected": true
+    },
+    {
+      "id": "RUL-11",
+      "spec_id": "SPEC-RUL-01",
+      "function": "is_os_builtin_key",
+      "kwargs": {
+        "key": "DATABASE_URL"
+      },
+      "expected": false
+    },
+    {
+      "id": "RUL-12",
+      "spec_id": "SPEC-RUL-01",
+      "function": "is_frontend_build_key",
+      "kwargs": {
+        "key": "NEXT_PUBLIC_API_URL"
+      },
+      "expected": true
+    },
+    {
+      "id": "RUL-13",
+      "spec_id": "SPEC-RUL-01",
+      "function": "is_known_infra_image",
+      "kwargs": {
+        "image": "localhost:5000/redis@sha256:abcdef1234"
+      },
+      "expected": true
+    },
+    {
+      "id": "RUL-14",
+      "spec_id": "SPEC-RUL-01",
+      "function": "is_known_infra_image",
+      "kwargs": {
+        "image": "ghcr.io/org/custom-api:latest"
+      },
+      "expected": false
+    },
+    {
+      "id": "RUL-15",
+      "spec_id": "SPEC-RUL-02",
+      "function": "validate_config",
+      "kwargs": {
+        "raw_config": {}
+      },
+      "expected": {
+        "exclude_dirs": [],
+        "max_file_bytes": 2097152,
+        "mode": null,
+        "wrapper_calls": [],
+        "spawn_boundaries": {},
+        "strict_test_env": false,
+        "strict_third_party_env": false
+      }
+    },
+    {
+      "id": "RUL-16",
+      "spec_id": "SPEC-RUL-02",
+      "function": "validate_config",
+      "kwargs": {
+        "raw_config": {
+          "zhiyienv": {
+            "exclude_dirs": [
+              "units",
+              "tests"
+            ],
+            "mode": "cli"
+          }
+        }
+      },
+      "expected": {
+        "exclude_dirs": [
+          "units",
+          "tests"
+        ],
+        "max_file_bytes": 2097152,
+        "mode": "cli",
+        "wrapper_calls": [],
+        "spawn_boundaries": {},
+        "strict_test_env": false,
+        "strict_third_party_env": false
+      }
+    },
+    {
+      "id": "RUL-17",
+      "spec_id": "SPEC-RUL-02",
+      "function": "validate_config",
+      "kwargs": {
+        "raw_config": {
+          "unknown_key": 123
+        }
+      },
+      "raises": "ValueError"
+    },
+    {
+      "id": "RUL-18",
+      "spec_id": "SPEC-RUL-02",
+      "function": "validate_config",
+      "kwargs": {
+        "raw_config": {
+          "mode": "library"
+        }
+      },
+      "raises": "ValueError"
+    },
+    {
+      "id": "RUL-19",
+      "spec_id": "SPEC-RUL-02",
+      "function": "validate_config",
+      "kwargs": {
+        "raw_config": {
+          "max_file_bytes": true
+        }
+      },
+      "raises": "ValueError"
+    }
+  ]
+}

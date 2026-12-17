@@ -1,0 +1,115 @@
+{
+  "unit": "rust_reader_core",
+  "cases": [
+    {
+      "id": "RST-01",
+      "spec_id": "SPEC-RST-01",
+      "function": "extract_rust_env",
+      "kwargs": {
+        "file_path": "build.rs",
+        "content": "let out = env::var(\"OUT_DIR\").unwrap();\n"
+      },
+      "expected": {
+        "consumers": [
+          {
+            "fact_type": "consumer",
+            "fact_id": "b4d1b5129457",
+            "expr_hash": "3c1f866cdb5c",
+            "key": "OUT_DIR",
+            "scope_id": "cargo_build:build.rs",
+            "kind": "rust_env_var",
+            "file_path": "build.rs",
+            "enclosing_qualname": "<module>",
+            "line": 1,
+            "norm_snippet": "let out = env::var(\"OUT_DIR\").unwrap();",
+            "had_default": false,
+            "default": null,
+            "origin": "static",
+            "ordinal": 0,
+            "metadata": {}
+          }
+        ],
+        "providers": [],
+        "launch_edges": [],
+        "blind_spots": []
+      }
+    },
+    {
+      "id": "RST-02",
+      "spec_id": "SPEC-RST-01",
+      "function": "extract_rust_env",
+      "kwargs": {
+        "file_path": "src/runner.rs",
+        "content": "let _ = Command::new(\"git\").arg(\"status\").env(\"GIT_TERMINAL_PROMPT\", \"0\");\n"
+      },
+      "expected": {
+        "consumers": [],
+        "providers": [
+          {
+            "fact_type": "provider",
+            "fact_id": "762b5011f077",
+            "expr_hash": "c90d5dc73b3a",
+            "key": "GIT_TERMINAL_PROMPT",
+            "scope_id": "call:src/runner.rs:1",
+            "kind": "rust_command_env",
+            "file_path": "src/runner.rs",
+            "enclosing_qualname": "<module>",
+            "line": 1,
+            "norm_snippet": "Command::new(\"git\").arg(\"status\").env(\"GIT_TERMINAL_PROMPT\", \"0\")",
+            "default": null,
+            "origin": "static",
+            "ordinal": 0,
+            "metadata": {}
+          }
+        ],
+        "launch_edges": [
+          {
+            "fact_type": "launch_edge",
+            "fact_id": "8c5f441ad212",
+            "expr_hash": "c90d5dc73b3a",
+            "source_scope": "call:src/runner.rs:1",
+            "target_kind": "external_binary",
+            "target_ref": "git",
+            "file_path": "src/runner.rs",
+            "enclosing_qualname": "<module>",
+            "line": 1,
+            "norm_snippet": "Command::new(\"git\").arg(\"status\").env(\"GIT_TERMINAL_PROMPT\", \"0\")",
+            "inherits_env": true,
+            "ordinal": 0
+          }
+        ],
+        "blind_spots": []
+      }
+    },
+    {
+      "id": "RST-03",
+      "spec_id": "SPEC-RST-01",
+      "function": "extract_rust_env",
+      "kwargs": {
+        "file_path": "src/dyn.rs",
+        "content": "// env::var(\"IGNORED\")\nlet val = env::var(dynamic_key);\n"
+      },
+      "expected": {
+        "consumers": [],
+        "providers": [],
+        "launch_edges": [],
+        "blind_spots": [
+          {
+            "fact_type": "blind_spot",
+            "fact_id": "4f98e1b4a66b",
+            "expr_hash": "bc33e6953d90",
+            "rule_id": "residual_env_taint",
+            "scope_id": "file:src/dyn.rs",
+            "file_path": "src/dyn.rs",
+            "enclosing_qualname": "<module>",
+            "line": 2,
+            "norm_snippet": "let val = env::var(dynamic_key);",
+            "detail": "Unproven env::var reference",
+            "ordinal": 0,
+            "runtime_evidence": []
+          }
+        ]
+      }
+    }
+  ]
+}

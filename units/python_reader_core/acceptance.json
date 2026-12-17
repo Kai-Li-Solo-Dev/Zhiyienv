@@ -1,0 +1,23 @@
+{
+  "unit": "python_reader_core",
+  "cases": [
+    {
+      "id": "ACC-SPEC-PYR-01",
+      "spec_id": "SPEC-PYR-01",
+      "kind": "paper",
+      "description": "Verify SPEC-PYR-01"
+    },
+    {
+      "id": "ACC-SPEC-PYR-02",
+      "spec_id": "SPEC-PYR-02",
+      "kind": "paper",
+      "description": "Verify SPEC-PYR-02"
+    },
+    {
+      "id": "ACC-SPEC-PYR-03",
+      "spec_id": "SPEC-PYR-03",
+      "kind": "paper",
+      "description": "Verify SPEC-PYR-03"
+    }
+  ]
+}

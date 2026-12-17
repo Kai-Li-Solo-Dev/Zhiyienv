@@ -1,0 +1,16 @@
+{
+  "role": "co_auditor",
+  "unit": "gha_reader_core",
+  "verdict": "PASS",
+  "findings": [],
+  "rule_findings": [],
+  "ai_findings": [],
+  "unchecked": [],
+  "human_decisions": [],
+  "citations": [
+    {
+      "source": "units/gha_reader_core/spec.md",
+      "quote": "SPEC-GHA-01 (GHA Workflow Env Hierarchy & Bounded `run:` Launch Edges \u2014 `HD-V2-4`)"
+    }
+  ]
+}

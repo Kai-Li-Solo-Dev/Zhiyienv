@@ -1,0 +1,121 @@
+[
+  {
+    "name": "extract_js_ts_env",
+    "visibility": "public",
+    "cc": 3,
+    "nesting": 1,
+    "lines": 20
+  },
+  {
+    "name": "_strip_comments",
+    "visibility": "helper",
+    "cc": 3,
+    "nesting": 1,
+    "lines": 10
+  },
+  {
+    "name": "_line_at",
+    "visibility": "helper",
+    "cc": 1,
+    "nesting": 0,
+    "lines": 4
+  },
+  {
+    "name": "_norm_line",
+    "visibility": "helper",
+    "cc": 2,
+    "nesting": 1,
+    "lines": 6
+  },
+  {
+    "name": "_next_ordinal",
+    "visibility": "helper",
+    "cc": 1,
+    "nesting": 0,
+    "lines": 6
+  },
+  {
+    "name": "_is_claimed",
+    "visibility": "helper",
+    "cc": 3,
+    "nesting": 2,
+    "lines": 6
+  },
+  {
+    "name": "_detect_default",
+    "visibility": "helper",
+    "cc": 5,
+    "nesting": 2,
+    "lines": 15
+  },
+  {
+    "name": "_extract_attr_and_sub",
+    "visibility": "helper",
+    "cc": 5,
+    "nesting": 2,
+    "lines": 22
+  },
+  {
+    "name": "_parse_destructure_items",
+    "visibility": "helper",
+    "cc": 6,
+    "nesting": 2,
+    "lines": 20
+  },
+  {
+    "name": "_extract_destructured",
+    "visibility": "helper",
+    "cc": 5,
+    "nesting": 2,
+    "lines": 20
+  },
+  {
+    "name": "_extract_balanced",
+    "visibility": "helper",
+    "cc": 6,
+    "nesting": 3,
+    "lines": 18
+  },
+  {
+    "name": "_split_top_level_args",
+    "visibility": "helper",
+    "cc": 6,
+    "nesting": 3,
+    "lines": 20
+  },
+  {
+    "name": "_resolve_spawn_target",
+    "visibility": "helper",
+    "cc": 6,
+    "nesting": 2,
+    "lines": 20
+  },
+  {
+    "name": "_extract_spawn_env",
+    "visibility": "helper",
+    "cc": 6,
+    "nesting": 2,
+    "lines": 24
+  },
+  {
+    "name": "_process_spawn_call",
+    "visibility": "helper",
+    "cc": 4,
+    "nesting": 1,
+    "lines": 18
+  },
+  {
+    "name": "_extract_spawns",
+    "visibility": "helper",
+    "cc": 4,
+    "nesting": 2,
+    "lines": 14
+  },
+  {
+    "name": "_extract_residual_taint",
+    "visibility": "helper",
+    "cc": 4,
+    "nesting": 2,
+    "lines": 16
+  }
+]

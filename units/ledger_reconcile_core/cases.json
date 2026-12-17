@@ -1,0 +1,291 @@
+{
+  "unit": "ledger_reconcile_core",
+  "cases": [
+    {
+      "id": "LRC-01",
+      "spec_id": "SPEC-LRC-02",
+      "function": "parse_trace_bundle",
+      "kwargs": {
+        "raw_bundle": {
+          "records": [
+            {
+              "key": "PYTHONPATH",
+              "caller_file": "stdlib/site.py",
+              "caller_line": 10,
+              "caller_qualname": "main",
+              "origin_kind": "stdlib_or_runner",
+              "was_set": false,
+              "has_default": true,
+              "default_value": ""
+            },
+            {
+              "key": "SDK_DEBUG",
+              "caller_file": "site-packages/sdk.py",
+              "caller_line": 42,
+              "caller_qualname": "init",
+              "origin_kind": "third_party_sdk",
+              "was_set": false,
+              "has_default": true,
+              "default_value": "0"
+            },
+            {
+              "key": "API_SECRET",
+              "caller_file": "app/auth.py",
+              "caller_line": 15,
+              "caller_qualname": "get_secret",
+              "origin_kind": "repo_code",
+              "was_set": true,
+              "has_default": false,
+              "default_value": null
+            }
+          ]
+        },
+        "strict_third_party_env": false
+      },
+      "expected": {
+        "runtime_consumers": [
+          {
+            "fact_id": "6a9b8b8358af",
+            "key": "SDK_DEBUG",
+            "scope_id": "file:site-packages/sdk.py",
+            "kind": "runtime_trace",
+            "file_path": "site-packages/sdk.py",
+            "caller_file": "site-packages/sdk.py",
+            "line": 42,
+            "enclosing_qualname": "init",
+            "origin_kind": "third_party_sdk",
+            "was_set": false,
+            "had_default": true,
+            "default": "0",
+            "advisory": true,
+            "origin": "runtime_trace"
+          },
+          {
+            "fact_id": "67b768d57f58",
+            "key": "API_SECRET",
+            "scope_id": "file:app/auth.py",
+            "kind": "runtime_trace",
+            "file_path": "app/auth.py",
+            "caller_file": "app/auth.py",
+            "line": 15,
+            "enclosing_qualname": "get_secret",
+            "origin_kind": "repo_code",
+            "was_set": true,
+            "had_default": false,
+            "default": null,
+            "advisory": false,
+            "origin": "runtime_trace"
+          }
+        ],
+        "trace_errors": []
+      }
+    },
+    {
+      "id": "LRC-02",
+      "spec_id": "SPEC-LRC-02",
+      "function": "attach_runtime_evidence",
+      "kwargs": {
+        "blind_spots": [
+          {
+            "fact_id": "bs_001",
+            "rule_id": "residual_env_taint",
+            "scope_id": "file:app/config.py",
+            "file_path": "app/config.py",
+            "line": 20,
+            "expr_hash": "eh_bs1",
+            "detail": "Dynamic env",
+            "runtime_evidence": []
+          }
+        ],
+        "runtime_consumers": [
+          {
+            "key": "DYNAMIC_KEY",
+            "file_path": "app/config.py",
+            "line": 20,
+            "enclosing_qualname": "load_cfg",
+            "origin_kind": "repo_code",
+            "was_set": true,
+            "advisory": false
+          }
+        ]
+      },
+      "expected": [
+        {
+          "fact_id": "bs_001",
+          "rule_id": "residual_env_taint",
+          "scope_id": "file:app/config.py",
+          "file_path": "app/config.py",
+          "line": 20,
+          "expr_hash": "eh_bs1",
+          "detail": "Dynamic env",
+          "runtime_evidence": [
+            {
+              "key": "DYNAMIC_KEY",
+              "file_path": "app/config.py",
+              "line": 20,
+              "enclosing_qualname": "load_cfg",
+              "origin_kind": "repo_code",
+              "was_set": true,
+              "advisory": false
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "LRC-03",
+      "spec_id": "SPEC-LRC-01",
+      "function": "validate_decision_records",
+      "kwargs": {
+        "raw_records": [
+          {
+            "fact_id": "fact_001",
+            "expr_hash": "hash_aaa",
+            "status": "external",
+            "reason": "Injected by k8s",
+            "approver": "alice",
+            "created_at": "2026-12-01T00:00:00Z",
+            "decision_fp": "ea50011bb65c18ea"
+          },
+          {
+            "fact_id": "fact_002",
+            "expr_hash": "hash_bbb",
+            "status": "bogus_status",
+            "reason": "Nope",
+            "approver": "bob",
+            "created_at": "2026-12-01T00:00:00Z",
+            "decision_fp": "0000000000000000"
+          }
+        ]
+      },
+      "expected": [
+        [
+          {
+            "fact_id": "fact_001",
+            "expr_hash": "hash_aaa",
+            "status": "external",
+            "reason": "Injected by k8s",
+            "approver": "alice",
+            "created_at": "2026-12-01T00:00:00Z",
+            "decision_fp": "ea50011bb65c18ea"
+          }
+        ],
+        [
+          "decision[1]: invalid status 'bogus_status'"
+        ]
+      ]
+    },
+    {
+      "id": "LRC-04",
+      "spec_id": "SPEC-LRC-03",
+      "function": "reconcile_env_graph",
+      "kwargs": {
+        "consumers": [
+          {
+            "fact_id": "c_path",
+            "key": "PATH",
+            "scope_id": "file:app.py",
+            "file_path": "app.py",
+            "line": 1,
+            "expr_hash": "eh_1",
+            "had_default": false,
+            "default": null
+          }
+        ],
+        "providers": [
+          {
+            "fact_id": "p_gh",
+            "key": "GH_TOKEN",
+            "scope_id": "gha:ci.yml#job.pr.step.0",
+            "file_path": ".github/workflows/ci.yml",
+            "line": 12,
+            "expr_hash": "eh_3",
+            "default": null
+          }
+        ],
+        "blind_spots": [],
+        "exec_graph": {
+          "scope_providers": {
+            "gha:ci.yml#job.pr.step.0": [
+              {
+                "fact_id": "p_gh",
+                "key": "GH_TOKEN",
+                "scope_id": "gha:ci.yml#job.pr.step.0"
+              }
+            ]
+          },
+          "provider_reached_consumers": {
+            "p_gh": []
+          },
+          "provider_external_targets": {
+            "p_gh": [
+              "gh"
+            ]
+          },
+          "implicit_root_active": false,
+          "unresolved_edges": []
+        },
+        "decisions": [],
+        "mode": "service",
+        "strict_test_env": false
+      },
+      "expected": {
+        "verdicts": [],
+        "stale_decisions": [],
+        "has_blocking": false
+      }
+    },
+    {
+      "id": "LRC-05",
+      "spec_id": "SPEC-LRC-03",
+      "function": "reconcile_env_graph",
+      "kwargs": {
+        "consumers": [
+          {
+            "fact_id": "c_opt",
+            "key": "LOG_LEVEL",
+            "scope_id": "file:cli.py",
+            "file_path": "cli.py",
+            "line": 5,
+            "expr_hash": "eh_opt",
+            "had_default": true,
+            "default": "INFO"
+          }
+        ],
+        "providers": [],
+        "blind_spots": [],
+        "exec_graph": {
+          "scope_providers": {},
+          "provider_reached_consumers": {},
+          "provider_external_targets": {},
+          "implicit_root_active": false,
+          "unresolved_edges": []
+        },
+        "decisions": [],
+        "mode": "cli",
+        "strict_test_env": false
+      },
+      "expected": {
+        "verdicts": [
+          {
+            "fact_id": "c_opt",
+            "key": "LOG_LEVEL",
+            "scope_id": "file:cli.py",
+            "verdict_kind": "missing_provider",
+            "blocking": false,
+            "rule_id": "LRC-MISSING-PROVIDER",
+            "summary": "Consumer LOG_LEVEL has no reaching provider",
+            "evidence": [
+              "cli.py:5"
+            ],
+            "confirmed_by": "rule",
+            "envelope_status": "needs-info",
+            "decision": null
+          }
+        ],
+        "stale_decisions": [],
+        "has_blocking": false
+      }
+    }
+  ]
+}

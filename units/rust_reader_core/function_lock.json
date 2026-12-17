@@ -1,0 +1,65 @@
+[
+  {
+    "name": "_strip_comments",
+    "visibility": "helper",
+    "cc": 2,
+    "nesting": 1,
+    "lines": 10
+  },
+  {
+    "name": "_resolve_scope_id",
+    "visibility": "helper",
+    "cc": 2,
+    "nesting": 1,
+    "lines": 5
+  },
+  {
+    "name": "_line_at",
+    "visibility": "helper",
+    "cc": 1,
+    "nesting": 0,
+    "lines": 3
+  },
+  {
+    "name": "_line_snippet",
+    "visibility": "helper",
+    "cc": 2,
+    "nesting": 0,
+    "lines": 4
+  },
+  {
+    "name": "_next_ordinal",
+    "visibility": "helper",
+    "cc": 1,
+    "nesting": 0,
+    "lines": 5
+  },
+  {
+    "name": "_extract_consumers",
+    "visibility": "helper",
+    "cc": 4,
+    "nesting": 2,
+    "lines": 22
+  },
+  {
+    "name": "_extract_command_launches",
+    "visibility": "helper",
+    "cc": 5,
+    "nesting": 2,
+    "lines": 24
+  },
+  {
+    "name": "_extract_residual_taint",
+    "visibility": "helper",
+    "cc": 4,
+    "nesting": 2,
+    "lines": 18
+  },
+  {
+    "name": "extract_rust_env",
+    "visibility": "public",
+    "cc": 1,
+    "nesting": 0,
+    "lines": 15
+  }
+]

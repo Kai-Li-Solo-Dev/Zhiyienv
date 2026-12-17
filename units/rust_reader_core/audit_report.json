@@ -1,0 +1,16 @@
+{
+  "role": "co_auditor",
+  "unit": "rust_reader_core",
+  "verdict": "PASS",
+  "findings": [],
+  "unchecked": [],
+  "human_decisions": [],
+  "citations": [
+    {
+      "source": "units/rust_reader_core/spec.md",
+      "quote": "extract_rust_env(file_path: str, content: str) -> dict"
+    }
+  ],
+  "rule_findings": [],
+  "ai_findings": []
+}

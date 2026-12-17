@@ -1,0 +1,11 @@
+{
+  "unit": "rust_reader_core",
+  "cases": [
+    {
+      "id": "ACC-SPEC-RST-01",
+      "spec_id": "SPEC-RST-01",
+      "kind": "paper",
+      "description": "Verify SPEC-RST-01"
+    }
+  ]
+}

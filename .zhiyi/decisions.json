@@ -1,0 +1,42 @@
+[
+  {
+    "id": "HD-V2-1",
+    "scope": "repo",
+    "topic": "100% read-only check & inventory; drop .zhiyienv/catalog.json, domain_types_core, query_verify_core, and packs/get/search/verify-report; .zhiyienv/ holds ONLY decisions.json; legacy root files fail closed exit 2",
+    "fingerprint": "ea9f01076a2b08e6",
+    "status": "confirmed",
+    "resolution": "100% read-only check & inventory; drop .zhiyienv/catalog.json, domain_types_core, query_verify_core, and packs/get/search/verify-report; .zhiyienv/ holds ONLY decisions.json; legacy root files fail closed exit 2",
+    "actor": "human",
+    "round": 1
+  },
+  {
+    "id": "HD-V2-2",
+    "scope": "repo",
+    "topic": "Replace hardcoded boundary file tags and child_process: string hacks with execution_graph_core computing reachability and external_binary consumption from launch_edges, with implicit root entrypoint fallback",
+    "fingerprint": "4d56491cb9e7db6e",
+    "status": "confirmed",
+    "resolution": "Replace hardcoded boundary file tags and child_process: string hacks with execution_graph_core computing reachability and external_binary consumption from launch_edges, with implicit root entrypoint fallback",
+    "actor": "human",
+    "round": 1
+  },
+  {
+    "id": "HD-V2-3",
+    "scope": "repo",
+    "topic": "Replace stateful ingest command and .zhiyienv/ingested/ with stateless check --trace <bundle.json>, preserving 8-field Zhiyiline schema and non-auto-clearing runtime_evidence attachment",
+    "fingerprint": "b2827c901b061fc2",
+    "status": "confirmed",
+    "resolution": "Replace stateful ingest command and .zhiyienv/ingested/ with stateless check --trace <bundle.json>, preserving 8-field Zhiyiline schema and non-auto-clearing runtime_evidence attachment",
+    "actor": "human",
+    "round": 1
+  },
+  {
+    "id": "HD-V2-4",
+    "scope": "repo",
+    "topic": "2-mode contract (service vs cli; inventory covers overview) plus bounded GHA run: leading-command recognition with dynamic_launch_target fail-closed blind spot",
+    "fingerprint": "3785fdac74946b66",
+    "status": "confirmed",
+    "resolution": "2-mode contract (service vs cli; inventory covers overview) plus bounded GHA run: leading-command recognition with dynamic_launch_target fail-closed blind spot",
+    "actor": "human",
+    "round": 1
+  }
+]

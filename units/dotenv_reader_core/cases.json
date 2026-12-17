@@ -1,0 +1,153 @@
+{
+  "unit": "dotenv_reader_core",
+  "cases": [
+    {
+      "id": "ENV-01",
+      "spec_id": "SPEC-ENV-01",
+      "function": "extract_dotenv",
+      "kwargs": {
+        "file_path": ".env",
+        "content": "# header\nPORT=8080 # port\nexport HOST=0.0.0.0\nEMPTY_VAR=   # none\n"
+      },
+      "expected": {
+        "consumers": [],
+        "providers": [
+          {
+            "fact_type": "provider",
+            "fact_id": "400e661fc57c",
+            "expr_hash": "53f255315494",
+            "key": "PORT",
+            "scope_id": "dotenv:.env",
+            "kind": "dotenv_assignment",
+            "file_path": ".env",
+            "enclosing_qualname": "<dotenv>",
+            "line": 2,
+            "norm_snippet": "PORT=8080 # port",
+            "default": "8080",
+            "origin": "static",
+            "ordinal": 0,
+            "metadata": {
+              "dotenv_role": "default",
+              "quote_style": "unquoted"
+            }
+          },
+          {
+            "fact_type": "provider",
+            "fact_id": "97555cf5f53e",
+            "expr_hash": "b4704f09052e",
+            "key": "HOST",
+            "scope_id": "dotenv:.env",
+            "kind": "dotenv_assignment",
+            "file_path": ".env",
+            "enclosing_qualname": "<dotenv>",
+            "line": 3,
+            "norm_snippet": "export HOST=0.0.0.0",
+            "default": "0.0.0.0",
+            "origin": "static",
+            "ordinal": 0,
+            "metadata": {
+              "dotenv_role": "default",
+              "quote_style": "unquoted"
+            }
+          },
+          {
+            "fact_type": "provider",
+            "fact_id": "0056613a1278",
+            "expr_hash": "51450e7fa978",
+            "key": "EMPTY_VAR",
+            "scope_id": "dotenv:.env",
+            "kind": "dotenv_assignment",
+            "file_path": ".env",
+            "enclosing_qualname": "<dotenv>",
+            "line": 4,
+            "norm_snippet": "EMPTY_VAR= # none",
+            "default": null,
+            "origin": "static",
+            "ordinal": 0,
+            "metadata": {
+              "dotenv_role": "default",
+              "quote_style": "unquoted"
+            }
+          }
+        ],
+        "launch_edges": [],
+        "blind_spots": []
+      }
+    },
+    {
+      "id": "ENV-02",
+      "spec_id": "SPEC-ENV-01",
+      "function": "extract_dotenv",
+      "kwargs": {
+        "file_path": ".env.local",
+        "content": "API_URL=\"${BASE_URL:-http://localhost}/v1\"\nSINGLE='${NO_SUB}'\n"
+      },
+      "expected": {
+        "consumers": [
+          {
+            "fact_type": "consumer",
+            "fact_id": "499cb1f9ddef",
+            "expr_hash": "b43d9245704f",
+            "key": "BASE_URL",
+            "scope_id": "dotenv:.env.local",
+            "kind": "dotenv_substitution",
+            "file_path": ".env.local",
+            "enclosing_qualname": "<dotenv>",
+            "line": 1,
+            "norm_snippet": "API_URL=\"${BASE_URL:-http://localhost}/v1\"",
+            "had_default": true,
+            "default": "http://localhost",
+            "origin": "static",
+            "ordinal": 0,
+            "metadata": {
+              "dotenv_role": "dev_override",
+              "target_key": "API_URL"
+            }
+          }
+        ],
+        "providers": [
+          {
+            "fact_type": "provider",
+            "fact_id": "e57c8821ccc0",
+            "expr_hash": "b43d9245704f",
+            "key": "API_URL",
+            "scope_id": "dotenv:.env.local",
+            "kind": "dotenv_assignment",
+            "file_path": ".env.local",
+            "enclosing_qualname": "<dotenv>",
+            "line": 1,
+            "norm_snippet": "API_URL=\"${BASE_URL:-http://localhost}/v1\"",
+            "default": "${BASE_URL:-http://localhost}/v1",
+            "origin": "static",
+            "ordinal": 0,
+            "metadata": {
+              "dotenv_role": "dev_override",
+              "quote_style": "double"
+            }
+          },
+          {
+            "fact_type": "provider",
+            "fact_id": "8ce570de1d26",
+            "expr_hash": "d7b54e7a896d",
+            "key": "SINGLE",
+            "scope_id": "dotenv:.env.local",
+            "kind": "dotenv_assignment",
+            "file_path": ".env.local",
+            "enclosing_qualname": "<dotenv>",
+            "line": 2,
+            "norm_snippet": "SINGLE='${NO_SUB}'",
+            "default": "${NO_SUB}",
+            "origin": "static",
+            "ordinal": 0,
+            "metadata": {
+              "dotenv_role": "dev_override",
+              "quote_style": "single"
+            }
+          }
+        ],
+        "launch_edges": [],
+        "blind_spots": []
+      }
+    }
+  ]
+}

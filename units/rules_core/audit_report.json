@@ -1,0 +1,16 @@
+{
+  "role": "co_auditor",
+  "unit": "rules_core",
+  "verdict": "PASS",
+  "findings": [],
+  "unchecked": [],
+  "human_decisions": [],
+  "citations": [
+    {
+      "source": "units/rules_core/spec.md",
+      "quote": "Layer 0 (Zero I/O, Pure Python 3.11+ stdlib)"
+    }
+  ],
+  "rule_findings": [],
+  "ai_findings": []
+}

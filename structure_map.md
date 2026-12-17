@@ -1,108 +1,117 @@
-# zhiyienv Structure Map
+# Zhiyienv v2.0 — Structure Map (LOCKED KP1)
 
-> **One-line positioning**: Boundary-aware static environment-variable & deployment-config checker — a fixed core that never reports a false clean, surrounded by swappable readers and rule sets.
+## §0 Usage
 
-## 0. Usage
+- **U1 (Job & Audience)**: Deterministic, zero-LLM environment-variable contract verifier for CI pipelines, local developers, and AI coding agents (`Zhiyi` bridge native). Answers one question reliably: *"Under the actual execution paths of this repo, is every env-var read declared where it runs, is every declaration actually consumed (by repo code or a launched external binary), and is every static blind spot explicitly surfaced?"*
+- **U2 (CLI Surface — 3 Core Verbs + `--version`, 100% Read-Only `check`)**:
+  - `zhiyienv check [repo] [--mode service|cli] [--trace <file.json>] [--json]` — read-only verification (**zero disk writes** to the target repo); exits `0` (clean), `1` (blocking drift / blind spot / stale decision), `2` (usage / config / legacy-file error), or `3` (corrupted ledger / coverage error).
+  - `zhiyienv inventory [repo] [--json]` — read-only inventory of all consumers, providers, launch edges, and blind spots; exits `0` when config/state are valid.
+  - `zhiyienv decide <fact_id> [repo] --status <status> --reason <reason> [--expr-hash <hash>] [--approver <name>] [--revoke] [--json]` — the **sole writer** of `.zhiyienv/decisions.json` (interactive TTY required).
+  - `zhiyienv --version` — prints `zhiyienv 2.0.0`.
+- **U3 (Scale Bounds — Single-Owner Constants in `schema_core`)**:
+  - `MAX_WALKED_ENTRIES = 10_000`
+  - `MAX_FILE_BYTES = 2 * 1024 * 1024` (2 MiB)
+  - `SCHEMA_VERSION = "1.0.0"`, `ENVELOPE_SOURCE = "zhiyienv"`
+  - Zero third-party runtime dependencies (`Python >= 3.11` stdlib only).
+- **U4 (State & Config Footprint)**:
+  - Repo config (optional, user-owned): `zhiyienv.toml` (supports both top-level keys and legacy `[zhiyienv]` section).
+  - Tool state (human-owned, committed): **ONLY** `.zhiyienv/decisions.json`. Zero generated caches, zero `.zhiyienv/catalog.json`, zero `.zhiyienv/ingested/`.
+- **U5 (Direct `Zhiyi` Interop)**:
+  - Every `--json` output (including exit `0 / 1 / 2 / 3`) is a canonical `Zhiyi` `FactEnvelope` (`source`, `schema_version`, `checked_scope: list[str]`, `unchecked_scope: list[{item, reason}]`, `findings: list[{logical_id, summary, evidence: dict, confirmed_by, status}]`, plus `exit_status`, `verdicts`, `coverage`).
 
-- **Who:**
-  1. **Human:** a solo developer, small team (1–10), or open-source maintainer who owns both application code and deployment/config files (`.env.example`, `Dockerfile`, `compose.yml`, CI workflows).
-  2. **AI:** a coding agent modifying the repository that needs a deterministic ground-truth check before handing work back.
-- **When / why:** after editing code or config, before committing, opening a PR, or deploying (locally or in CI), to learn which env vars are provably aligned, which are mismatched, and what the tool could not check — without starting the app or touching production secrets.
-- **With what:** `zhiyienv check|inventory|scan|decide|clear <repo> [--json]`. Pure Python stdlib (Python ≥ 3.11), zero runtime dependencies, zero LLM. Outputs concise human text, structured JSON for AI/scripts, and a CI exit code.
-- **Scale / bounds:** repos of 10–2,000 files, any project layout or stack. Python, JS/TS, Rust, `.env*`, `Dockerfile*`, `compose*.yml`, and `.github/workflows/*.yml` readers in v1; more readers added as swappable modules.
-- **What they value (ranked):**
-  1. **Never told "clean" when it is not:** anything static rules cannot prove — including unseen file types or unparsed syntax — is reported as `undecided`, never defaulted to `clean`.
-  2. **Every finding is verifiable:** `file:line`, verbatim snippet, boundary, fingerprint, and the rule that produced it.
-  3. **Explicit blind spots:** coverage always reports scanned files, excluded files, unsupported files (no reader), partial parses, and unreadable files.
-  4. **Human decisions are recorded, not overwritten:** policy choices (e.g. optional knobs, accepted `undecided` items) live in a decision ledger that keeps CI green without altering the underlying facts, and auto-invalidates when the referenced code/config changes.
-  5. **Fast, deterministic, zero setup:** millisecond scans, same input produces same output.
-- **Out of scope:**
-  - Reading or validating real production secret values against live services.
-  - Running containers or executing user code.
-  - Replacing typed config frameworks (Pydantic, Zod, etc.).
-  - Any LLM call.
-  - Deciding team policy on behalf of the human.
+## §1 Reference Structure (Lessons from v0.3.1 & v1.0.0)
 
-## 1. Reference Structure
+- **What v1.0.0 proved right**:
+  - Stable line-independent `fact_id` + `expr_hash` + `decision_fp` integrity.
+  - Mandatory residual-taint pass in readers (catching conditional `os.environ` aliases like `Zhiyi`'s `_config_mgr.py:193-194`).
+  - Closed 5-bucket coverage conservation (`scanned + excluded + unsupported + parse_error + unreadable == total_walked_entries`) with 1-entry `.git/` pruning.
+  - Flat scalar flow sequences & block scalars in `yaml_subset_core` (0 false positives on real GitHub Actions workflows).
+- **What v1.0.0 got wrong (and v2.0 cuts/fixes)**:
+  - **Hardcoded `boundary` file tags**: readers tagged Python/Rust/`.env` as `app_runtime` and workflows as `ci_workflow`, forcing ad-hoc `child_process:` string hacks and causing false `unused_declaration` / `missing_declaration` across real CI/Docker/build launch boundaries.
+  - **Premature multi-contract DI framework**: 5 modules carried generic `policies[contract_kind]` callback dicts for a single `env_var` contract, creating cross-layer drift bugs.
+  - **Stateful repo pollution**: `check` wrote `.zhiyienv/catalog.json` and `ingest` wrote `.zhiyienv/ingested/*.json`, dirtying scanned repos and adding 2 cores + 4 query subcommands unnecessary for small env-var payloads.
 
-Primary reference studied directly from source: **`dotenv-linter`** (`/tmp/env-proto-repos/dotenv-linter`, Rust 5-crate workspace).
+## §2 Current Structure (v1.0.0 Baseline)
 
-| Layer | Reference implementation (files & functions read) | What it gives | Trade-off / where it breaks for `zhiyienv` |
-|---|---|---|---|
-| **Core data contract** | `dotenv-core/src/lib.rs`: `LineEntry`, `split_inline_comment()`, `closing_brace()`, `substitution_key_name()`, `get_substitution_keys()` | Pure zero-I/O data model; quote-aware inline comment splitting and nested `${BAR:-${BAZ}}` extraction. | Single-file line model for `.env` only; cannot represent code AST reads, boundaries, blind spots, or human decisions. |
-| **File discovery** | `dotenv-finder/src/lib.rs`: `FinderBuilder`, `Finder::find()`, `find_dotenv_paths()` | Clean separation between path traversal/canonicalized exclusions and content parsing (`dotenv_finder::parse`). | Only discovers `.env*` files; silently ignores unreadable directories (`read_dir().ok()`) and unseen file types. |
-| **Pure check engine** | `dotenv-analyzer/src/lib.rs`: `check()`, `fix()`, `Warning`, `LintKind`, `Settings` | Pure zero-I/O check functions; easy unit testing (`check_test` helper). | Closed-world syntax checks on one `.env` file at a time; no `undecided` state or uncertainty propagation. |
-| **Cross-file diff & CLI** | `dotenv-cli/src/lib.rs`: `diff()`, `check_files()`; `dotenv-cli/src/diff.rs`: `ExcludeFile`, `ExcludeKey`, `DiffWarning`; `output/{check,diff,fix}.rs` | Clean CLI shell separated from rendering; path-scoped key exclusions (`ExcludeKey`). | `diff()` dumps all files into one flat `HashSet` (no boundaries), silently returns `0` when `< 2` `.env` files exist, and has no decision ledger or baseline awareness. |
+- 19 pure cores (`schema_core`, `rules_core`, `intake_receiver_core`, `env_var_rules_core`, `env_var_policy_core`, 7 readers, `domain_types_core`, `coverage_gate_core`, `decision_ledger_core`, `reconcile_core`, `query_verify_core`, `report_render_core`, `pipeline_core`) + 4 thin adapters (`walk_adapter`, `store_adapter`, `decide_guard_adapter`, `cli`) + `SKILL.md`.
+- 8 CLI commands (`check`, `inventory`, `packs`, `get`, `search`, `ingest`, `decide`, `verify-report`).
 
-**What we adopt:** 4-layer separation (zero-I/O contract → isolated file walker → pure check engine → thin CLI/renderer), quote-aware `.env` / `${VAR:-default}` parsing, and path-scoped exclusions.
-**What we omit:** auto-`fix` file rewriting, single-file style lints (key ordering, blank lines).
+## §3 Target Structure (v2.0.0 — Direct, Stateless, Launch-Graph-Driven)
 
-## 2. Current Structure
+### Responsibility Boundary: 三段式二分法
+1. **Inside System (12 Pure Cores + 3 Thin Layer 3 Modules)**: 100% deterministic extraction (`consumers`, `providers`, `launch_edges`, `blind_spots`), launch-graph reachability & external-binary resolution, coverage conservation, decision-ledger verification, and single-source `Zhiyi` `FactEnvelope` + compact text emission.
+2. **Outside System — AI (`SKILL.md <= 30 lines`)**: Runs `zhiyienv check . --json` (read-only), optionally passes `--trace <file.json>` from `Zhiyiline`, proposes code/config fixes, and escalates policy decisions to the human. Never edits `.zhiyienv/decisions.json` or `zhiyienv.toml`.
+3. **Outside System — Human**: Approves or revokes decisions via interactive TTY `zhiyienv decide` and protects `.zhiyienv/decisions.json` / `zhiyienv.toml` via `CODEOWNERS` + CI.
 
-- Fresh product scaffold initialized via `harness init-product`; no product modules implemented yet.
-- Validated via three throwaway discovery prototypes (`env_proto.py` v1 flat set-diff; `env_proto_v2.py` v2 boundary-aware; `env_proto_v3.py` v3 with `BaseSettings` AST, Compose self-image, honest JS/TS `presence_unknown`) across 5 unmodified real repos:
-  - `full-stack-fastapi-template` (174 files, 90.0 ms): v1 reported 25 false unused; v2 dropped `unused` to 0 (`shadowed=19`); v3 extracted Pydantic `BaseSettings` fields (`aligned=12`, `miss_req=0`, `undecided=0`) and surfaced 4 project-level classification rules: (a) root `.env` vars consumed by third-party Compose services (`POSTGRES_PASSWORD`), (b) `compose.override.yml` / `*.dev.yml` local dev overrides (`SMTP_PORT=1025`), (c) Compose test services (`playwright`), and (d) Dockerfile toolchain prefixes (`UV_`, `PIP_`).
-  - `umami` (1,561 files, 649.8 ms): v3 classified self-image (`umami-software/umami`) as `app_runtime` (`aligned=6`) and eliminated all 35 false `miss_req` via honest `required=None` (`presence_unknown`), with `unused=0`.
-  - `httpx` (62 files, 157.1 ms): v3 reported **0** false positives.
-  - `ripgrep` (108 files, 142.3 ms): v3 dropped `unused` from 7 to **0**, isolating the 2 real optional CLI vars (`RIPGREP_CONFIG_PATH`, `RIPGREP_THREADS`).
-  - `~/harness` (760 files, 1.59 s): AST `Load` vs `Store` classified `os.environ["CUDA_VISIBLE_DEVICES"] = ""` as a write; pinpointed exact `os.environ[...]` required lines (`DSH`, `TYPESAFE_API_KEY`); detected 5 dynamic reads (`f"ZHIYI_{slot}_API_KEY"`) as `undecided`.
+### Proposed Human Decisions (`HD-V2-1` ~ `HD-V2-4` — LOCKED)
+1. **`HD-V2-1` (100% Read-Only `check` & Drop Catalog/Query Layer)**: Remove `.zhiyienv/catalog.json`, `domain_types_core`, `query_verify_core`, and CLI subcommands `packs`, `get`, `search`, `verify-report`. `check` and `inventory` never write to the target repo. `.zhiyienv/` holds **only** `.zhiyienv/decisions.json`. Legacy root files (`zhiyienv.decisions.json`, `.zhiyienv.json`) continue to fail closed with `exit 2`.
+2. **`HD-V2-2` (Launch-Graph Boundary Model + Implicit Root Entrypoint)**: Replace hardcoded `boundary` matching and `child_process:` string prefixes with `execution_graph_core`. Every fact belongs to a concrete `scope_id` (e.g., `file:app.py`, `gha:ci.yml#job.test.step.2`, `compose:docker-compose.yml#web`, `dockerfile:Dockerfile`, `dotenv:.env`). Readers emit `launch_edges` (`repo_target`, `external_binary`, `dynamic_target`). A provider satisfies a consumer iff `provider.scope_id` reaches `consumer.scope_id` in the launch graph (including implicit root scope for unlaunched repo code + `.env` files, so simple `app.py + .env` repos work with zero config). A provider whose scope launches an `external_binary` (e.g. `gh`, `git`, `curl`, `cargo`, `pip`) is marked externally consumed (no false `unused_declaration`).
+3. **`HD-V2-3` (Stateless `--trace` Replacing Stateful `ingest`)**: Replace `zhiyienv ingest` and `.zhiyienv/ingested/*.json` with a stateless `zhiyienv check --trace <bundle.json>` flag. Preserves the 8-field `Zhiyiline` record schema, `stdlib_or_runner` drop, `third_party_sdk` advisory-unless-`was_set` rule, and attaching `runtime_evidence[]` to matching static blind spots **without auto-clearing** them.
+4. **`HD-V2-4` (2-Mode Contract & Bounded Shell Command Recognition)**: Support `--mode service` (all undeclared reads block) and `--mode cli` (only required reads without defaults block); `inventory` covers non-blocking overview (retiring `library` mode). In GitHub Actions `run:` scripts, recognize direct leading commands (`gh`, `git`, `pytest`, `python`, `python3`, `node`, `npm`, `cargo`, `docker`, `bwrap`, `zhiyi`, etc.) on non-control lines; if a step declares `env:` with an unrecognized or dynamic shell command, emit a `dynamic_launch_target` blind spot rather than guessing.
 
-## 3. Target Structure
+### Six Non-Overridable Invariants
+1. **Zero Silent False Clean**: Every unconsumed env reference or dynamic launch target with `env:` emits a blocking `blind_spot`.
+2. **Closed 5-Bucket Coverage Conservation**: `len(scanned) + len(excluded_dirs_files) + len(unsupported) + len(parse_error) + len(unreadable) == total_walked_entries`, with 1-entry directory pruning (`.git/` = 1 entry) and zero `.zhiyienv/` leakage.
+3. **100% Read-Only Verification**: `check` and `inventory` perform zero writes on the scanned repo.
+4. **Graph-Derived Boundary Soundness**: `provider` satisfies `consumer` solely via `execution_graph_core` reachability (never via file-type label collision); `runtime_evidence[]` never auto-clears static blind spots.
+5. **Tamper-Evident Decision Ledger**: Every `.zhiyienv/decisions.json` entry is verified via `decision_fp` (`exit 3` on tamper/corruption), `expr_hash` (`stale_decision` on code drift), and existence (`orphan_fact_missing`).
+6. **Single-Source `Zhiyi` `FactEnvelope`**: `report_core` is the sole producer of `FactEnvelope` JSON, verified directly against `Zhiyi`'s `fact_envelope_core.normalize_envelope` on every exit code (`0 / 1 / 2 / 3`).
 
-### Fixed Core Layer (modules cannot weaken it)
+### Concrete Seam Dry-Run (Real Multi-Runtime Repo)
+1. `.github/workflows/ci.yml`:
+   - Step 1 has `env: { GH_TOKEN: ${{ secrets.GITHUB_TOKEN }} }` + `run: gh pr view` → `gha_reader_core` emits provider `GH_TOKEN` at `gha:ci.yml#job.pr.step.0` + `launch_edge(source="gha:ci.yml#job.pr.step.0", target_kind="external_binary", target_ref="gh")`. `execution_graph_core` marks `GH_TOKEN` as **externally consumed** → **aligned (0 false `unused_declaration`)**.
+   - Step 2 has `env: { DATABASE_URL: postgres://test }` + `run: pytest` → `launch_edge(target_kind="repo_target", target_ref="tests/")` reaches `app/db.py` (via root/test reachability) → `DATABASE_URL` satisfies `app/db.py`!
+2. `docker-compose.yml`:
+   - Service `worker` has `environment: { REDIS_URL: redis://... }` + `command: python worker.py` → `launch_edge(source="compose:docker-compose.yml#worker", target_kind="repo_target", target_ref="worker.py")`. `REDIS_URL` satisfies `worker.py` and does **not** falsely satisfy `api.py`.
+3. `runner.py` calls `subprocess.run(["python3", "-m", "jobs.sync"], env=dict(os.environ, SYNC_KEY="1"))`:
+   - `python_reader_core` emits provider `SYNC_KEY` + `launch_edge(source="call:runner.py:12", target_kind="repo_target", target_ref="jobs/sync.py")` → unified through the exact same `execution_graph_core` as CI and Compose!
+4. Standalone repo with only `app.py` (`os.environ["PORT"]`) + `.env` (`PORT=8080`):
+   - Neither is exclusively claimed by a narrow launcher → both sit in the **implicit root scope** (`root:app_runtime`) → `PORT` aligns cleanly with zero config!
 
-The core answers one question and nothing else:
+## §3a Deliberately Accepted Trade-Offs
 
-> **For every environment variable discovered in this repository, is it provably aligned within its boundary, and if not, what exact facts, blind spots, and human decisions are known about it?**
+- **No multi-contract DI framework**: Direct `env_var` types until a genuine 2nd contract kind exists (Rule of Three).
+- **No arbitrary bash/Makefile parser**: `run:` command recognition is intentionally bounded to direct leading commands; dynamic shell invocations fail closed as `dynamic_launch_target`.
+- **No cross-repo or external-orchestrator graph**: Env vars injected purely by external Kubernetes/Terraform/cloud dashboards remain explicit via `zhiyienv decide --status external` (or `zhiyienv.toml` overrides).
 
-1. **Total verdicts (closed set):** every `(boundary, var)` gets exactly one verdict from: `aligned` · `missing_declaration` · `unused_declaration` · `default_conflict` · `boundary_mismatch` · `undecided`.
-2. **Clean is proven, never defaulted:** `aligned` only when both read and declaration exist in the same boundary, no literal default conflicts, and no unresolved blind spot (dynamic reader, partial parse, or unsupported file type affecting that scope) undermines the conclusion. Anything unrecognized is `undecided`.
-3. **Evidence on every non-aligned verdict:** `file:line`, verbatim snippet, boundary, content fingerprint (`norm_fingerprint`), and the deciding `rule_id`.
-4. **Unseen & unreadable are first-class blind spots (`Coverage`):** files scanned, files excluded (with rule), files **unsupported** (potential code/config/infra files with no reader, e.g. `.sh`, K8s manifests, `.go`, Terraform), files with **partial_parse** (syntax outside a reader's supported subset, e.g. YAML anchors), and files unreadable. The core never treats unseen files as non-existent; unresolved blind spots downgrade affected conclusions to `undecided`.
-5. **Human decisions are recorded separately from facts (`Decision`):** the core defines a decision ledger (`finding_id`, `fingerprint`, `status`: `accepted` | `external` | `ignored_optional` | `assigned_boundary`, `reason`). A matching active decision silences CI failure for that finding **without altering the underlying fact**. If the underlying code or config changes (fingerprint mismatch), the decision automatically becomes `stale` and the finding resurfaces.
-6. **Rule provenance & determinism:** outputs and baselines record which modules and rule-set versions produced them. `zhiyienv`'s own outputs (`.zhiyienv.json`, `zhiyienv.decisions.json`) are never scan inputs.
+## §4 Units (12 Pure Cores + 3 Thin Layer 3 Modules + `SKILL.md`)
 
-### Swappable Modules Around the Core (enabled by rule set)
+All 12 pure cores obey strict `Zhiyi` KP1 → KP4 (`CC <= 6`, `nesting <= 3`, `lines <= 25`, `<= 350` lines/file, zero I/O, Python 3.11+ stdlib only); all 3 Layer 3 modules stay `<= 40` lines/fn, `<= 300` lines/file, zero business logic. Strict DAG (every unit depends only on lower-numbered units):
 
-| Module | Decides | Rule sets (examples) | May NOT |
-|---|---|---|---|
-| **Scope** (`store`) | which files are scanned, excluded, or flagged as `unsupported` | default excludes, unsupported infra/code globs (`.sh`, `k8s/**`, `*.tf`, `*.go`) | drop files silently: every skipped or unsupported file appears in `Coverage` |
-| **Readers** (`reader_python`, `reader_js_ts`, `reader_rust`, `reader_config`) | how a file becomes `Fact`s and `Undecided`s (`dynamic`, `partial_parse`) | Python AST + `BaseSettings`, JS/TS, Rust, `.env*`, `Dockerfile*`, `compose*.yml`, GitHub Actions | assign verdicts or suppress blind spots |
-| **Classifiers** (`rules_default`) | boundary names, OS/toolchain built-ins (`UV_`, `PIP_`), frontend prefixes (`VITE_`), known infra images (`postgres`), test service names, override filenames (`*.override.yml`) | `default-v1` + user overrides in `zhiyienv.toml` | hardcode project-specific rules inside `model` or `core_reconcile` |
-| **Baseline Diff** (in `core_reconcile`) | added / removed / changed env vars since last `scan` | optional for repos without `.env.example` | override current-state `undecided` blind spots |
+### Layer 0 — Primitives & Rules (2 cores)
+1. **`schema_core`** (`zhiyienv/core/schema_core.py` | deps: none): Single-owner `U3` constants, `normalize_snippet`, `compute_fact_id`, `compute_expr_hash`, `compute_decision_fp`, builders for `consumer`, `provider`, `launch_edge`, `blind_spot`, `decision`, `verdict`.
+2. **`rules_core`** (`zhiyienv/core/rules_core.py` | deps: `schema_core`): `zhiyienv.toml` validator (including `[zhiyienv]` compatibility & `mode`), `DEFAULT_EXCLUDE_DIRS`, `UNSUPPORTED_EXT_RULES`, legacy root file check, OS built-in & frontend-build key classification, known infra images, allowed decision statuses (`accepted`, `external`, `ignored_optional`, `assigned_boundary`).
 
-### Layering & Dependency DAG
-- **Core Contract (`model`, zero I/O, deps: none):** `Fact`, `Undecided`, `Verdict`, `Decision`, `Coverage`, `Provenance` constructors/validators, `is_valid_env_name`, `norm_fingerprint`, quote-aware `.env` / `${VAR}` helpers. `boundary` is an open non-empty `str` (no hardcoded boundary enum or built-in lists).
-- **Core Engine (`core_reconcile`, zero I/O, deps: `model` only):** boundary-scoped MECE verdict assignment, blind-spot degradation (`shadowed_by_undecided`, `unsupported_scope_blind_spot`), human decision overlay with fingerprint staleness check, and baseline inventory diff.
-- **Swappable Default Rule Set (`rules_default`, zero I/O, deps: `model`):** versioned `default-v1` boundary taxonomy, built-in/toolchain/frontend classifiers, infra image table, test service / dev-override rules, and unsupported-file detectors.
-- **Moveable Readers (`reader_python`, `reader_js_ts`, `reader_rust`, `reader_config`, zero I/O, deps: `model`, `rules_default`):** pure parsers emitting `Fact` + `Undecided`.
-- **Thin I/O Shell (`store`, `cli`):** repo walker + `Coverage` tracker, `zhiyienv.toml` / `zhiyienv.decisions.json` / `.zhiyienv.json` persistence, and `check` / `inventory` / `scan` / `decide` / `clear` CLI commands with concise human text, structured AI JSON, and decision-aware CI exit codes (`0` = proven clean or all non-aligned findings have active human decisions; `1` = unresolved findings; `2` = runtime/config error).
+### Layer 1 — Static Readers (7 cores, all emit `{consumers, providers, launch_edges, blind_spots}`)
+3. **`python_reader_core`** (`zhiyienv/readers/python_reader_core.py` | deps: `schema_core`): AST extraction, alias fixpoint, literal-key write/delete recognition, `subprocess` → `launch_edges` + `providers`, residual taint pass.
+4. **`js_ts_reader_core`** (`zhiyienv/readers/js_ts_reader_core.py` | deps: `schema_core`): `process.env` / `import.meta.env`, `spawn` → `launch_edges` + `providers`, residual taint pass.
+5. **`rust_reader_core`** (`zhiyienv/readers/rust_reader_core.py` | deps: `schema_core`): `env::var` / `option_env!` / `env!`, `build.rs` scope (`cargo_build`), `Command::new` + `.env(...)` → `launch_edges` + `providers`, residual taint pass.
+6. **`dotenv_reader_core`** (`zhiyienv/readers/dotenv_reader_core.py` | deps: `schema_core`): `.env*` parser, `${VAR}` substitution detection, dev-override classification.
+7. **`yaml_subset_core`** (`zhiyienv/readers/yaml_subset_core.py` | deps: `schema_core`): Fail-closed YAML subset parser supporting flat scalar flow sequences (`[main]`) and block scalars (`run: |`).
+8. **`compose_dockerfile_reader_core`** (`zhiyienv/readers/compose_dockerfile_reader_core.py` | deps: `schema_core`, `yaml_subset_core`): `Dockerfile` (`ENV`/`ARG` + `CMD`/`ENTRYPOINT` → `launch_edges`) and `docker-compose.yml` (`environment`/`env_file` + `command`/`entrypoint` → `launch_edges`).
+9. **`gha_reader_core`** (`zhiyienv/readers/gha_reader_core.py` | deps: `schema_core`, `yaml_subset_core`): GitHub Actions `workflow`/`job`/`step` `env:` + `${{ secrets.* / vars.* }}` + bounded `run:` / `uses:` → `launch_edges`.
 
-### Seam Dry-Run (`full-stack-fastapi-template` slice + unseen `.sh` + human decision)
-- **Input files:**
-  - `backend/app/core/config.py`: `class Settings(BaseSettings): DATABASE_URL: str; SECRET_KEY: str = "changeme"`
-  - `frontend/src/client.ts`: `const base = import.meta.env.VITE_API_URL`
-  - `compose.yml`: `backend` (`build: ./backend`, `DATABASE_URL`) + `db` (`image: postgres:16`, `${POSTGRES_PASSWORD}`)
-  - `.env`: `DATABASE_URL=...`, `VITE_API_URL=...`, `POSTGRES_PASSWORD=...`, `LEGACY_FLAG=1`
-  - `scripts/prestart.sh`: unsupported shell script (no shell reader in v1)
-  - `zhiyienv.decisions.json`: human recorded `ignored_optional` for `SECRET_KEY` with matching fingerprint.
-- **Handoff:**
-  1. `store.walk_repo` → files to readers + `Coverage(scanned=4, unsupported=[{"path": "scripts/prestart.sh", "rule": "unsupported_shell"}], excluded=..., unreadable=[])`.
-  2. `reader_python` (using `rules_default`) → `Fact(DATABASE_URL, "app_runtime", "read", required=True)`, `Fact(SECRET_KEY, "app_runtime", "read", required=False, default="changeme")`.
-  3. `reader_js_ts` → `Fact(VITE_API_URL, "frontend_build", "read", required=None)`.
-  4. `reader_config` → `Fact(DATABASE_URL, "app_runtime", "declare")`, `Fact(LEGACY_FLAG, "app_runtime", "declare")`, `Fact(VITE_API_URL, "frontend_build", "declare")`, `Fact(POSTGRES_PASSWORD, "third_party_service", "declare")` (attributed to `third_party_service` because consumed by `db`).
-  5. `core_reconcile.reconcile` →
-     - `frontend_build`: `VITE_API_URL` → `aligned`
-     - `app_runtime`: `DATABASE_URL` → `aligned`; `SECRET_KEY` → `missing_declaration (optional)` with `decision: ignored_optional (active)` (does not fail CI); `LEGACY_FLAG` → `undecided` (downgraded from `unused_declaration` because `scripts/prestart.sh` is an unresolved `unsupported` blind spot in the repo!).
-  6. `cli` → prints exact finding + blind spot (`scripts/prestart.sh`) + active decision count; exit code `1` until `LEGACY_FLAG` is removed or `scripts/prestart.sh` is decided/excluded.
+### Layer 2 — Execution Graph, Ledger, Reconciliation & Report (3 cores)
+10. **`execution_graph_core`** (`zhiyienv/core/execution_graph_core.py` | deps: `schema_core`, `rules_core`): Builds directed scope/launch graph from `launch_edges`, applies `inherits_env` transitivity + implicit root entrypoint fallback, resolves `provider_reaches_consumer(provider, consumer)` and `scope_launches_external(scope_id)`.
+11. **`ledger_reconcile_core`** (`zhiyienv/core/ledger_reconcile_core.py` | deps: `schema_core`, `rules_core`, `execution_graph_core`): Closed 5-bucket coverage conservation check, `decision_fp` ledger verification + stale/orphan detection, optional `--trace` 8-field filtering & `runtime_evidence[]` attachment (never auto-clearing blind spots), graph-based consumer/provider matching, `service`/`cli` mode rules, blind-spot-safe `unused_declaration` downgrade.
+12. **`report_core`** (`zhiyienv/core/report_core.py` | deps: `schema_core`): **Sole** `Zhiyi`-compatible `FactEnvelope` JSON renderer (for exits `0 / 1 / 2 / 3`) + single-truth compact human text renderer (`Coverage:` counts only).
 
-## 4. Units
-1. model (lang: python | deps: none): Pure fixed-core data contracts (Fact, Undecided, Verdict, Decision, Coverage, Provenance), env-name validation, norm_fingerprint, and quote-aware .env and ${VAR} helpers (zero I/O, no hardcoded project rules)
-2. rules_default (lang: python | deps: model): Swappable default-v1 classification rule set (7 default boundaries, OS/toolchain/frontend classifiers, known infra images, test service and dev-override rules, unsupported-file patterns) (zero I/O)
-3. reader_python (lang: python | deps: model, rules_default): Pure Python AST reader for os.getenv/os.environ Load vs Store, Pydantic BaseSettings fields and env_prefix, and dynamic/syntax Undecided detection (zero I/O)
-4. reader_js_ts (lang: python | deps: model, rules_default): Pure JS/TS reader for process.env, import.meta.env, destructuring, write detection, honest required/optional/unknown classification, and dynamic Undecided detection (zero I/O)
-5. reader_rust (lang: python | deps: model, rules_default): Pure Rust reader for env::var, env::var_os, option_env!, env!, and dynamic Undecided detection (zero I/O)
-6. reader_config (lang: python | deps: model, rules_default): Pure config reader for .env* (active and commented), Dockerfile* (ARG vs ENV), compose*.yml (per-service boundary and YAML partial_parse), and GitHub Actions workflows (zero I/O)
-7. core_reconcile (lang: python | deps: model): Pure fixed-core reconciliation engine enforcing MECE verdicts, proven-clean rule, blind-spot degradation, human Decision overlay with fingerprint staleness, and baseline inventory diff (zero I/O)
-8. store (lang: python | deps: model, rules_default): Repository walker with explicit Coverage (scanned, excluded, unsupported, unreadable), zhiyienv.toml config loader, zhiyienv.decisions.json ledger, and .zhiyienv.json baseline store
-9. cli (lang: python | deps: model, rules_default, reader_python, reader_js_ts, reader_rust, reader_config, core_reconcile, store): Thin CLI shell implementing zhiyienv check, inventory, scan, decide, and clear with human text, AI JSON, and decision-aware exit codes
+### Layer 3 — Thin I/O Shell (3 modules, `<= 40` lines/fn, `<= 300` lines/file)
+13. **`walk_adapter`** (`zhiyienv/adapters/walk_adapter.py`): Read-only filesystem walk, 1-entry directory pruning, legacy root file detection, 2 MiB / symlink / binary guards.
+14. **`decide_store_adapter`** (`zhiyienv/adapters/decide_store_adapter.py`): Reads `zhiyienv.toml` and optional `--trace` JSON; read-only `.zhiyienv/decisions.json` load; interactive TTY guard + atomic writer for `decide` / `--revoke`.
+15. **`cli`** (`zhiyienv/cli.py`): Thin CLI entrypoint exposing `check`, `inventory`, `decide`, `--version` (zero disk writes on `check`/`inventory`).
+
+### Layer 4 — AI Operating Contract
+16. **`SKILL.md`** (`<= 30` lines): Concise AI contract for read-only `check --json`, optional `--trace`, and human-only `decide`.
+
+### Mandatory 10-Case Golden Test Matrix (KP4 & `acceptance.json`)
+1. **GHA `env:` + `run: gh ...`** → `launch_edge(external_binary:gh)` → 0 false `unused_declaration`.
+2. **GHA `env: { DB_URL }` + `run: pytest`** → `launch_edge(repo_target)` reaches Python consumer → aligned.
+3. **Compose `command: python worker.py` + `environment: { REDIS_URL }`** → satisfies `worker.py` ONLY, does NOT satisfy `api.py`.
+4. **Python `subprocess.run(["python3", "-m", "pkg"], env=dict(os.environ, K="1"))`** → unified `launch_edge` satisfies `pkg` ONLY; indirect `env=my_env` emits `indirect_spawn_env`.
+5. **Rust `build.rs` vs `src/main.rs`** → `cargo_build` scope isolated from `app_runtime`.
+6. **Standalone `app.py` + `.env` (no CI/Compose)** → implicit root scope aligns with zero config.
+7. **Real `Zhiyi` repo oracle**: `_config_mgr.py` lines 193–194 caught, `.git/` = 1 entry, `ci.yml` / `publish.yml` = 0 false blind spots, `zhiyienv_bridge.run_zhiyienv` = 0 `schema_incompatible`.
+8. **100% Read-Only `check`**: running `zhiyienv check .` creates **0 files/dirs** in target repo.
+9. **Stateless `--trace`**: attaches `runtime_evidence[]` to matching static blind spot without auto-clearing; leaves 0 files in `.zhiyienv/`.
+10. **Modes & Fail-Closed Errors**: `service` blocks optional reads with defaults, `cli` allows them; legacy root files / non-TTY `decide` → `exit 2` valid `FactEnvelope`; tampered `decision_fp` → `exit 3` valid `FactEnvelope`.

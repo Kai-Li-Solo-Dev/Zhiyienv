@@ -1,0 +1,330 @@
+{
+  "unit": "schema_core",
+  "cases": [
+    {
+      "id": "TC-SCH-02-01",
+      "spec_id": "SPEC-SCH-02",
+      "function": "normalize_snippet",
+      "kwargs": {
+        "text": "  os.environ.get( 'API_KEY',\n\t 'default' )  "
+      },
+      "expected": "os.environ.get( 'API_KEY', 'default' )"
+    },
+    {
+      "id": "TC-SCH-02-02",
+      "spec_id": "SPEC-SCH-02",
+      "function": "compute_fact_id",
+      "kwargs": {
+        "fact_type": "consumer",
+        "file_path": "app/config.py",
+        "enclosing_qualname": "Settings.load",
+        "kind": "env_var",
+        "key": "API_KEY",
+        "ordinal": 0
+      },
+      "expected": "dcbe4612a362"
+    },
+    {
+      "id": "TC-SCH-02-03",
+      "spec_id": "SPEC-SCH-02",
+      "function": "compute_fact_id",
+      "kwargs": {
+        "fact_type": "consumer",
+        "file_path": "app/config.py",
+        "enclosing_qualname": "Settings.load",
+        "kind": "env_var",
+        "key": "API_KEY",
+        "ordinal": 2
+      },
+      "expected": "6ffeee0f0e30"
+    },
+    {
+      "id": "TC-SCH-02-04",
+      "spec_id": "SPEC-SCH-02",
+      "function": "compute_fact_id",
+      "kwargs": {
+        "fact_type": "consumer",
+        "file_path": "app/config.py",
+        "enclosing_qualname": "Settings.load",
+        "kind": "env_var",
+        "key": "API_KEY",
+        "ordinal": -1
+      },
+      "raises": "ValueError"
+    },
+    {
+      "id": "TC-SCH-02-05",
+      "spec_id": "SPEC-SCH-02",
+      "function": "compute_expr_hash",
+      "kwargs": {
+        "norm_snippet": "os.getenv('API_KEY')"
+      },
+      "expected": "25e4ebd3ff0c"
+    },
+    {
+      "id": "TC-SCH-02-06",
+      "spec_id": "SPEC-SCH-02",
+      "function": "compute_decision_fp",
+      "kwargs": {
+        "fact_id": "dcbe4612a362",
+        "expr_hash": "25e4ebd3ff0c",
+        "status": "accepted",
+        "reason": "Verified in production manifest",
+        "approver": "alice@example.com",
+        "created_at": "2026-12-17T12:00:00Z"
+      },
+      "expected": "2ed2f47fd89b773d"
+    },
+    {
+      "id": "TC-SCH-03-01",
+      "spec_id": "SPEC-SCH-03",
+      "function": "make_consumer",
+      "kwargs": {
+        "key": "API_KEY",
+        "scope_id": "svc:api",
+        "kind": "env_var",
+        "file_path": "app/config.py",
+        "enclosing_qualname": "Settings.load",
+        "line": 42,
+        "norm_snippet": "os.getenv('API_KEY')",
+        "had_default": true,
+        "default": "dev-key",
+        "origin": "static",
+        "ordinal": 0,
+        "metadata": {
+          "source": "ast"
+        }
+      },
+      "expected": {
+        "fact_type": "consumer",
+        "fact_id": "dcbe4612a362",
+        "expr_hash": "25e4ebd3ff0c",
+        "key": "API_KEY",
+        "scope_id": "svc:api",
+        "kind": "env_var",
+        "file_path": "app/config.py",
+        "enclosing_qualname": "Settings.load",
+        "line": 42,
+        "norm_snippet": "os.getenv('API_KEY')",
+        "had_default": true,
+        "default": "dev-key",
+        "origin": "static",
+        "ordinal": 0,
+        "metadata": {
+          "source": "ast"
+        }
+      }
+    },
+    {
+      "id": "TC-SCH-03-02",
+      "spec_id": "SPEC-SCH-03",
+      "function": "make_provider",
+      "kwargs": {
+        "key": "API_KEY",
+        "scope_id": "env:prod",
+        "kind": "dotenv",
+        "file_path": ".env.prod",
+        "enclosing_qualname": "<module>",
+        "line": 1,
+        "norm_snippet": "API_KEY=prod-secret",
+        "default": "prod-secret",
+        "origin": "static",
+        "ordinal": 0,
+        "metadata": null
+      },
+      "expected": {
+        "fact_type": "provider",
+        "fact_id": "8ca2b7b0838b",
+        "expr_hash": "3ab6aa545d94",
+        "key": "API_KEY",
+        "scope_id": "env:prod",
+        "kind": "dotenv",
+        "file_path": ".env.prod",
+        "enclosing_qualname": "<module>",
+        "line": 1,
+        "norm_snippet": "API_KEY=prod-secret",
+        "default": "prod-secret",
+        "origin": "static",
+        "ordinal": 0,
+        "metadata": {}
+      }
+    },
+    {
+      "id": "TC-SCH-03-03",
+      "spec_id": "SPEC-SCH-03",
+      "function": "make_launch_edge",
+      "kwargs": {
+        "source_scope": "svc:api",
+        "target_kind": "repo_target",
+        "target_ref": "scripts/worker.py",
+        "file_path": "app/launcher.py",
+        "enclosing_qualname": "start_worker",
+        "line": 18,
+        "norm_snippet": "subprocess.run(['python', 'scripts/worker.py'])",
+        "inherits_env": true,
+        "ordinal": 0
+      },
+      "expected": {
+        "fact_type": "launch_edge",
+        "fact_id": "bb0d132b9cdf",
+        "expr_hash": "2f230dab0ba4",
+        "source_scope": "svc:api",
+        "target_kind": "repo_target",
+        "target_ref": "scripts/worker.py",
+        "file_path": "app/launcher.py",
+        "enclosing_qualname": "start_worker",
+        "line": 18,
+        "norm_snippet": "subprocess.run(['python', 'scripts/worker.py'])",
+        "inherits_env": true,
+        "ordinal": 0
+      }
+    },
+    {
+      "id": "TC-SCH-03-04",
+      "spec_id": "SPEC-SCH-03",
+      "function": "make_launch_edge",
+      "kwargs": {
+        "source_scope": "svc:api",
+        "target_kind": "invalid_kind",
+        "target_ref": "scripts/worker.py",
+        "file_path": "app/launcher.py",
+        "enclosing_qualname": "start_worker",
+        "line": 18,
+        "norm_snippet": "subprocess.run(['python', 'scripts/worker.py'])",
+        "inherits_env": true,
+        "ordinal": 0
+      },
+      "raises": "ValueError"
+    },
+    {
+      "id": "TC-SCH-03-05",
+      "spec_id": "SPEC-SCH-03",
+      "function": "make_blind_spot",
+      "kwargs": {
+        "rule_id": "BS-DYN-01",
+        "scope_id": "svc:api",
+        "file_path": "app/dynamic.py",
+        "enclosing_qualname": "read_dynamic",
+        "line": 99,
+        "norm_snippet": "os.environ[var_name]",
+        "detail": "Dynamic env key lookup cannot be statically resolved",
+        "ordinal": 0,
+        "runtime_evidence": [
+          {
+            "observed_key": "API_KEY"
+          }
+        ]
+      },
+      "expected": {
+        "fact_type": "blind_spot",
+        "fact_id": "348e120210d5",
+        "expr_hash": "56825bc3ba65",
+        "rule_id": "BS-DYN-01",
+        "scope_id": "svc:api",
+        "file_path": "app/dynamic.py",
+        "enclosing_qualname": "read_dynamic",
+        "line": 99,
+        "norm_snippet": "os.environ[var_name]",
+        "detail": "Dynamic env key lookup cannot be statically resolved",
+        "ordinal": 0,
+        "runtime_evidence": [
+          {
+            "observed_key": "API_KEY"
+          }
+        ]
+      }
+    },
+    {
+      "id": "TC-SCH-03-06",
+      "spec_id": "SPEC-SCH-03",
+      "function": "make_decision",
+      "kwargs": {
+        "fact_id": "dcbe4612a362",
+        "expr_hash": "25e4ebd3ff0c",
+        "status": "accepted",
+        "reason": "Verified in production manifest",
+        "approver": "alice@example.com",
+        "created_at": "2026-12-17T12:00:00Z"
+      },
+      "expected": {
+        "fact_id": "dcbe4612a362",
+        "expr_hash": "25e4ebd3ff0c",
+        "status": "accepted",
+        "reason": "Verified in production manifest",
+        "approver": "alice@example.com",
+        "created_at": "2026-12-17T12:00:00Z",
+        "decision_fp": "2ed2f47fd89b773d"
+      }
+    },
+    {
+      "id": "TC-SCH-03-07",
+      "spec_id": "SPEC-SCH-03",
+      "function": "make_decision",
+      "kwargs": {
+        "fact_id": "dcbe4612a362",
+        "expr_hash": "25e4ebd3ff0c",
+        "status": "   ",
+        "reason": "Verified in production manifest",
+        "approver": "alice@example.com",
+        "created_at": "2026-12-17T12:00:00Z"
+      },
+      "raises": "ValueError"
+    },
+    {
+      "id": "TC-SCH-03-08",
+      "spec_id": "SPEC-SCH-03",
+      "function": "make_verdict",
+      "kwargs": {
+        "fact_id": "dcbe4612a362",
+        "key": "API_KEY",
+        "scope_id": "svc:api",
+        "verdict_kind": "missing_provider",
+        "blocking": true,
+        "rule_id": "RULE-MISSING-01",
+        "summary": "No provider found for API_KEY in svc:api",
+        "evidence": [
+          "app/config.py:42"
+        ],
+        "confirmed_by": "static_analyzer",
+        "envelope_status": "confirmed",
+        "decision": null
+      },
+      "expected": {
+        "fact_id": "dcbe4612a362",
+        "key": "API_KEY",
+        "scope_id": "svc:api",
+        "verdict_kind": "missing_provider",
+        "blocking": true,
+        "rule_id": "RULE-MISSING-01",
+        "summary": "No provider found for API_KEY in svc:api",
+        "evidence": [
+          "app/config.py:42"
+        ],
+        "confirmed_by": "static_analyzer",
+        "envelope_status": "confirmed",
+        "decision": null
+      }
+    },
+    {
+      "id": "TC-SCH-03-09",
+      "spec_id": "SPEC-SCH-03",
+      "function": "make_verdict",
+      "kwargs": {
+        "fact_id": "dcbe4612a362",
+        "key": "API_KEY",
+        "scope_id": "svc:api",
+        "verdict_kind": "missing_provider",
+        "blocking": true,
+        "rule_id": "RULE-MISSING-01",
+        "summary": "No provider found for API_KEY in svc:api",
+        "evidence": [
+          "app/config.py:42"
+        ],
+        "confirmed_by": "static_analyzer",
+        "envelope_status": "accepted",
+        "decision": null
+      },
+      "raises": "ValueError"
+    }
+  ]
+}

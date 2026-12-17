@@ -1,0 +1,184 @@
+[
+  {
+    "name": "_validate_trace_types",
+    "visibility": "helper",
+    "cc": 6,
+    "nesting": 2,
+    "lines": 8
+  },
+  {
+    "name": "_validate_trace_record",
+    "visibility": "helper",
+    "cc": 4,
+    "nesting": 1,
+    "lines": 9
+  },
+  {
+    "name": "_build_runtime_consumer",
+    "visibility": "helper",
+    "cc": 3,
+    "nesting": 0,
+    "lines": 11
+  },
+  {
+    "name": "parse_trace_bundle",
+    "visibility": "public",
+    "cc": 6,
+    "nesting": 2,
+    "lines": 16
+  },
+  {
+    "name": "_to_runtime_evidence",
+    "visibility": "helper",
+    "cc": 1,
+    "nesting": 0,
+    "lines": 8
+  },
+  {
+    "name": "attach_runtime_evidence",
+    "visibility": "public",
+    "cc": 5,
+    "nesting": 1,
+    "lines": 13
+  },
+  {
+    "name": "_validate_single_decision",
+    "visibility": "helper",
+    "cc": 5,
+    "nesting": 1,
+    "lines": 14
+  },
+  {
+    "name": "validate_decision_records",
+    "visibility": "public",
+    "cc": 4,
+    "nesting": 2,
+    "lines": 12
+  },
+  {
+    "name": "_is_exempt_key",
+    "visibility": "helper",
+    "cc": 2,
+    "nesting": 0,
+    "lines": 2
+  },
+  {
+    "name": "_is_test_file",
+    "visibility": "helper",
+    "cc": 5,
+    "nesting": 1,
+    "lines": 6
+  },
+  {
+    "name": "_overlay_decision",
+    "visibility": "helper",
+    "cc": 3,
+    "nesting": 1,
+    "lines": 10
+  },
+  {
+    "name": "_find_default_conflict",
+    "visibility": "helper",
+    "cc": 6,
+    "nesting": 2,
+    "lines": 8
+  },
+  {
+    "name": "_is_missing_blocking",
+    "visibility": "helper",
+    "cc": 6,
+    "nesting": 1,
+    "lines": 10
+  },
+  {
+    "name": "_missing_verdict",
+    "visibility": "helper",
+    "cc": 6,
+    "nesting": 0,
+    "lines": 12
+  },
+  {
+    "name": "_conflict_verdict",
+    "visibility": "helper",
+    "cc": 3,
+    "nesting": 0,
+    "lines": 10
+  },
+  {
+    "name": "_matching_providers",
+    "visibility": "helper",
+    "cc": 4,
+    "nesting": 0,
+    "lines": 3
+  },
+  {
+    "name": "_eval_consumer",
+    "visibility": "helper",
+    "cc": 4,
+    "nesting": 1,
+    "lines": 8
+  },
+  {
+    "name": "_unused_verdict",
+    "visibility": "helper",
+    "cc": 6,
+    "nesting": 0,
+    "lines": 12
+  },
+  {
+    "name": "_eval_provider",
+    "visibility": "helper",
+    "cc": 6,
+    "nesting": 1,
+    "lines": 9
+  },
+  {
+    "name": "_eval_blind_spot",
+    "visibility": "helper",
+    "cc": 3,
+    "nesting": 0,
+    "lines": 10
+  },
+  {
+    "name": "_collect_orphan_decisions",
+    "visibility": "helper",
+    "cc": 3,
+    "nesting": 2,
+    "lines": 5
+  },
+  {
+    "name": "_stale_verdict",
+    "visibility": "helper",
+    "cc": 1,
+    "nesting": 0,
+    "lines": 8
+  },
+  {
+    "name": "_merge_consumers",
+    "visibility": "helper",
+    "cc": 5,
+    "nesting": 2,
+    "lines": 11
+  },
+  {
+    "name": "_collect_verdicts",
+    "visibility": "helper",
+    "cc": 6,
+    "nesting": 2,
+    "lines": 15
+  },
+  {
+    "name": "_finalize_result",
+    "visibility": "helper",
+    "cc": 4,
+    "nesting": 1,
+    "lines": 8
+  },
+  {
+    "name": "reconcile_env_graph",
+    "visibility": "public",
+    "cc": 4,
+    "nesting": 1,
+    "lines": 12
+  }
+]

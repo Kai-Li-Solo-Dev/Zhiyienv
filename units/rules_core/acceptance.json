@@ -1,0 +1,17 @@
+{
+  "unit": "rules_core",
+  "cases": [
+    {
+      "id": "ACC-SPEC-RUL-01",
+      "spec_id": "SPEC-RUL-01",
+      "kind": "paper",
+      "description": "Verify SPEC-RUL-01"
+    },
+    {
+      "id": "ACC-SPEC-RUL-02",
+      "spec_id": "SPEC-RUL-02",
+      "kind": "paper",
+      "description": "Verify SPEC-RUL-02"
+    }
+  ]
+}

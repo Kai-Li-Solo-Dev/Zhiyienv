@@ -1,0 +1,13 @@
+{
+  "unit": "yaml_subset_core",
+  "shipped_path": "zhiyienv/readers/yaml_subset_core.py",
+  "shipped_sha256": "c0b3f18abb5d4ad0d63922fb239ac4e46770319675c94274cec0e2c5c6147ed0",
+  "spec_sha256": "24bd56e15b701bf1f086573625b9ffd94b16c3f071b1c63da7855c9e0c59db3a",
+  "design_sha256": "7326b152fb849b23b8ee6a69fbe3b9018dbd81afed001795f7e87adcae293909",
+  "cases_sha256": "2d0fc571cea5a41388413161769ddea0a2d0660e882217075c79f73ea291d2bc",
+  "tests_passed": 4,
+  "tests_total": 4,
+  "max_cc": 6,
+  "max_nesting": 3,
+  "max_non_empty_lines": 22
+}

@@ -1,0 +1,143 @@
+{
+  "unit": "yaml_subset_core",
+  "cases": [
+    {
+      "id": "YML-01",
+      "spec_id": "SPEC-YML-01",
+      "function": "parse_yaml_subset",
+      "kwargs": {
+        "content": "name: CI\non:\n  push:\n    branches: [main]\njobs:\n  test:\n    env:\n      GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}\n    steps:\n      - run: |\n          pytest -q\n",
+        "file_path": ".github/workflows/ci.yml",
+        "scope_id": "gha:ci.yml"
+      },
+      "expected": {
+        "data": {
+          "name": "CI",
+          "on": {
+            "push": {
+              "branches": [
+                "main"
+              ]
+            }
+          },
+          "jobs": {
+            "test": {
+              "env": {
+                "GH_TOKEN": "${{ secrets.GITHUB_TOKEN }}"
+              },
+              "steps": [
+                {
+                  "run": "pytest -q\n"
+                }
+              ]
+            }
+          }
+        },
+        "line_map": {
+          "name": 1,
+          "on": 2,
+          "on.push": 3,
+          "on.push.branches": 4,
+          "jobs": 5,
+          "jobs.test": 6,
+          "jobs.test.env": 7,
+          "jobs.test.env.GH_TOKEN": 8,
+          "jobs.test.steps": 9,
+          "jobs.test.steps[0]": 10,
+          "jobs.test.steps[0].run": 10
+        },
+        "blind_spots": []
+      }
+    },
+    {
+      "id": "YML-02",
+      "spec_id": "SPEC-YML-01",
+      "function": "parse_yaml_subset",
+      "kwargs": {
+        "content": "base: &base\n  a: 1\n",
+        "file_path": "bad.yml",
+        "scope_id": "yaml"
+      },
+      "expected": {
+        "data": {},
+        "line_map": {},
+        "blind_spots": [
+          {
+            "fact_type": "blind_spot",
+            "fact_id": "b984c8a6d0b7",
+            "expr_hash": "bfe4c1557d7a",
+            "rule_id": "yaml_unsupported_construct",
+            "scope_id": "yaml",
+            "file_path": "bad.yml",
+            "enclosing_qualname": "yaml",
+            "line": 1,
+            "norm_snippet": "base: &base",
+            "detail": "yaml_anchor",
+            "ordinal": 0,
+            "runtime_evidence": []
+          }
+        ]
+      }
+    },
+    {
+      "id": "YML-03",
+      "spec_id": "SPEC-YML-01",
+      "function": "parse_yaml_subset",
+      "kwargs": {
+        "content": "env: { FOO: bar }\n",
+        "file_path": "bad.yml",
+        "scope_id": "yaml"
+      },
+      "expected": {
+        "data": {},
+        "line_map": {},
+        "blind_spots": [
+          {
+            "fact_type": "blind_spot",
+            "fact_id": "b984c8a6d0b7",
+            "expr_hash": "aa016698e63b",
+            "rule_id": "yaml_unsupported_construct",
+            "scope_id": "yaml",
+            "file_path": "bad.yml",
+            "enclosing_qualname": "yaml",
+            "line": 1,
+            "norm_snippet": "env: { FOO: bar }",
+            "detail": "flow_mapping",
+            "ordinal": 0,
+            "runtime_evidence": []
+          }
+        ]
+      }
+    },
+    {
+      "id": "YML-04",
+      "spec_id": "SPEC-YML-01",
+      "function": "parse_yaml_subset",
+      "kwargs": {
+        "content": "jobs:\n  build:\n    steps:\n      - run: |\n          export SECRET=1\n",
+        "file_path": ".github/workflows/ci.yml",
+        "scope_id": "gha:ci.yml"
+      },
+      "expected": {
+        "data": {},
+        "line_map": {},
+        "blind_spots": [
+          {
+            "fact_type": "blind_spot",
+            "fact_id": "94af324315e1",
+            "expr_hash": "2b04ab07702b",
+            "rule_id": "yaml_unsupported_construct",
+            "scope_id": "gha:ci.yml",
+            "file_path": ".github/workflows/ci.yml",
+            "enclosing_qualname": "gha:ci.yml",
+            "line": 5,
+            "norm_snippet": "export SECRET=1",
+            "detail": "block_scalar_export",
+            "ordinal": 0,
+            "runtime_evidence": []
+          }
+        ]
+      }
+    }
+  ]
+}

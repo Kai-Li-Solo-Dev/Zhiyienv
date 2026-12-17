@@ -1,0 +1,65 @@
+[
+  {
+    "name": "_classify_dotenv_role",
+    "visibility": "helper",
+    "cc": 4,
+    "nesting": 2,
+    "lines": 15
+  },
+  {
+    "name": "_scan_double_quoted",
+    "visibility": "helper",
+    "cc": 5,
+    "nesting": 3,
+    "lines": 20
+  },
+  {
+    "name": "_scan_single_quoted",
+    "visibility": "helper",
+    "cc": 3,
+    "nesting": 2,
+    "lines": 10
+  },
+  {
+    "name": "_parse_value",
+    "visibility": "helper",
+    "cc": 4,
+    "nesting": 2,
+    "lines": 15
+  },
+  {
+    "name": "_parse_assignment_line",
+    "visibility": "helper",
+    "cc": 4,
+    "nesting": 2,
+    "lines": 15
+  },
+  {
+    "name": "_extract_substitutions",
+    "visibility": "helper",
+    "cc": 5,
+    "nesting": 2,
+    "lines": 18
+  },
+  {
+    "name": "_build_provider",
+    "visibility": "helper",
+    "cc": 2,
+    "nesting": 1,
+    "lines": 18
+  },
+  {
+    "name": "_build_consumers_for_line",
+    "visibility": "helper",
+    "cc": 3,
+    "nesting": 2,
+    "lines": 20
+  },
+  {
+    "name": "extract_dotenv",
+    "visibility": "public",
+    "cc": 4,
+    "nesting": 2,
+    "lines": 22
+  }
+]

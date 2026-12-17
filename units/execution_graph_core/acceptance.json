@@ -1,0 +1,11 @@
+{
+  "unit": "execution_graph_core",
+  "cases": [
+    {
+      "id": "ACC-SPEC-EGC-01",
+      "spec_id": "SPEC-EGC-01",
+      "kind": "paper",
+      "description": "Verify SPEC-EGC-01"
+    }
+  ]
+}

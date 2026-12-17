@@ -1,7 +1,0 @@
-{
-  "unit": "core_reconcile",
-  "file": "core_reconcile.py",
-  "sha256": "2dd34c87cfcc3282c0f69bb0047693b980b7ae5781d6c604fa673c2f9796e9f3",
-  "audit_verdict": "PASS",
-  "built_at": "2026-12-13 02:16:55"
-}

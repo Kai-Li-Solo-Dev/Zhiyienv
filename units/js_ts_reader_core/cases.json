@@ -1,0 +1,132 @@
+{
+  "unit": "js_ts_reader_core",
+  "cases": [
+    {
+      "id": "JST-01",
+      "spec_id": "SPEC-JST-01",
+      "function": "extract_js_ts_env",
+      "kwargs": {
+        "file_path": "src/config.ts",
+        "content": "const port = process.env.PORT ?? \"3000\";\nconst viteUrl = import.meta.env.VITE_API_URL;\n"
+      },
+      "expected": {
+        "consumers": [
+          {
+            "fact_type": "consumer",
+            "fact_id": "36ae93328000",
+            "expr_hash": "22ce9738445d",
+            "key": "PORT",
+            "scope_id": "file:src/config.ts",
+            "kind": "process_env_attr",
+            "file_path": "src/config.ts",
+            "enclosing_qualname": "<module>",
+            "line": 1,
+            "norm_snippet": "const port = process.env.PORT ?? \"3000\";",
+            "had_default": true,
+            "default": "3000",
+            "origin": "static",
+            "ordinal": 0,
+            "metadata": {}
+          },
+          {
+            "fact_type": "consumer",
+            "fact_id": "19d239e0dfc7",
+            "expr_hash": "a0b8fa56b32a",
+            "key": "VITE_API_URL",
+            "scope_id": "file:src/config.ts",
+            "kind": "import_meta_env",
+            "file_path": "src/config.ts",
+            "enclosing_qualname": "<module>",
+            "line": 2,
+            "norm_snippet": "const viteUrl = import.meta.env.VITE_API_URL;",
+            "had_default": false,
+            "default": null,
+            "origin": "static",
+            "ordinal": 0,
+            "metadata": {}
+          }
+        ],
+        "providers": [],
+        "launch_edges": [],
+        "blind_spots": []
+      }
+    },
+    {
+      "id": "JST-02",
+      "spec_id": "SPEC-JST-01",
+      "function": "extract_js_ts_env",
+      "kwargs": {
+        "file_path": "src/runner.ts",
+        "content": "spawn(\"node\", [\"scripts/worker.js\"], { env: { ...process.env, WORKER_MODE: \"fast\" } });\n"
+      },
+      "expected": {
+        "consumers": [],
+        "providers": [
+          {
+            "fact_type": "provider",
+            "fact_id": "663f2a777b73",
+            "expr_hash": "1f995392b232",
+            "key": "WORKER_MODE",
+            "scope_id": "call:src/runner.ts:1",
+            "kind": "spawn_env",
+            "file_path": "src/runner.ts",
+            "enclosing_qualname": "<module>",
+            "line": 1,
+            "norm_snippet": "spawn(\"node\", [\"scripts/worker.js\"], { env: { ...process.env, WORKER_MODE: \"fast\" } });",
+            "default": "fast",
+            "origin": "static",
+            "ordinal": 0,
+            "metadata": {}
+          }
+        ],
+        "launch_edges": [
+          {
+            "fact_type": "launch_edge",
+            "fact_id": "97ebba51298a",
+            "expr_hash": "1f995392b232",
+            "source_scope": "call:src/runner.ts:1",
+            "target_kind": "repo_target",
+            "target_ref": "scripts/worker.js",
+            "file_path": "src/runner.ts",
+            "enclosing_qualname": "<module>",
+            "line": 1,
+            "norm_snippet": "spawn(\"node\", [\"scripts/worker.js\"], { env: { ...process.env, WORKER_MODE: \"fast\" } });",
+            "inherits_env": true,
+            "ordinal": 0
+          }
+        ],
+        "blind_spots": []
+      }
+    },
+    {
+      "id": "JST-03",
+      "spec_id": "SPEC-JST-01",
+      "function": "extract_js_ts_env",
+      "kwargs": {
+        "file_path": "src/taint.js",
+        "content": "// process.env.IGNORED\nconst envAlias = process.env;\n"
+      },
+      "expected": {
+        "consumers": [],
+        "providers": [],
+        "launch_edges": [],
+        "blind_spots": [
+          {
+            "fact_type": "blind_spot",
+            "fact_id": "ccb21fb71916",
+            "expr_hash": "e1c841cdfe51",
+            "rule_id": "residual_env_taint",
+            "scope_id": "file:src/taint.js",
+            "file_path": "src/taint.js",
+            "enclosing_qualname": "<module>",
+            "line": 2,
+            "norm_snippet": "const envAlias = process.env;",
+            "detail": "Unproven env reference",
+            "ordinal": 0,
+            "runtime_evidence": []
+          }
+        ]
+      }
+    }
+  ]
+}

@@ -1,0 +1,16 @@
+{
+  "role": "co_auditor",
+  "unit": "yaml_subset_core",
+  "verdict": "PASS",
+  "findings": [],
+  "unchecked": [],
+  "human_decisions": [],
+  "citations": [
+    {
+      "source": "units/yaml_subset_core/spec.md",
+      "quote": "SPEC-YML-01 (Fail-Closed YAML Subset Parser with Flat Flow Sequences & Block Scalars)"
+    }
+  ],
+  "rule_findings": [],
+  "ai_findings": []
+}

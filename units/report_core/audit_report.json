@@ -1,0 +1,16 @@
+{
+  "role": "co_auditor",
+  "unit": "report_core",
+  "verdict": "PASS",
+  "findings": [],
+  "rule_findings": [],
+  "ai_findings": [],
+  "unchecked": [],
+  "human_decisions": [],
+  "citations": [
+    {
+      "source": "units/report_core/spec.md",
+      "quote": "- **Module Path**: `zhiyienv/core/report_core.py`"
+    }
+  ]
+}

@@ -1,0 +1,114 @@
+[
+  {
+    "name": "extract_python_env",
+    "visibility": "public",
+    "cc": 4,
+    "nesting": 2,
+    "lines": 20
+  },
+  {
+    "name": "_node_snippet",
+    "visibility": "helper",
+    "cc": 2,
+    "nesting": 1,
+    "lines": 6
+  },
+  {
+    "name": "_next_ordinal",
+    "visibility": "helper",
+    "cc": 1,
+    "nesting": 1,
+    "lines": 5
+  },
+  {
+    "name": "_collect_imports",
+    "visibility": "helper",
+    "cc": 6,
+    "nesting": 3,
+    "lines": 22
+  },
+  {
+    "name": "_collect_alias_edges",
+    "visibility": "helper",
+    "cc": 6,
+    "nesting": 3,
+    "lines": 22
+  },
+  {
+    "name": "_expr_env_kind",
+    "visibility": "helper",
+    "cc": 6,
+    "nesting": 2,
+    "lines": 18
+  },
+  {
+    "name": "_propagate_aliases",
+    "visibility": "helper",
+    "cc": 4,
+    "nesting": 3,
+    "lines": 12
+  },
+  {
+    "name": "_is_env_ref",
+    "visibility": "helper",
+    "cc": 5,
+    "nesting": 2,
+    "lines": 12
+  },
+  {
+    "name": "_handle_proven_mutation",
+    "visibility": "helper",
+    "cc": 6,
+    "nesting": 3,
+    "lines": 20
+  },
+  {
+    "name": "_handle_env_call",
+    "visibility": "helper",
+    "cc": 6,
+    "nesting": 3,
+    "lines": 22
+  },
+  {
+    "name": "_handle_subscript_or_in",
+    "visibility": "helper",
+    "cc": 6,
+    "nesting": 3,
+    "lines": 20
+  },
+  {
+    "name": "_handle_pydantic_class",
+    "visibility": "helper",
+    "cc": 6,
+    "nesting": 3,
+    "lines": 22
+  },
+  {
+    "name": "_handle_subprocess_call",
+    "visibility": "helper",
+    "cc": 6,
+    "nesting": 3,
+    "lines": 22
+  },
+  {
+    "name": "_extract_inline_env",
+    "visibility": "helper",
+    "cc": 6,
+    "nesting": 3,
+    "lines": 22
+  },
+  {
+    "name": "_resolve_argv_target",
+    "visibility": "helper",
+    "cc": 6,
+    "nesting": 3,
+    "lines": 22
+  },
+  {
+    "name": "_emit_residual_taint",
+    "visibility": "helper",
+    "cc": 6,
+    "nesting": 3,
+    "lines": 20
+  }
+]

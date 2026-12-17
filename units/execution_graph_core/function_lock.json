@@ -1,0 +1,149 @@
+[
+  {
+    "name": "_norm_path",
+    "visibility": "helper",
+    "cc": 2,
+    "nesting": 1,
+    "lines": 5
+  },
+  {
+    "name": "_is_code_file",
+    "visibility": "helper",
+    "cc": 6,
+    "nesting": 1,
+    "lines": 8
+  },
+  {
+    "name": "_add_fact_scopes",
+    "visibility": "helper",
+    "cc": 4,
+    "nesting": 3,
+    "lines": 13
+  },
+  {
+    "name": "_add_scanned_scopes",
+    "visibility": "helper",
+    "cc": 5,
+    "nesting": 3,
+    "lines": 16
+  },
+  {
+    "name": "_collect_known_scopes",
+    "visibility": "helper",
+    "cc": 2,
+    "nesting": 0,
+    "lines": 12
+  },
+  {
+    "name": "_resolve_module_target",
+    "visibility": "helper",
+    "cc": 6,
+    "nesting": 1,
+    "lines": 9
+  },
+  {
+    "name": "_resolve_prefixed_target",
+    "visibility": "helper",
+    "cc": 3,
+    "nesting": 2,
+    "lines": 6
+  },
+  {
+    "name": "_resolve_glob_or_module",
+    "visibility": "helper",
+    "cc": 5,
+    "nesting": 1,
+    "lines": 4
+  },
+  {
+    "name": "_resolve_repo_target",
+    "visibility": "helper",
+    "cc": 5,
+    "nesting": 1,
+    "lines": 15
+  },
+  {
+    "name": "_build_spawn_edges",
+    "visibility": "helper",
+    "cc": 4,
+    "nesting": 1,
+    "lines": 13
+  },
+  {
+    "name": "_record_repo_edge",
+    "visibility": "helper",
+    "cc": 6,
+    "nesting": 1,
+    "lines": 11
+  },
+  {
+    "name": "_dispatch_edge",
+    "visibility": "helper",
+    "cc": 5,
+    "nesting": 3,
+    "lines": 15
+  },
+  {
+    "name": "_index_edges",
+    "visibility": "helper",
+    "cc": 3,
+    "nesting": 2,
+    "lines": 14
+  },
+  {
+    "name": "_find_root_dotenv_scopes",
+    "visibility": "helper",
+    "cc": 5,
+    "nesting": 2,
+    "lines": 7
+  },
+  {
+    "name": "_apply_implicit_root",
+    "visibility": "helper",
+    "cc": 4,
+    "nesting": 1,
+    "lines": 14
+  },
+  {
+    "name": "_bfs_reachable",
+    "visibility": "helper",
+    "cc": 4,
+    "nesting": 3,
+    "lines": 16
+  },
+  {
+    "name": "_map_provider_reachability",
+    "visibility": "helper",
+    "cc": 5,
+    "nesting": 2,
+    "lines": 18
+  },
+  {
+    "name": "_group_facts_by_scope",
+    "visibility": "helper",
+    "cc": 3,
+    "nesting": 1,
+    "lines": 6
+  },
+  {
+    "name": "build_execution_graph",
+    "visibility": "public",
+    "cc": 1,
+    "nesting": 0,
+    "lines": 23
+  },
+  {
+    "name": "provider_reaches_consumer",
+    "visibility": "public",
+    "cc": 1,
+    "nesting": 0,
+    "lines": 3
+  },
+  {
+    "name": "scope_launches_external",
+    "visibility": "public",
+    "cc": 2,
+    "nesting": 0,
+    "lines": 3
+  }
+]

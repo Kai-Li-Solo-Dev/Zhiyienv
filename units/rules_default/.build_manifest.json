@@ -1,7 +1,0 @@
-{
-  "unit": "rules_default",
-  "file": "rules_default.py",
-  "sha256": "13e8cf04ee3badd33b2f8014263c832f0dff2d29c27d3c934aff4101ef38f8e7",
-  "audit_verdict": "PASS",
-  "built_at": "2026-12-13 00:41:39"
-}

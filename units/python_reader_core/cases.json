@@ -1,0 +1,150 @@
+{
+  "unit": "python_reader_core",
+  "cases": [
+    {
+      "id": "PYR-01",
+      "spec_id": "SPEC-PYR-01",
+      "function": "extract_python_env",
+      "kwargs": {
+        "file_path": "app.py",
+        "content": "import os\nPORT = os.getenv(\"PORT\", \"8080\")\n"
+      },
+      "expected": {
+        "consumers": [
+          {
+            "fact_type": "consumer",
+            "fact_id": "1b013263fd4a",
+            "expr_hash": "7b8c403bbdac",
+            "key": "PORT",
+            "scope_id": "file:app.py",
+            "kind": "os_getenv",
+            "file_path": "app.py",
+            "enclosing_qualname": "<module>",
+            "line": 2,
+            "norm_snippet": "os.getenv(\"PORT\", \"8080\")",
+            "had_default": true,
+            "default": "8080",
+            "origin": "static",
+            "ordinal": 0,
+            "metadata": {}
+          }
+        ],
+        "providers": [],
+        "launch_edges": [],
+        "blind_spots": [],
+        "parse_error": null
+      }
+    },
+    {
+      "id": "PYR-02",
+      "spec_id": "SPEC-PYR-01",
+      "function": "extract_python_env",
+      "kwargs": {
+        "file_path": "setup_env.py",
+        "content": "import os\nos.environ[\"MODE\"] = \"prod\"\nos.environ.setdefault(\"LOG\", \"INFO\")\ndel os.environ[\"OLD\"]\n"
+      },
+      "expected": {
+        "consumers": [],
+        "providers": [],
+        "launch_edges": [],
+        "blind_spots": [],
+        "parse_error": null
+      }
+    },
+    {
+      "id": "PYR-03",
+      "spec_id": "SPEC-PYR-02",
+      "function": "extract_python_env",
+      "kwargs": {
+        "file_path": "runner.py",
+        "content": "import os, subprocess\ndef run_job():\n    subprocess.run([\"python3\", \"-m\", \"jobs.sync\"], env=dict(os.environ, SYNC_KEY=\"1\"))\n"
+      },
+      "expected": {
+        "consumers": [],
+        "providers": [
+          {
+            "fact_type": "provider",
+            "fact_id": "71234453d42b",
+            "expr_hash": "0dfbfaf77fce",
+            "key": "SYNC_KEY",
+            "scope_id": "call:runner.py:3",
+            "kind": "subprocess_env",
+            "file_path": "runner.py",
+            "enclosing_qualname": "run_job",
+            "line": 3,
+            "norm_snippet": "subprocess.run([\"python3\", \"-m\", \"jobs.sync\"], env=dict(os.environ, SYNC_KEY=\"1\"))",
+            "default": "1",
+            "origin": "static",
+            "ordinal": 0,
+            "metadata": {}
+          }
+        ],
+        "launch_edges": [
+          {
+            "fact_type": "launch_edge",
+            "fact_id": "6d386a28fcc1",
+            "expr_hash": "0dfbfaf77fce",
+            "source_scope": "call:runner.py:3",
+            "target_kind": "repo_target",
+            "target_ref": "jobs.sync",
+            "file_path": "runner.py",
+            "enclosing_qualname": "run_job",
+            "line": 3,
+            "norm_snippet": "subprocess.run([\"python3\", \"-m\", \"jobs.sync\"], env=dict(os.environ, SYNC_KEY=\"1\"))",
+            "inherits_env": true,
+            "ordinal": 0
+          }
+        ],
+        "blind_spots": [],
+        "parse_error": null
+      }
+    },
+    {
+      "id": "PYR-04",
+      "spec_id": "SPEC-PYR-02",
+      "function": "extract_python_env",
+      "kwargs": {
+        "file_path": "pass.py",
+        "content": "import os, subprocess\nsubprocess.run([\"git\", \"status\"], env=dict(os.environ))\n"
+      },
+      "expected": {
+        "consumers": [],
+        "providers": [],
+        "launch_edges": [],
+        "blind_spots": [],
+        "parse_error": null
+      }
+    },
+    {
+      "id": "PYR-05",
+      "spec_id": "SPEC-PYR-03",
+      "function": "extract_python_env",
+      "kwargs": {
+        "file_path": "_config_mgr.py",
+        "content": "import os\ndef load():\n    return dict(os.environ)\n"
+      },
+      "expected": {
+        "consumers": [],
+        "providers": [],
+        "launch_edges": [],
+        "blind_spots": [
+          {
+            "fact_type": "blind_spot",
+            "fact_id": "b3a7322cf607",
+            "expr_hash": "565a2c56e254",
+            "rule_id": "residual_env_taint",
+            "scope_id": "file:_config_mgr.py",
+            "file_path": "_config_mgr.py",
+            "enclosing_qualname": "load",
+            "line": 3,
+            "norm_snippet": "os.environ",
+            "detail": "Unproven env reference",
+            "ordinal": 0,
+            "runtime_evidence": []
+          }
+        ],
+        "parse_error": null
+      }
+    }
+  ]
+}

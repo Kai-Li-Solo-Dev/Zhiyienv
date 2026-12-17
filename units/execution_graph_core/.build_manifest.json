@@ -1,0 +1,13 @@
+{
+  "unit": "execution_graph_core",
+  "shipped_path": "zhiyienv/core/execution_graph_core.py",
+  "shipped_sha256": "2717390df9a97ea2f15b9411581cf1de6722622337150a33d8b3b166a915cf65",
+  "spec_sha256": "05c1cf13570f608d42bd2b36616867bf1fbbded704208bb6ca6a8d12700a9382",
+  "design_sha256": "2a4a7dc37207e236f1d53638c492039de216f40b359e719a6e7563bff83084db",
+  "cases_sha256": "04829f065771186b5075b664d94820febfd98bef37bcad211d6fd3f77ebcc02e",
+  "tests_passed": 6,
+  "tests_total": 6,
+  "max_cc": 6,
+  "max_nesting": 3,
+  "max_non_empty_lines": 24
+}

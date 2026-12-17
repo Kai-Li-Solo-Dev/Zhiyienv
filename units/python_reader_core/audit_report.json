@@ -1,0 +1,16 @@
+{
+  "role": "co_auditor",
+  "unit": "python_reader_core",
+  "verdict": "PASS",
+  "findings": [],
+  "rule_findings": [],
+  "ai_findings": [],
+  "unchecked": [],
+  "human_decisions": [],
+  "citations": [
+    {
+      "source": "units/python_reader_core/spec.md",
+      "quote": "extract_python_env(file_path: str, content: str, wrapper_calls: list[str] | None = None, spawn_boundaries: dict | None = None) -> dict"
+    }
+  ]
+}

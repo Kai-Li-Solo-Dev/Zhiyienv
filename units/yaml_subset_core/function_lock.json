@@ -1,0 +1,177 @@
+[
+  {
+    "name": "detect_unsupported_yaml",
+    "visibility": "public",
+    "cc": 6,
+    "nesting": 3,
+    "lines": 17
+  },
+  {
+    "name": "parse_yaml_subset",
+    "visibility": "public",
+    "cc": 3,
+    "nesting": 1,
+    "lines": 12
+  },
+  {
+    "name": "_strip_comment",
+    "visibility": "helper",
+    "cc": 3,
+    "nesting": 2,
+    "lines": 5
+  },
+  {
+    "name": "_strip_quotes_and_vars",
+    "visibility": "helper",
+    "cc": 1,
+    "nesting": 0,
+    "lines": 3
+  },
+  {
+    "name": "_has_nested_flow_seq",
+    "visibility": "helper",
+    "cc": 6,
+    "nesting": 3,
+    "lines": 10
+  },
+  {
+    "name": "_check_line_constructs",
+    "visibility": "helper",
+    "cc": 5,
+    "nesting": 2,
+    "lines": 8
+  },
+  {
+    "name": "_is_block_scalar_header",
+    "visibility": "helper",
+    "cc": 2,
+    "nesting": 1,
+    "lines": 6
+  },
+  {
+    "name": "_make_blind_spot_record",
+    "visibility": "helper",
+    "cc": 1,
+    "nesting": 0,
+    "lines": 14
+  },
+  {
+    "name": "_record_spot",
+    "visibility": "helper",
+    "cc": 1,
+    "nesting": 0,
+    "lines": 6
+  },
+  {
+    "name": "_in_active_block",
+    "visibility": "helper",
+    "cc": 3,
+    "nesting": 0,
+    "lines": 2
+  },
+  {
+    "name": "_unquote_scalar",
+    "visibility": "helper",
+    "cc": 5,
+    "nesting": 1,
+    "lines": 9
+  },
+  {
+    "name": "_parse_flow_seq",
+    "visibility": "helper",
+    "cc": 4,
+    "nesting": 1,
+    "lines": 5
+  },
+  {
+    "name": "_join_block_lines",
+    "visibility": "helper",
+    "cc": 4,
+    "nesting": 1,
+    "lines": 4
+  },
+  {
+    "name": "_apply_block_chomp",
+    "visibility": "helper",
+    "cc": 4,
+    "nesting": 1,
+    "lines": 7
+  },
+  {
+    "name": "_scan_block_lines",
+    "visibility": "helper",
+    "cc": 6,
+    "nesting": 3,
+    "lines": 13
+  },
+  {
+    "name": "_collect_block_scalar",
+    "visibility": "helper",
+    "cc": 6,
+    "nesting": 1,
+    "lines": 6
+  },
+  {
+    "name": "_split_kv",
+    "visibility": "helper",
+    "cc": 3,
+    "nesting": 2,
+    "lines": 6
+  },
+  {
+    "name": "_next_content_idx",
+    "visibility": "helper",
+    "cc": 3,
+    "nesting": 2,
+    "lines": 6
+  },
+  {
+    "name": "_has_nested_child",
+    "visibility": "helper",
+    "cc": 4,
+    "nesting": 1,
+    "lines": 6
+  },
+  {
+    "name": "_parse_value",
+    "visibility": "helper",
+    "cc": 6,
+    "nesting": 1,
+    "lines": 14
+  },
+  {
+    "name": "_parse_mapping",
+    "visibility": "helper",
+    "cc": 6,
+    "nesting": 2,
+    "lines": 15
+  },
+  {
+    "name": "_parse_seq_scalar",
+    "visibility": "helper",
+    "cc": 4,
+    "nesting": 1,
+    "lines": 6
+  },
+  {
+    "name": "_parse_seq_item",
+    "visibility": "helper",
+    "cc": 4,
+    "nesting": 1,
+    "lines": 15
+  },
+  {
+    "name": "_parse_sequence",
+    "visibility": "helper",
+    "cc": 4,
+    "nesting": 2,
+    "lines": 11
+  },
+  {
+    "name": "_parse_node",
+    "visibility": "helper",
+    "cc": 4,
+    "nesting": 1,
+    "lines": 8
+  }
+]

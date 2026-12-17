@@ -1,0 +1,11 @@
+{
+  "unit": "gha_reader_core",
+  "cases": [
+    {
+      "id": "ACC-SPEC-GHA-01",
+      "spec_id": "SPEC-GHA-01",
+      "kind": "paper",
+      "description": "Verify SPEC-GHA-01"
+    }
+  ]
+}

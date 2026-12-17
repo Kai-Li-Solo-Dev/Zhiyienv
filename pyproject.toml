@@ -1,40 +1,17 @@
 [build-system]
-requires = ["setuptools>=61.0"]
+requires = ["setuptools>=68"]
 build-backend = "setuptools.build_meta"
 
 [project]
 name = "zhiyienv"
-version = "0.3.1"
-description = "Type-checker for Env Vars — deterministic, zero-LLM, boundary-aware env & config checker"
-readme = "README.md"
-license = "Apache-2.0"
+version = "2.0.0"
+description = "Deterministic, launch-graph-driven environment variable contract verifier"
 requires-python = ">=3.11"
 dependencies = []
-keywords = ["env", "dotenv", "configuration", "static-analysis", "ci", "devops", "docker"]
-classifiers = [
-  "Development Status :: 4 - Beta",
-  "Environment :: Console",
-  "Intended Audience :: Developers",
-  "Operating System :: OS Independent",
-  "Programming Language :: Python :: 3",
-  "Programming Language :: Python :: 3.11",
-  "Programming Language :: Python :: 3.12",
-  "Programming Language :: Python :: 3.13",
-  "Topic :: Software Development :: Quality Assurance",
-  "Topic :: Software Development :: Testing",
-]
-
-[project.urls]
-Homepage = "https://github.com/Kai-Li-Solo-Dev/Zhiyienv"
-Repository = "https://github.com/Kai-Li-Solo-Dev/Zhiyienv"
-Issues = "https://github.com/Kai-Li-Solo-Dev/Zhiyienv/issues"
 
 [project.scripts]
-zhiyienv = "zhiyienv:main"
+zhiyienv = "zhiyienv.cli:main"
 
-[tool.setuptools]
-packages = ["zhiyienv", "zhiyienv._core"]
-
-[tool.setuptools.package-dir]
-"zhiyienv" = "zhiyienv"
-"zhiyienv._core" = "."
+[tool.setuptools.packages.find]
+where = ["."]
+include = ["zhiyienv*"]

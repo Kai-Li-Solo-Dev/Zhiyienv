@@ -1,0 +1,16 @@
+{
+  "role": "co_auditor",
+  "unit": "js_ts_reader_core",
+  "verdict": "PASS",
+  "findings": [],
+  "unchecked": [],
+  "human_decisions": [],
+  "citations": [
+    {
+      "source": "units/js_ts_reader_core/spec.md",
+      "quote": "extract_js_ts_env(file_path: str, content: str) -> dict"
+    }
+  ],
+  "rule_findings": [],
+  "ai_findings": []
+}
