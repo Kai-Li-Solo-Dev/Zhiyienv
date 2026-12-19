@@ -1,0 +1,438 @@
+{
+  "unit": "python_reader_core",
+  "cases": [
+    {
+      "id": "PYR-VAL-01",
+      "args": [
+        "",
+        "x = 1"
+      ],
+      "raises": "ValueError",
+      "function": "extract_python_env"
+    },
+    {
+      "id": "PYR-VAL-02",
+      "args": [
+        "app.py",
+        123
+      ],
+      "raises": "ValueError",
+      "function": "extract_python_env"
+    },
+    {
+      "id": "PYR-SYN-01",
+      "args": [
+        "broken.py",
+        "def broken(:\n    pass\n"
+      ],
+      "function": "extract_python_env",
+      "expected": {
+        "consumers": [],
+        "providers": [],
+        "blind_spots": [],
+        "parse_error": "invalid syntax (<unknown>, line 1)"
+      }
+    },
+    {
+      "id": "PYR-CON-01",
+      "args": [
+        "app.py",
+        "import os\nport = os.getenv(\"PORT\", \"8080\")\n"
+      ],
+      "expected": {
+        "consumers": [
+          {
+            "fact_id": "c135d3147ef9",
+            "expr_hash": "7b8c403bbdac",
+            "type": "boundary_consumers",
+            "contract_kind": "env_var",
+            "key": "PORT",
+            "boundary": "app_runtime",
+            "kind": "os_getenv",
+            "file": "app.py",
+            "enclosing_qualname": "<module>",
+            "line": 2,
+            "norm_snippet": "os.getenv(\"PORT\", \"8080\")",
+            "origin": "static",
+            "metadata": {
+              "had_default": true,
+              "default": "8080"
+            }
+          }
+        ],
+        "providers": [],
+        "blind_spots": [],
+        "parse_error": null
+      },
+      "function": "extract_python_env"
+    },
+    {
+      "id": "PYR-CON-02",
+      "args": [
+        "app.py",
+        "import os\ndef load_cfg():\n    return os.environ[\"API_KEY\"]\n"
+      ],
+      "expected": {
+        "consumers": [
+          {
+            "fact_id": "64e044336312",
+            "expr_hash": "27b02959af92",
+            "type": "boundary_consumers",
+            "contract_kind": "env_var",
+            "key": "API_KEY",
+            "boundary": "app_runtime",
+            "kind": "environ_subscript",
+            "file": "app.py",
+            "enclosing_qualname": "load_cfg",
+            "line": 3,
+            "norm_snippet": "os.environ[\"API_KEY\"]",
+            "origin": "static",
+            "metadata": {
+              "had_default": false,
+              "default": null
+            }
+          }
+        ],
+        "providers": [],
+        "blind_spots": [],
+        "parse_error": null
+      },
+      "function": "extract_python_env"
+    },
+    {
+      "id": "PYR-CON-03",
+      "args": [
+        "app.py",
+        "import os\nclass App:\n    def run(self):\n        return os.environ.get(\"DEBUG\")\n"
+      ],
+      "expected": {
+        "consumers": [
+          {
+            "fact_id": "c3d6deb7be35",
+            "expr_hash": "3a9bb1a4b4a1",
+            "type": "boundary_consumers",
+            "contract_kind": "env_var",
+            "key": "DEBUG",
+            "boundary": "app_runtime",
+            "kind": "environ_get",
+            "file": "app.py",
+            "enclosing_qualname": "App.run",
+            "line": 4,
+            "norm_snippet": "os.environ.get(\"DEBUG\")",
+            "origin": "static",
+            "metadata": {
+              "had_default": false,
+              "default": null
+            }
+          }
+        ],
+        "providers": [],
+        "blind_spots": [],
+        "parse_error": null
+      },
+      "function": "extract_python_env"
+    },
+    {
+      "id": "PYR-CON-04",
+      "args": [
+        "app.py",
+        "import os\nvals = [os.environ[\"TOKEN\"] for _ in [1] if \"TOKEN\" in os.environ]\n"
+      ],
+      "function": "extract_python_env",
+      "expected": {
+        "consumers": [
+          {
+            "fact_id": "871808a8daa9",
+            "expr_hash": "6ecc4ab26d66",
+            "type": "boundary_consumers",
+            "contract_kind": "env_var",
+            "key": "TOKEN",
+            "boundary": "app_runtime",
+            "kind": "environ_subscript",
+            "file": "app.py",
+            "enclosing_qualname": "<module>",
+            "line": 2,
+            "norm_snippet": "os.environ[\"TOKEN\"]",
+            "origin": "static",
+            "metadata": {
+              "had_default": false,
+              "default": null
+            }
+          }
+        ],
+        "providers": [],
+        "blind_spots": [],
+        "parse_error": null
+      }
+    },
+    {
+      "id": "PYR-CON-05",
+      "args": [
+        "cfg.py",
+        "class Settings(BaseSettings):\n    class Config:\n        env_prefix = \"APP_\"\n    port: int = 8000\n"
+      ],
+      "expected": {
+        "consumers": [
+          {
+            "fact_id": "1549e5e99491",
+            "expr_hash": "8312abd89b59",
+            "type": "boundary_consumers",
+            "contract_kind": "env_var",
+            "key": "APP_PORT",
+            "boundary": "app_runtime",
+            "kind": "pydantic_settings",
+            "file": "cfg.py",
+            "enclosing_qualname": "Settings",
+            "line": 4,
+            "norm_snippet": "port: int = 8000",
+            "origin": "static",
+            "metadata": {
+              "had_default": true,
+              "default": 8000,
+              "field_name": "port",
+              "env_prefix": "APP_"
+            }
+          }
+        ],
+        "providers": [],
+        "blind_spots": [],
+        "parse_error": null
+      },
+      "function": "extract_python_env"
+    },
+    {
+      "id": "PYR-CON-06",
+      "args": [
+        "app.py",
+        "host = get_cfg(\"HOST\", \"localhost\")\n",
+        [
+          "get_cfg"
+        ]
+      ],
+      "expected": {
+        "consumers": [
+          {
+            "fact_id": "a0fda6409b64",
+            "expr_hash": "ccdea18b0bbc",
+            "type": "boundary_consumers",
+            "contract_kind": "env_var",
+            "key": "HOST",
+            "boundary": "app_runtime",
+            "kind": "wrapper_call",
+            "file": "app.py",
+            "enclosing_qualname": "<module>",
+            "line": 1,
+            "norm_snippet": "get_cfg(\"HOST\", \"localhost\")",
+            "origin": "static",
+            "metadata": {
+              "had_default": true,
+              "default": "localhost",
+              "wrapper": "get_cfg"
+            }
+          }
+        ],
+        "providers": [],
+        "blind_spots": [],
+        "parse_error": null
+      },
+      "function": "extract_python_env"
+    },
+    {
+      "id": "PYR-ALS-01",
+      "args": [
+        "app.py",
+        "import os\nenv = os.environ if True else {}\nval = env.get(\"X\")\n"
+      ],
+      "expected": {
+        "consumers": [
+          {
+            "fact_id": "d5707d12c4e9",
+            "expr_hash": "f9f138f6a897",
+            "type": "boundary_consumers",
+            "contract_kind": "env_var",
+            "key": "X",
+            "boundary": "app_runtime",
+            "kind": "environ_get",
+            "file": "app.py",
+            "enclosing_qualname": "<module>",
+            "line": 3,
+            "norm_snippet": "env.get(\"X\")",
+            "origin": "static",
+            "metadata": {
+              "had_default": false,
+              "default": null
+            }
+          }
+        ],
+        "providers": [],
+        "blind_spots": [],
+        "parse_error": null
+      },
+      "function": "extract_python_env"
+    },
+    {
+      "id": "PYR-PRV-01",
+      "args": [
+        "run.py",
+        "import os, subprocess\nsubprocess.run([\"python3\", \"-m\", \"worker.main\"], env=dict(os.environ, JOB_ID=\"1\"))\n"
+      ],
+      "expected": {
+        "consumers": [],
+        "providers": [
+          {
+            "fact_id": "1c21cd78e1a9",
+            "expr_hash": "96620957798d",
+            "type": "boundary_providers",
+            "contract_kind": "env_var",
+            "key": "JOB_ID",
+            "boundary": "child_process:worker.main",
+            "kind": "subprocess_env",
+            "file": "run.py",
+            "enclosing_qualname": "<module>",
+            "line": 2,
+            "norm_snippet": "subprocess.run([\"python3\", \"-m\", \"worker.main\"], env=dict(os.environ, JOB_ID=\"1\"))",
+            "origin": "static",
+            "metadata": {
+              "spawn_fn": "subprocess.run"
+            }
+          }
+        ],
+        "blind_spots": [],
+        "parse_error": null
+      },
+      "function": "extract_python_env"
+    },
+    {
+      "id": "PYR-PRV-02",
+      "args": [
+        "run.py",
+        "import os, subprocess\nsubprocess.run([\"git\", \"status\"], env={**os.environ, \"GIT_DIR\": \"/tmp\"})\n"
+      ],
+      "expected": {
+        "consumers": [],
+        "providers": [
+          {
+            "fact_id": "7ebcf270499e",
+            "expr_hash": "f495ecb87e83",
+            "type": "boundary_providers",
+            "contract_kind": "env_var",
+            "key": "GIT_DIR",
+            "boundary": "external_process",
+            "kind": "subprocess_env",
+            "file": "run.py",
+            "enclosing_qualname": "<module>",
+            "line": 2,
+            "norm_snippet": "subprocess.run([\"git\", \"status\"], env={**os.environ, \"GIT_DIR\": \"/tmp\"})",
+            "origin": "static",
+            "metadata": {
+              "spawn_fn": "subprocess.run"
+            }
+          }
+        ],
+        "blind_spots": [],
+        "parse_error": null
+      },
+      "function": "extract_python_env"
+    },
+    {
+      "id": "PYR-PAS-01",
+      "args": [
+        "run.py",
+        "import os, subprocess\nsubprocess.run([\"python3\", \"run.py\"], env=dict(os.environ))\n"
+      ],
+      "expected": {
+        "consumers": [],
+        "providers": [],
+        "blind_spots": [],
+        "parse_error": null
+      },
+      "function": "extract_python_env"
+    },
+    {
+      "id": "PYR-BLD-01",
+      "args": [
+        "run.py",
+        "import os, subprocess\nmy_env = dict(os.environ, A=\"1\")\nsubprocess.run([\"python3\", \"a.py\"], env=my_env)\n"
+      ],
+      "expected": {
+        "consumers": [],
+        "providers": [],
+        "blind_spots": [
+          {
+            "fact_id": "3315d8017938",
+            "expr_hash": "6b660eab5598",
+            "type": "boundary_blind_spots",
+            "contract_kind": "env_var",
+            "rule_id": "indirect_spawn_env",
+            "file": "run.py",
+            "enclosing_qualname": "<module>",
+            "line": 3,
+            "norm_snippet": "subprocess.run([\"python3\", \"a.py\"], env=my_env)",
+            "boundary": "unknown_spawn",
+            "detail": "Indirect env variable 'my_env' passed to subprocess.run",
+            "runtime_evidence": []
+          }
+        ],
+        "parse_error": null
+      },
+      "function": "extract_python_env"
+    },
+    {
+      "id": "PYR-BLD-02",
+      "args": [
+        "app.py",
+        "import os\nfor k in [\"A\", \"B\"]:\n    os.environ.get(k)\n"
+      ],
+      "expected": {
+        "consumers": [],
+        "providers": [],
+        "blind_spots": [
+          {
+            "fact_id": "694291a960e7",
+            "expr_hash": "4a5d37460d56",
+            "type": "boundary_blind_spots",
+            "contract_kind": "env_var",
+            "rule_id": "residual_env_taint",
+            "file": "app.py",
+            "enclosing_qualname": "<module>",
+            "line": 3,
+            "norm_snippet": "os.environ.get(k)",
+            "boundary": "app_runtime",
+            "detail": "Unproven env reference: os.environ.get(k)",
+            "runtime_evidence": []
+          }
+        ],
+        "parse_error": null
+      },
+      "function": "extract_python_env"
+    },
+    {
+      "id": "PYR-MUT-01",
+      "args": [
+        "app.py",
+        "import os\nos.environ[\"WRITTEN\"] = \"1\"\ndel os.environ[\"DELETED\"]\n"
+      ],
+      "function": "extract_python_env",
+      "expected": {
+        "consumers": [],
+        "providers": [],
+        "blind_spots": [],
+        "parse_error": null
+      }
+    },
+    {
+      "id": "PYR-MUT-02",
+      "args": [
+        "app.py",
+        "import os\nos.environ.setdefault(\"DEFAULTED\", \"1\")\n"
+      ],
+      "function": "extract_python_env",
+      "expected": {
+        "consumers": [],
+        "providers": [],
+        "blind_spots": [],
+        "parse_error": null
+      }
+    }
+  ]
+}

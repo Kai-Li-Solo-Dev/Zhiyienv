@@ -1,0 +1,18 @@
+{
+  "role": "co_auditor",
+  "verdict": "PASS",
+  "rule_findings": [],
+  "ai_findings": [],
+  "unchecked": [],
+  "human_decisions": [],
+  "citations": [
+    {
+      "source": "units/coverage_gate_core/spec.md",
+      "quote": "- **Self-exclusion gate (`exit 2`)**: if any entry in `scanned`, `unsupported`, `parse_error`, or `unreadable` starts with `.zhiyienv/` or equals `.zhiyienv`, return `{\"ok\": False, \"exit_code\": schema_core.EXIT_USAGE_ERROR, \"error\": \"own_state_leaked\", \"leaked_paths\": [...]}`."
+    },
+    {
+      "source": "units/coverage_gate_core/design.md",
+      "quote": "- Normalizes `\\` to `/` and strips a leading `./` prefix, then returns `norm == \".zhiyienv\" or norm.startswith(\".zhiyienv/\")`."
+    }
+  ]
+}

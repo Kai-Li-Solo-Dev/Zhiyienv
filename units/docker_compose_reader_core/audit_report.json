@@ -1,0 +1,18 @@
+{
+  "role": "co_auditor",
+  "verdict": "PASS",
+  "rule_findings": [],
+  "ai_findings": [],
+  "unchecked": [],
+  "human_decisions": [],
+  "citations": [
+    {
+      "source": "units/docker_compose_reader_core/spec.md",
+      "quote": "Parse via `yaml_subset_core.parse_yaml_subset(content, file_path, contract_kind=\"env_var\", boundary=\"app_runtime\")` and preserve ALL returned `blind_spots`."
+    },
+    {
+      "source": "units/docker_compose_reader_core/design.md",
+      "quote": "Preserves ALL returned `blind_spots` without filtering or clearing."
+    }
+  ]
+}

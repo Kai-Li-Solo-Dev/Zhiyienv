@@ -1,0 +1,520 @@
+{
+  "unit": "env_var_policy_core",
+  "cases": [
+    {
+      "id": "EVP-01",
+      "spec_id": "SPEC-EVP-01",
+      "function": "filter_ingest_record",
+      "kwargs": {
+        "record": {
+          "key": "PATH",
+          "op": "get",
+          "had_default": true,
+          "was_set": true,
+          "caller_scope": "stdlib_or_runner",
+          "caller_file": "pytest/runner.py",
+          "caller_qualname": "run",
+          "line": 12
+        },
+        "source_name": "pytest_run"
+      },
+      "expected": null
+    },
+    {
+      "id": "EVP-02",
+      "spec_id": "SPEC-EVP-01",
+      "function": "filter_ingest_record",
+      "kwargs": {
+        "record": {
+          "key": "SDK_TOKEN",
+          "op": "get",
+          "had_default": true,
+          "was_set": false,
+          "caller_scope": "third_party_sdk",
+          "caller_file": "site-packages/sdk/client.py",
+          "caller_qualname": "Client.init",
+          "line": 42
+        },
+        "source_name": "pytest_run"
+      },
+      "expected": {
+        "action": "consumer",
+        "fact": {
+          "fact_id": "86b896d81bcf",
+          "expr_hash": "a435bbe32998",
+          "type": "boundary_consumers",
+          "contract_kind": "env_var",
+          "key": "SDK_TOKEN",
+          "boundary": "app_runtime",
+          "kind": "ingest_get",
+          "file": "site-packages/sdk/client.py",
+          "enclosing_qualname": "Client.init",
+          "line": 42,
+          "norm_snippet": "get(SDK_TOKEN)",
+          "origin": "ingest",
+          "metadata": {
+            "op": "get",
+            "had_default": true,
+            "was_set": false,
+            "caller_scope": "third_party_sdk",
+            "source_name": "pytest_run",
+            "blocking": false
+          }
+        },
+        "evidence": {
+          "key": "SDK_TOKEN",
+          "op": "get",
+          "was_set": false,
+          "source_name": "pytest_run",
+          "caller_file": "site-packages/sdk/client.py",
+          "caller_qualname": "Client.init"
+        }
+      }
+    },
+    {
+      "id": "EVP-03",
+      "spec_id": "SPEC-EVP-01",
+      "function": "filter_ingest_record",
+      "kwargs": {
+        "record": {
+          "key": "DB_PASS",
+          "op": "getitem",
+          "had_default": false,
+          "was_set": true,
+          "caller_scope": "app",
+          "caller_file": "app/db.py",
+          "caller_qualname": "connect",
+          "line": 15
+        },
+        "source_name": "pytest_run"
+      },
+      "expected": {
+        "action": "consumer",
+        "fact": {
+          "fact_id": "3256495b8198",
+          "expr_hash": "ec22292a3337",
+          "type": "boundary_consumers",
+          "contract_kind": "env_var",
+          "key": "DB_PASS",
+          "boundary": "app_runtime",
+          "kind": "ingest_getitem",
+          "file": "app/db.py",
+          "enclosing_qualname": "connect",
+          "line": 15,
+          "norm_snippet": "getitem(DB_PASS)",
+          "origin": "ingest",
+          "metadata": {
+            "op": "getitem",
+            "had_default": false,
+            "was_set": true,
+            "caller_scope": "app",
+            "source_name": "pytest_run",
+            "blocking": true
+          }
+        },
+        "evidence": {
+          "key": "DB_PASS",
+          "op": "getitem",
+          "was_set": true,
+          "source_name": "pytest_run",
+          "caller_file": "app/db.py",
+          "caller_qualname": "connect"
+        }
+      }
+    },
+    {
+      "id": "EVP-04",
+      "spec_id": "SPEC-EVP-01",
+      "function": "filter_ingest_record",
+      "kwargs": {
+        "record": {
+          "key": "DB_PASS",
+          "op": "invalid_op",
+          "had_default": false,
+          "was_set": true,
+          "caller_scope": "app",
+          "caller_file": "app/db.py",
+          "caller_qualname": "connect",
+          "line": 15
+        },
+        "source_name": "pytest_run"
+      },
+      "raises": "ValueError"
+    },
+    {
+      "id": "EVP-05",
+      "spec_id": "SPEC-EVP-02",
+      "function": "attach_runtime_evidence",
+      "kwargs": {
+        "blind_spots": [
+          {
+            "fact_id": "25229da93a9b",
+            "file": "app/cfg.py",
+            "enclosing_qualname": "load",
+            "runtime_evidence": []
+          }
+        ],
+        "runtime_evidence": [
+          {
+            "key": "SECRET_KEY",
+            "caller_file": "app/cfg.py",
+            "caller_qualname": "load"
+          },
+          {
+            "key": "OTHER",
+            "caller_file": "app/other.py",
+            "caller_qualname": "run"
+          }
+        ]
+      },
+      "expected": [
+        {
+          "fact_id": "25229da93a9b",
+          "file": "app/cfg.py",
+          "enclosing_qualname": "load",
+          "runtime_evidence": [
+            {
+              "key": "SECRET_KEY",
+              "caller_file": "app/cfg.py",
+              "caller_qualname": "load"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "EVP-06",
+      "spec_id": "SPEC-EVP-02",
+      "function": "provider_satisfies_consumer",
+      "kwargs": {
+        "provider": {
+          "boundary": "child_process:workers/"
+        },
+        "consumer": {
+          "boundary": "app_runtime",
+          "file": "workers/job.py"
+        }
+      },
+      "expected": true
+    },
+    {
+      "id": "EVP-07",
+      "spec_id": "SPEC-EVP-02",
+      "function": "provider_satisfies_consumer",
+      "kwargs": {
+        "provider": {
+          "boundary": "child_process:workers/"
+        },
+        "consumer": {
+          "boundary": "app_runtime",
+          "file": "api/server.py"
+        }
+      },
+      "expected": false
+    },
+    {
+      "id": "EVP-08",
+      "spec_id": "SPEC-EVP-02",
+      "function": "provider_satisfies_consumer",
+      "kwargs": {
+        "provider": {
+          "boundary": "external_process"
+        },
+        "consumer": {
+          "boundary": "app_runtime",
+          "file": "app/main.py"
+        }
+      },
+      "expected": false
+    },
+    {
+      "id": "EVP-09",
+      "spec_id": "SPEC-EVP-03",
+      "function": "classify_env_verdicts",
+      "kwargs": {
+        "consumers": [
+          {
+            "fact_id": "3256495b8198",
+            "expr_hash": "ec22292a3337",
+            "type": "boundary_consumers",
+            "contract_kind": "env_var",
+            "key": "DB_PASS",
+            "boundary": "app_runtime",
+            "kind": "ingest_getitem",
+            "file": "app/db.py",
+            "enclosing_qualname": "connect",
+            "line": 15,
+            "norm_snippet": "getitem(DB_PASS)",
+            "origin": "ingest",
+            "metadata": {
+              "op": "getitem",
+              "had_default": false,
+              "was_set": true,
+              "caller_scope": "app",
+              "source_name": "pytest_run",
+              "blocking": true
+            }
+          }
+        ],
+        "providers": [
+          {
+            "fact_id": "29d6b7c945cd",
+            "expr_hash": "b859b434dd95",
+            "type": "boundary_providers",
+            "contract_kind": "env_var",
+            "key": "OLD_FLAG",
+            "boundary": "app_runtime",
+            "kind": "dotenv",
+            "file": ".env",
+            "enclosing_qualname": "<module>",
+            "line": 3,
+            "norm_snippet": "OLD_FLAG=1",
+            "origin": "static",
+            "metadata": {
+              "has_default": true,
+              "default": "1"
+            }
+          }
+        ],
+        "blind_spots": [
+          {
+            "fact_id": "25229da93a9b",
+            "expr_hash": "a9ab24d2b6fe",
+            "type": "boundary_blind_spots",
+            "contract_kind": "env_var",
+            "rule_id": "dynamic_env_key",
+            "file": "app/cfg.py",
+            "enclosing_qualname": "load",
+            "line": 8,
+            "norm_snippet": "os.environ[k]",
+            "boundary": "app_runtime",
+            "detail": "dynamic key",
+            "runtime_evidence": []
+          }
+        ],
+        "mode": "service"
+      },
+      "expected": [
+        {
+          "fact_id": "3256495b8198",
+          "contract_kind": "env_var",
+          "key": "DB_PASS",
+          "boundary": "app_runtime",
+          "verdict_kind": "missing_declaration",
+          "blocking": true,
+          "rule_id": "missing_declaration",
+          "summary": "Missing declaration for env var 'DB_PASS' in boundary 'app_runtime'",
+          "evidence": [
+            "app/db.py:15"
+          ],
+          "confirmed_by": "rule",
+          "envelope_status": "open",
+          "decision": null
+        },
+        {
+          "fact_id": "29d6b7c945cd",
+          "contract_kind": "env_var",
+          "key": "OLD_FLAG",
+          "boundary": "app_runtime",
+          "verdict_kind": "unused_declaration",
+          "blocking": false,
+          "rule_id": "unused_declaration",
+          "summary": "Unused declaration for env var 'OLD_FLAG' in boundary 'app_runtime' (downgraded due to unresolved blind spots)",
+          "evidence": [
+            ".env:3",
+            "blind_spot:25229da93a9b"
+          ],
+          "confirmed_by": "unchecked",
+          "envelope_status": "needs-info",
+          "decision": null
+        }
+      ]
+    },
+    {
+      "id": "EVP-10",
+      "spec_id": "SPEC-EVP-03",
+      "function": "classify_env_verdicts",
+      "kwargs": {
+        "consumers": [],
+        "providers": [],
+        "blind_spots": [],
+        "mode": "invalid_mode"
+      },
+      "raises": "ValueError"
+    },
+    {
+      "id": "EVP-11",
+      "spec_id": "SPEC-EVP-03",
+      "function": "classify_env_verdicts",
+      "kwargs": {
+        "consumers": [],
+        "providers": [
+          {
+            "fact_id": "29d6b7c945cd",
+            "expr_hash": "b859b434dd95",
+            "type": "boundary_providers",
+            "contract_kind": "env_var",
+            "key": "OLD_FLAG",
+            "boundary": "app_runtime",
+            "kind": "dotenv",
+            "file": ".env",
+            "enclosing_qualname": "<module>",
+            "line": 3,
+            "norm_snippet": "OLD_FLAG=1",
+            "origin": "static",
+            "metadata": {
+              "has_default": true,
+              "default": "1"
+            }
+          }
+        ],
+        "blind_spots": [
+          {
+            "fact_id": "25229da93a9b",
+            "expr_hash": "a9ab24d2b6fe",
+            "type": "boundary_blind_spots",
+            "contract_kind": "env_var",
+            "rule_id": "dynamic_env_key",
+            "file": "app/cfg.py",
+            "enclosing_qualname": "load",
+            "line": 8,
+            "norm_snippet": "os.environ[k]",
+            "boundary": "app_runtime",
+            "detail": "dynamic key",
+            "runtime_evidence": [
+              {
+                "key": "SECRET_KEY",
+                "caller_file": "app/cfg.py",
+                "caller_qualname": "load"
+              }
+            ]
+          }
+        ],
+        "mode": "service"
+      },
+      "expected": [
+        {
+          "fact_id": "29d6b7c945cd",
+          "contract_kind": "env_var",
+          "key": "OLD_FLAG",
+          "boundary": "app_runtime",
+          "verdict_kind": "unused_declaration",
+          "blocking": false,
+          "rule_id": "unused_declaration",
+          "summary": "Unused declaration for env var 'OLD_FLAG' in boundary 'app_runtime' (downgraded due to unresolved blind spots)",
+          "evidence": [
+            ".env:3",
+            "blind_spot:25229da93a9b"
+          ],
+          "confirmed_by": "unchecked",
+          "envelope_status": "needs-info",
+          "decision": null
+        }
+      ]
+    },
+    {
+      "id": "EVP-12",
+      "spec_id": "SPEC-EVP-03",
+      "function": "classify_env_verdicts",
+      "kwargs": {
+        "consumers": [
+          {
+            "fact_id": "a1b2c3d4e5f6",
+            "expr_hash": "112233445566",
+            "type": "boundary_consumers",
+            "contract_kind": "env_var",
+            "key": "LOG_LEVEL",
+            "boundary": "app_runtime",
+            "kind": "ingest_get",
+            "file": "app/log.py",
+            "enclosing_qualname": "setup",
+            "line": 10,
+            "norm_snippet": "get(LOG_LEVEL)",
+            "origin": "ingest",
+            "metadata": {
+              "op": "get",
+              "had_default": true,
+              "was_set": false,
+              "caller_scope": "app",
+              "source_name": "pytest_run",
+              "blocking": true
+            }
+          }
+        ],
+        "providers": [],
+        "blind_spots": [],
+        "mode": "service"
+      },
+      "expected": [
+        {
+          "fact_id": "a1b2c3d4e5f6",
+          "contract_kind": "env_var",
+          "key": "LOG_LEVEL",
+          "boundary": "app_runtime",
+          "verdict_kind": "missing_declaration",
+          "blocking": true,
+          "rule_id": "missing_declaration",
+          "summary": "Missing declaration for env var 'LOG_LEVEL' in boundary 'app_runtime'",
+          "evidence": [
+            "app/log.py:10"
+          ],
+          "confirmed_by": "rule",
+          "envelope_status": "open",
+          "decision": null
+        }
+      ]
+    },
+    {
+      "id": "EVP-13",
+      "spec_id": "SPEC-EVP-03",
+      "function": "classify_env_verdicts",
+      "kwargs": {
+        "consumers": [
+          {
+            "fact_id": "a1b2c3d4e5f6",
+            "expr_hash": "112233445566",
+            "type": "boundary_consumers",
+            "contract_kind": "env_var",
+            "key": "LOG_LEVEL",
+            "boundary": "app_runtime",
+            "kind": "ingest_get",
+            "file": "app/log.py",
+            "enclosing_qualname": "setup",
+            "line": 10,
+            "norm_snippet": "get(LOG_LEVEL)",
+            "origin": "ingest",
+            "metadata": {
+              "op": "get",
+              "had_default": true,
+              "was_set": false,
+              "caller_scope": "app",
+              "source_name": "pytest_run",
+              "blocking": true
+            }
+          }
+        ],
+        "providers": [],
+        "blind_spots": [],
+        "mode": "cli"
+      },
+      "expected": [
+        {
+          "fact_id": "a1b2c3d4e5f6",
+          "contract_kind": "env_var",
+          "key": "LOG_LEVEL",
+          "boundary": "app_runtime",
+          "verdict_kind": "missing_declaration",
+          "blocking": false,
+          "rule_id": "missing_declaration",
+          "summary": "Missing declaration for env var 'LOG_LEVEL' in boundary 'app_runtime'",
+          "evidence": [
+            "app/log.py:10"
+          ],
+          "confirmed_by": "rule",
+          "envelope_status": "open",
+          "decision": null
+        }
+      ]
+    }
+  ]
+}

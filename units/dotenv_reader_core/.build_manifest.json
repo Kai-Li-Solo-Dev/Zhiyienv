@@ -1,0 +1,13 @@
+{
+  "unit": "dotenv_reader_core",
+  "shipped_path": "zhiyienv/readers/dotenv_reader_core.py",
+  "shipped_sha256": "bef6b1af6df957d5d10ab6a75a2e38c9f7efbd2926e1085b495939051fe974fa",
+  "spec_sha256": "26506bd27545345080b6ea63be74cccacaeec918457add9c190e7774e3e2c67d",
+  "design_sha256": "af81ad2309812cfdc491c37e5592e10f236fda29fab838a3d3214cf8455f4059",
+  "cases_sha256": "75c3ee0bc4fcb80f37836e523a68f8575e77e6a5840e9211982a0847a479f915",
+  "tests_passed": 20,
+  "tests_total": 20,
+  "max_cc": 5,
+  "max_nesting": 3,
+  "max_non_empty_lines": 18
+}

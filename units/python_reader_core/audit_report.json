@@ -1,0 +1,30 @@
+{
+  "role": "co_auditor",
+  "verdict": "PASS",
+  "rule_findings": [],
+  "ai_findings": [],
+  "unchecked": [],
+  "human_decisions": [],
+  "citations": [
+    {
+      "source": "units/python_reader_core/spec.md",
+      "quote": "- **Complexity Budget**: `CC <= 6`, `nesting <= 3`, `lines <= 25` per function, `<= 350` lines total."
+    },
+    {
+      "source": "units/python_reader_core/spec.md",
+      "quote": "On `SyntaxError`, return `{\"consumers\": [], \"providers\": [], \"blind_spots\": [], \"parse_error\": str(exc)}` (single channel `boundary_coverage`, NEVER duplicate into `blind_spots`)."
+    },
+    {
+      "source": "units/python_reader_core/design.md",
+      "quote": "`os.environ[\"K\"] = v` (`ast.Subscript` with `ast.Store`), `del os.environ[\"K\"]` (`ast.Del`), and `os.environ.setdefault(\"K\", v)` with non-empty literal string key `\"K\"`: mark the node and its env target in `consumed_ids` so residual taint does NOT emit `residual_env_taint`."
+    },
+    {
+      "source": "units/python_reader_core/function_lock.json",
+      "quote": "{\"name\": \"extract_python_env\", \"visibility\": \"public\", \"cc\": 5, \"nesting\": 2, \"lines\": 20}"
+    },
+    {
+      "source": "units/python_reader_core/cases.json",
+      "quote": "\"id\": \"PYR-MUT-01\""
+    }
+  ]
+}

@@ -1,0 +1,13 @@
+{
+  "unit": "js_ts_reader_core",
+  "shipped_path": "zhiyienv/readers/js_ts_reader_core.py",
+  "shipped_sha256": "3aea2a75cbdd49af1aa5980e42aa267b57e6adf5710e6386416eebb1d813ec48",
+  "spec_sha256": "dfa6f348d2ccb729794820f3556bd06ea0bf2604745b64df523ee241ca643093",
+  "design_sha256": "eb8ba1d74b542b91bb96be591184ccf9db17d9f76bc077ebb9ae77aae924ef57",
+  "cases_sha256": "a79011aa947fdf7be088388510a6e0f382810a298cd8f3a68e1d011f49266476",
+  "tests_passed": 12,
+  "tests_total": 12,
+  "max_cc": 5,
+  "max_nesting": 2,
+  "max_non_empty_lines": 20
+}

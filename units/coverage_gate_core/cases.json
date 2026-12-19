@@ -1,0 +1,444 @@
+{
+  "unit": "coverage_gate_core",
+  "cases": [
+    {
+      "id": "COV-01",
+      "spec_id": "SPEC-COV-01",
+      "function": "verify_coverage",
+      "description": "Clean 5-bucket conservation with string paths returns ok=True and exit_code=0",
+      "expected": {
+        "ok": true,
+        "exit_code": 0,
+        "counts": {
+          "scanned": 2,
+          "excluded_dirs_files": 1,
+          "unsupported": 1,
+          "parse_error": 1,
+          "unreadable": 0,
+          "total": 5
+        }
+      },
+      "kwargs": {
+        "coverage": {
+          "total_walked_entries": 5,
+          "scanned": [
+            "src/app.py",
+            "src/cfg.py"
+          ],
+          "excluded_dirs_files": [
+            "node_modules/pkg.js"
+          ],
+          "unsupported": [
+            "assets/logo.png"
+          ],
+          "parse_error": [
+            "broken.json"
+          ],
+          "unreadable": []
+        }
+      }
+    },
+    {
+      "id": "COV-02",
+      "spec_id": "SPEC-COV-01",
+      "function": "verify_coverage",
+      "description": "Clean 5-bucket conservation supporting dict items with path key and mixed str/dict items",
+      "expected": {
+        "ok": true,
+        "exit_code": 0,
+        "counts": {
+          "scanned": 1,
+          "excluded_dirs_files": 1,
+          "unsupported": 1,
+          "parse_error": 0,
+          "unreadable": 1,
+          "total": 4
+        }
+      },
+      "kwargs": {
+        "coverage": {
+          "total_walked_entries": 4,
+          "scanned": [
+            {
+              "path": "src/main.py",
+              "size": 120
+            }
+          ],
+          "excluded_dirs_files": [
+            "dist/bundle.js"
+          ],
+          "unsupported": [
+            {
+              "path": "bin/tool"
+            }
+          ],
+          "parse_error": [],
+          "unreadable": [
+            {
+              "path": "secret.env",
+              "reason": "EACCES"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "COV-03",
+      "spec_id": "SPEC-COV-01",
+      "function": "verify_coverage",
+      "description": "Clean zero-entry walk with all five buckets empty returns ok=True and exit_code=0",
+      "expected": {
+        "ok": true,
+        "exit_code": 0,
+        "counts": {
+          "scanned": 0,
+          "excluded_dirs_files": 0,
+          "unsupported": 0,
+          "parse_error": 0,
+          "unreadable": 0,
+          "total": 0
+        }
+      },
+      "kwargs": {
+        "coverage": {
+          "total_walked_entries": 0,
+          "scanned": [],
+          "excluded_dirs_files": [],
+          "unsupported": [],
+          "parse_error": [],
+          "unreadable": []
+        }
+      }
+    },
+    {
+      "id": "COV-04",
+      "spec_id": "SPEC-COV-01",
+      "function": "verify_coverage",
+      "description": ".zhiyienv entry inside excluded_dirs_files is permitted and passes conservation",
+      "expected": {
+        "ok": true,
+        "exit_code": 0,
+        "counts": {
+          "scanned": 1,
+          "excluded_dirs_files": 1,
+          "unsupported": 0,
+          "parse_error": 0,
+          "unreadable": 0,
+          "total": 2
+        }
+      },
+      "kwargs": {
+        "coverage": {
+          "total_walked_entries": 2,
+          "scanned": [
+            "src/index.ts"
+          ],
+          "excluded_dirs_files": [
+            ".zhiyienv/decisions.json"
+          ],
+          "unsupported": [],
+          "parse_error": [],
+          "unreadable": []
+        }
+      }
+    },
+    {
+      "id": "COV-05",
+      "spec_id": "SPEC-COV-01",
+      "function": "verify_coverage",
+      "description": ".zhiyienv/ path leaked into scanned bucket returns exit_code=2 own_state_leaked",
+      "expected": {
+        "ok": false,
+        "exit_code": 2,
+        "error": "own_state_leaked",
+        "leaked_paths": [
+          ".zhiyienv/state.json"
+        ]
+      },
+      "kwargs": {
+        "coverage": {
+          "total_walked_entries": 2,
+          "scanned": [
+            "src/app.py",
+            ".zhiyienv/state.json"
+          ],
+          "excluded_dirs_files": [],
+          "unsupported": [],
+          "parse_error": [],
+          "unreadable": []
+        }
+      }
+    },
+    {
+      "id": "COV-06",
+      "spec_id": "SPEC-COV-01",
+      "function": "verify_coverage",
+      "description": "Exact .zhiyienv entry leaked into unsupported bucket returns exit_code=2 own_state_leaked",
+      "expected": {
+        "ok": false,
+        "exit_code": 2,
+        "error": "own_state_leaked",
+        "leaked_paths": [
+          ".zhiyienv"
+        ]
+      },
+      "kwargs": {
+        "coverage": {
+          "total_walked_entries": 1,
+          "scanned": [],
+          "excluded_dirs_files": [],
+          "unsupported": [
+            ".zhiyienv"
+          ],
+          "parse_error": [],
+          "unreadable": []
+        }
+      }
+    },
+    {
+      "id": "COV-07",
+      "spec_id": "SPEC-COV-01",
+      "function": "verify_coverage",
+      "description": ".zhiyienv/ paths leaked into parse_error and unreadable buckets return exit_code=2",
+      "expected": {
+        "ok": false,
+        "exit_code": 2,
+        "error": "own_state_leaked",
+        "leaked_paths": [
+          ".zhiyienv/cache.json",
+          ".zhiyienv/lock"
+        ]
+      },
+      "kwargs": {
+        "coverage": {
+          "total_walked_entries": 2,
+          "scanned": [],
+          "excluded_dirs_files": [],
+          "unsupported": [],
+          "parse_error": [
+            {
+              "path": ".zhiyienv/cache.json"
+            }
+          ],
+          "unreadable": [
+            ".zhiyienv/lock"
+          ]
+        }
+      }
+    },
+    {
+      "id": "COV-08",
+      "spec_id": "SPEC-COV-01",
+      "function": "verify_coverage",
+      "description": "Path appearing in both scanned and parse_error returns exit_code=3 coverage_bucket_overlap",
+      "expected": {
+        "ok": false,
+        "exit_code": 3,
+        "error": "coverage_bucket_overlap",
+        "overlaps": [
+          "src/broken.py"
+        ]
+      },
+      "kwargs": {
+        "coverage": {
+          "total_walked_entries": 3,
+          "scanned": [
+            "src/app.py",
+            "src/broken.py"
+          ],
+          "excluded_dirs_files": [],
+          "unsupported": [],
+          "parse_error": [
+            "src/broken.py"
+          ],
+          "unreadable": []
+        }
+      }
+    },
+    {
+      "id": "COV-09",
+      "spec_id": "SPEC-COV-01",
+      "function": "verify_coverage",
+      "description": "Path appearing in both excluded_dirs_files and unreadable returns exit_code=3 coverage_bucket_overlap",
+      "expected": {
+        "ok": false,
+        "exit_code": 3,
+        "error": "coverage_bucket_overlap",
+        "overlaps": [
+          "vendor/secret.key"
+        ]
+      },
+      "kwargs": {
+        "coverage": {
+          "total_walked_entries": 2,
+          "scanned": [],
+          "excluded_dirs_files": [
+            {
+              "path": "vendor/secret.key"
+            }
+          ],
+          "unsupported": [],
+          "parse_error": [],
+          "unreadable": [
+            "vendor/secret.key"
+          ]
+        }
+      }
+    },
+    {
+      "id": "COV-10",
+      "spec_id": "SPEC-COV-01",
+      "function": "verify_coverage",
+      "description": "Sum of bucket lengths less than total_walked_entries returns exit_code=3 coverage_conservation_mismatch",
+      "expected": {
+        "ok": false,
+        "exit_code": 3,
+        "error": "coverage_conservation_mismatch",
+        "expected": 5,
+        "actual": 3
+      },
+      "kwargs": {
+        "coverage": {
+          "total_walked_entries": 5,
+          "scanned": [
+            "src/a.py",
+            "src/b.py"
+          ],
+          "excluded_dirs_files": [
+            "dist/out.js"
+          ],
+          "unsupported": [],
+          "parse_error": [],
+          "unreadable": []
+        }
+      }
+    },
+    {
+      "id": "COV-11",
+      "spec_id": "SPEC-COV-01",
+      "function": "verify_coverage",
+      "description": "Sum of bucket lengths greater than total_walked_entries returns exit_code=3 coverage_conservation_mismatch",
+      "expected": {
+        "ok": false,
+        "exit_code": 3,
+        "error": "coverage_conservation_mismatch",
+        "expected": 1,
+        "actual": 2
+      },
+      "kwargs": {
+        "coverage": {
+          "total_walked_entries": 1,
+          "scanned": [
+            "src/a.py"
+          ],
+          "excluded_dirs_files": [
+            "dist/out.js"
+          ],
+          "unsupported": [],
+          "parse_error": [],
+          "unreadable": []
+        }
+      }
+    },
+    {
+      "id": "COV-12",
+      "spec_id": "SPEC-COV-01",
+      "function": "verify_coverage",
+      "description": "Non-dict coverage input raises ValueError",
+      "raises": "ValueError",
+      "kwargs": {
+        "coverage": [
+          "src/a.py"
+        ]
+      }
+    },
+    {
+      "id": "COV-13",
+      "spec_id": "SPEC-COV-01",
+      "function": "verify_coverage",
+      "description": "Boolean total_walked_entries (True) raises ValueError",
+      "raises": "ValueError",
+      "kwargs": {
+        "coverage": {
+          "total_walked_entries": true,
+          "scanned": [],
+          "excluded_dirs_files": [],
+          "unsupported": [],
+          "parse_error": [],
+          "unreadable": []
+        }
+      }
+    },
+    {
+      "id": "COV-14",
+      "spec_id": "SPEC-COV-01",
+      "function": "verify_coverage",
+      "description": "Negative total_walked_entries raises ValueError",
+      "raises": "ValueError",
+      "kwargs": {
+        "coverage": {
+          "total_walked_entries": -1,
+          "scanned": [],
+          "excluded_dirs_files": [],
+          "unsupported": [],
+          "parse_error": [],
+          "unreadable": []
+        }
+      }
+    },
+    {
+      "id": "COV-15",
+      "spec_id": "SPEC-COV-01",
+      "function": "verify_coverage",
+      "description": "Missing required bucket (unreadable) raises ValueError",
+      "raises": "ValueError",
+      "kwargs": {
+        "coverage": {
+          "total_walked_entries": 0,
+          "scanned": [],
+          "excluded_dirs_files": [],
+          "unsupported": [],
+          "parse_error": []
+        }
+      }
+    },
+    {
+      "id": "COV-16",
+      "spec_id": "SPEC-COV-01",
+      "function": "verify_coverage",
+      "description": "Non-list bucket value raises ValueError",
+      "raises": "ValueError",
+      "kwargs": {
+        "coverage": {
+          "total_walked_entries": 0,
+          "scanned": "src/a.py",
+          "excluded_dirs_files": [],
+          "unsupported": [],
+          "parse_error": [],
+          "unreadable": []
+        }
+      }
+    },
+    {
+      "id": "COV-17",
+      "spec_id": "SPEC-COV-01",
+      "function": "verify_coverage",
+      "description": "Bucket item dict missing path key raises ValueError",
+      "raises": "ValueError",
+      "kwargs": {
+        "coverage": {
+          "total_walked_entries": 1,
+          "scanned": [
+            {
+              "file": "src/a.py"
+            }
+          ],
+          "excluded_dirs_files": [],
+          "unsupported": [],
+          "parse_error": [],
+          "unreadable": []
+        }
+      }
+    }
+  ]
+}

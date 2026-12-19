@@ -1,0 +1,11 @@
+{
+  "unit": "docker_compose_reader_core",
+  "cases": [
+    {
+      "id": "ACC-DCR-01",
+      "spec_id": "SPEC-DCR-02",
+      "kind": "paper",
+      "description": "Extracts Dockerfile ARG/ENV and compose services while propagating yaml_unsupported_construct blind spots."
+    }
+  ]
+}

@@ -1,0 +1,370 @@
+{
+  "unit": "dotenv_reader_core",
+  "cases": [
+    {
+      "id": "DOT-VAL-01",
+      "spec_id": "SPEC-ENV-01",
+      "args": [
+        "  8080 # server port  "
+      ],
+      "expected": "8080",
+      "function": "split_dotenv_value"
+    },
+    {
+      "id": "DOT-VAL-02",
+      "spec_id": "SPEC-ENV-01",
+      "args": [
+        "abc#123"
+      ],
+      "expected": "abc#123",
+      "function": "split_dotenv_value"
+    },
+    {
+      "id": "DOT-VAL-03",
+      "spec_id": "SPEC-ENV-01",
+      "args": [
+        "  \"hello \\\"world\\\"\" # greeting "
+      ],
+      "expected": "hello \"world\"",
+      "function": "split_dotenv_value"
+    },
+    {
+      "id": "DOT-VAL-04",
+      "spec_id": "SPEC-ENV-01",
+      "args": [
+        " 'val#1\\'2' "
+      ],
+      "expected": "val#1'2",
+      "function": "split_dotenv_value"
+    },
+    {
+      "id": "DOT-VAL-05",
+      "spec_id": "SPEC-ENV-01",
+      "args": [
+        "   # only comment"
+      ],
+      "expected": "",
+      "function": "split_dotenv_value"
+    },
+    {
+      "id": "DOT-VAL-06",
+      "spec_id": "SPEC-ENV-01",
+      "args": [
+        null
+      ],
+      "raises": "ValueError",
+      "function": "split_dotenv_value"
+    },
+    {
+      "id": "DOT-VAL-07",
+      "spec_id": "SPEC-ENV-01",
+      "args": [
+        123
+      ],
+      "raises": "ValueError",
+      "function": "split_dotenv_value"
+    },
+    {
+      "id": "DOT-SUB-01",
+      "spec_id": "SPEC-ENV-01",
+      "args": [
+        "postgres://${DB_USER}:${DB_PORT:-5432}/app"
+      ],
+      "expected": [
+        {
+          "key": "DB_USER",
+          "has_default": false,
+          "default": null
+        },
+        {
+          "key": "DB_PORT",
+          "has_default": true,
+          "default": "5432"
+        }
+      ],
+      "function": "extract_substitutions"
+    },
+    {
+      "id": "DOT-SUB-02",
+      "spec_id": "SPEC-ENV-01",
+      "args": [
+        "${HOST-localhost}:${EMPTY:-}"
+      ],
+      "expected": [
+        {
+          "key": "HOST",
+          "has_default": true,
+          "default": "localhost"
+        },
+        {
+          "key": "EMPTY",
+          "has_default": true,
+          "default": ""
+        }
+      ],
+      "function": "extract_substitutions"
+    },
+    {
+      "id": "DOT-SUB-03",
+      "spec_id": "SPEC-ENV-01",
+      "args": [
+        "${API_KEY:?missing api key}"
+      ],
+      "expected": [
+        {
+          "key": "API_KEY",
+          "has_default": false,
+          "default": null
+        }
+      ],
+      "function": "extract_substitutions"
+    },
+    {
+      "id": "DOT-SUB-04",
+      "spec_id": "SPEC-ENV-01",
+      "args": [
+        "plain_value"
+      ],
+      "expected": [],
+      "function": "extract_substitutions"
+    },
+    {
+      "id": "DOT-SUB-05",
+      "spec_id": "SPEC-ENV-01",
+      "args": [
+        null
+      ],
+      "raises": "ValueError",
+      "function": "extract_substitutions"
+    },
+    {
+      "id": "DOT-SUB-06",
+      "spec_id": "SPEC-ENV-01",
+      "args": [
+        [
+          "VAR"
+        ]
+      ],
+      "raises": "ValueError",
+      "function": "extract_substitutions"
+    },
+    {
+      "id": "DOT-EXT-01",
+      "spec_id": "SPEC-ENV-02",
+      "args": [
+        ".env",
+        "DATABASE_URL=\"postgres://localhost/app\"\nexport PORT=8080 # server port\n# [auth]\n# API_KEY='secret\\'key'\n"
+      ],
+      "expected": {
+        "consumers": [],
+        "providers": [
+          {
+            "fact_id": "4d51e5c6573e",
+            "expr_hash": "916d64def10a",
+            "type": "boundary_providers",
+            "contract_kind": "env_var",
+            "key": "DATABASE_URL",
+            "boundary": "app_runtime",
+            "kind": "dotenv_declare",
+            "file": ".env",
+            "enclosing_qualname": "dotenv:root",
+            "line": 1,
+            "norm_snippet": "DATABASE_URL=\"postgres://localhost/app\"",
+            "origin": "static",
+            "metadata": {
+              "default": "postgres://localhost/app",
+              "commented": false
+            }
+          },
+          {
+            "fact_id": "f0f5af4b83f9",
+            "expr_hash": "892fd7ca7735",
+            "type": "boundary_providers",
+            "contract_kind": "env_var",
+            "key": "PORT",
+            "boundary": "app_runtime",
+            "kind": "dotenv_declare",
+            "file": ".env",
+            "enclosing_qualname": "dotenv:root",
+            "line": 2,
+            "norm_snippet": "export PORT=8080 # server port",
+            "origin": "static",
+            "metadata": {
+              "default": "8080",
+              "commented": false
+            }
+          },
+          {
+            "fact_id": "b482284a605d",
+            "expr_hash": "c4e7deafc3ae",
+            "type": "boundary_providers",
+            "contract_kind": "env_var",
+            "key": "API_KEY",
+            "boundary": "app_runtime",
+            "kind": "dotenv_commented_declare",
+            "file": ".env",
+            "enclosing_qualname": "dotenv:auth",
+            "line": 4,
+            "norm_snippet": "# API_KEY='secret\\'key'",
+            "origin": "static",
+            "metadata": {
+              "default": "secret'key",
+              "commented": true
+            }
+          }
+        ],
+        "blind_spots": []
+      },
+      "function": "extract_dotenv"
+    },
+    {
+      "id": "DOT-EXT-02",
+      "spec_id": "SPEC-ENV-02",
+      "args": [
+        ".env.prod",
+        "\ufeffAPP_ENV=production\n",
+        "worker_runtime"
+      ],
+      "expected": {
+        "consumers": [],
+        "providers": [
+          {
+            "fact_id": "f48b3bc68bcf",
+            "expr_hash": "3c4aabd7ba5f",
+            "type": "boundary_providers",
+            "contract_kind": "env_var",
+            "key": "APP_ENV",
+            "boundary": "worker_runtime",
+            "kind": "dotenv_declare",
+            "file": ".env.prod",
+            "enclosing_qualname": "dotenv:root",
+            "line": 1,
+            "norm_snippet": "APP_ENV=production",
+            "origin": "static",
+            "metadata": {
+              "default": "production",
+              "commented": false
+            }
+          }
+        ],
+        "blind_spots": []
+      },
+      "function": "extract_dotenv"
+    },
+    {
+      "id": "DOT-EXT-03",
+      "spec_id": "SPEC-ENV-02",
+      "args": [
+        ".env.example",
+        "# just a comment\n\n123BAD=foo\nVALID_1=bar\n"
+      ],
+      "expected": {
+        "consumers": [],
+        "providers": [
+          {
+            "fact_id": "ff75ed40599d",
+            "expr_hash": "5f0abf714401",
+            "type": "boundary_providers",
+            "contract_kind": "env_var",
+            "key": "VALID_1",
+            "boundary": "app_runtime",
+            "kind": "dotenv_declare",
+            "file": ".env.example",
+            "enclosing_qualname": "dotenv:root",
+            "line": 4,
+            "norm_snippet": "VALID_1=bar",
+            "origin": "static",
+            "metadata": {
+              "default": "bar",
+              "commented": false
+            }
+          }
+        ],
+        "blind_spots": []
+      },
+      "function": "extract_dotenv"
+    },
+    {
+      "id": "DOT-EXT-04",
+      "spec_id": "SPEC-ENV-02",
+      "args": [
+        ".env.dup",
+        "LOG_LEVEL=info\nLOG_LEVEL=debug\n"
+      ],
+      "expected": {
+        "consumers": [],
+        "providers": [
+          {
+            "fact_id": "639b06b50f78",
+            "expr_hash": "b562efabccd7",
+            "type": "boundary_providers",
+            "contract_kind": "env_var",
+            "key": "LOG_LEVEL",
+            "boundary": "app_runtime",
+            "kind": "dotenv_declare",
+            "file": ".env.dup",
+            "enclosing_qualname": "dotenv:root",
+            "line": 1,
+            "norm_snippet": "LOG_LEVEL=info",
+            "origin": "static",
+            "metadata": {
+              "default": "info",
+              "commented": false
+            }
+          },
+          {
+            "fact_id": "639b06b50f78#1",
+            "expr_hash": "05bc31069016",
+            "type": "boundary_providers",
+            "contract_kind": "env_var",
+            "key": "LOG_LEVEL",
+            "boundary": "app_runtime",
+            "kind": "dotenv_declare",
+            "file": ".env.dup",
+            "enclosing_qualname": "dotenv:root",
+            "line": 2,
+            "norm_snippet": "LOG_LEVEL=debug",
+            "origin": "static",
+            "metadata": {
+              "default": "debug",
+              "commented": false
+            }
+          }
+        ],
+        "blind_spots": []
+      },
+      "function": "extract_dotenv"
+    },
+    {
+      "id": "DOT-EXT-05",
+      "spec_id": "SPEC-ENV-02",
+      "args": [
+        "",
+        "KEY=val"
+      ],
+      "raises": "ValueError",
+      "function": "extract_dotenv"
+    },
+    {
+      "id": "DOT-EXT-06",
+      "spec_id": "SPEC-ENV-02",
+      "args": [
+        ".env",
+        null
+      ],
+      "raises": "ValueError",
+      "function": "extract_dotenv"
+    },
+    {
+      "id": "DOT-EXT-07",
+      "spec_id": "SPEC-ENV-02",
+      "args": [
+        ".env",
+        "KEY=val",
+        "   "
+      ],
+      "raises": "ValueError",
+      "function": "extract_dotenv"
+    }
+  ]
+}

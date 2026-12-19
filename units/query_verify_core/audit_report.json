@@ -1,0 +1,22 @@
+{
+  "role": "co_auditor",
+  "verdict": "PASS",
+  "rule_findings": [],
+  "ai_findings": [],
+  "unchecked": [],
+  "human_decisions": [],
+  "citations": [
+    {
+      "source": "units/query_verify_core/spec.md",
+      "quote": "Apply all `(field, pattern)` predicates with logical AND: exact match for `contract_kind`, `boundary`, `status`; `fnmatch.fnmatchcase` glob match for `file` and `key`."
+    },
+    {
+      "source": "units/query_verify_core/design.md",
+      "quote": "Sets `ok = len(invalid) == 0` and `exit_code = schema_core.EXIT_OK if ok else schema_core.EXIT_GATE_BLOCK` (`0` or `1`)."
+    },
+    {
+      "source": "units/query_verify_core/function_lock.json",
+      "quote": "{\"name\": \"verify_report_citations\", \"visibility\": \"public\", \"cc\": 4, \"nesting\": 1, \"lines\": 17}"
+    }
+  ]
+}

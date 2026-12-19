@@ -1,0 +1,13 @@
+{
+  "unit": "python_reader_core",
+  "shipped_path": "zhiyienv/readers/python_reader_core.py",
+  "shipped_sha256": "1e1a0498530c5e7e92a8df3312c9869b4ec2231757b8cf4cb85e7161e186695a",
+  "spec_sha256": "be0335e178557901aba03ef2c04bb65fa74c16be5d2fb3bfd826806067719b12",
+  "design_sha256": "0c92a63be5a7810b18388c4b89e5c0d17c0f1c7ed475d58d516fa3679f40ad12",
+  "cases_sha256": "ec3d72a26063eb8f269cc7e145da18a16b53a08fb3ef253e96587f75307d5918",
+  "tests_passed": 17,
+  "tests_total": 17,
+  "max_cc": 6,
+  "max_nesting": 3,
+  "max_non_empty_lines": 18
+}

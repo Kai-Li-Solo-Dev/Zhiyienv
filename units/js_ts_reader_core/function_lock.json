@@ -1,0 +1,16 @@
+[
+  {"name": "extract_js_ts_env", "visibility": "public", "cc": 5, "nesting": 2, "lines": 20},
+  {"name": "_validate_inputs", "visibility": "helper", "cc": 4, "nesting": 1, "lines": 6},
+  {"name": "_strip_comments", "visibility": "helper", "cc": 4, "nesting": 2, "lines": 12},
+  {"name": "_line_at", "visibility": "helper", "cc": 1, "nesting": 0, "lines": 3},
+  {"name": "_is_consumed", "visibility": "helper", "cc": 3, "nesting": 1, "lines": 5},
+  {"name": "_next_ordinal", "visibility": "helper", "cc": 1, "nesting": 0, "lines": 4},
+  {"name": "_add_consumer", "visibility": "helper", "cc": 2, "nesting": 0, "lines": 12},
+  {"name": "_scan_member_and_subscript", "visibility": "helper", "cc": 5, "nesting": 2, "lines": 20},
+  {"name": "_parse_destructure_fields", "visibility": "helper", "cc": 5, "nesting": 2, "lines": 15},
+  {"name": "_scan_destructuring", "visibility": "helper", "cc": 5, "nesting": 2, "lines": 18},
+  {"name": "_resolve_spawn_boundary", "visibility": "helper", "cc": 3, "nesting": 1, "lines": 6},
+  {"name": "_scan_spawn_providers", "visibility": "helper", "cc": 5, "nesting": 2, "lines": 20},
+  {"name": "_residual_snippet", "visibility": "helper", "cc": 4, "nesting": 1, "lines": 10},
+  {"name": "_scan_residual_taint", "visibility": "helper", "cc": 5, "nesting": 2, "lines": 18}
+]

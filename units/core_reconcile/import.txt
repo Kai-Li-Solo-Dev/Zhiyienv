@@ -1,4 +1,0 @@
-import hashlib
-
-DETAIL_SHADOWED = "declared with no read in scanned files; marked undecided due to dynamic/unresolved reader in boundary"
-DETAIL_REPO_BLIND = "declared with no read in scanned files; marked undecided due to unsupported/partial/unreadable files in repo"

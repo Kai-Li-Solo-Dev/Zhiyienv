@@ -1,0 +1,23 @@
+[
+  {"name": "extract_python_env", "visibility": "public", "cc": 5, "nesting": 2, "lines": 20},
+  {"name": "_validate_inputs", "visibility": "helper", "cc": 5, "nesting": 2, "lines": 10},
+  {"name": "_qualname_for", "visibility": "helper", "cc": 2, "nesting": 1, "lines": 4},
+  {"name": "_snippet_for", "visibility": "helper", "cc": 3, "nesting": 1, "lines": 5},
+  {"name": "_is_os_attr", "visibility": "helper", "cc": 4, "nesting": 1, "lines": 5},
+  {"name": "_is_env_expr", "visibility": "helper", "cc": 6, "nesting": 2, "lines": 12},
+  {"name": "_collect_aliases", "visibility": "helper", "cc": 6, "nesting": 3, "lines": 18},
+  {"name": "_collect_fn_defaults", "visibility": "helper", "cc": 5, "nesting": 3, "lines": 10},
+  {"name": "_extract_default", "visibility": "helper", "cc": 6, "nesting": 2, "lines": 12},
+  {"name": "_mark_tree", "visibility": "helper", "cc": 2, "nesting": 1, "lines": 4},
+  {"name": "_emit_consumer", "visibility": "helper", "cc": 4, "nesting": 2, "lines": 14},
+  {"name": "_scan_call_consumer", "visibility": "helper", "cc": 6, "nesting": 2, "lines": 16},
+  {"name": "_scan_subscript_in", "visibility": "helper", "cc": 6, "nesting": 2, "lines": 14},
+  {"name": "_extract_env_prefix", "visibility": "helper", "cc": 6, "nesting": 3, "lines": 13},
+  {"name": "_scan_pydantic_class", "visibility": "helper", "cc": 5, "nesting": 2, "lines": 16},
+  {"name": "_extract_argv", "visibility": "helper", "cc": 6, "nesting": 3, "lines": 14},
+  {"name": "_resolve_spawn_boundary", "visibility": "helper", "cc": 6, "nesting": 2, "lines": 16},
+  {"name": "_extract_inline_env_keys", "visibility": "helper", "cc": 6, "nesting": 2, "lines": 14},
+  {"name": "_scan_subprocess_call", "visibility": "helper", "cc": 6, "nesting": 2, "lines": 18},
+  {"name": "_walk_scope", "visibility": "helper", "cc": 6, "nesting": 3, "lines": 18},
+  {"name": "_scan_residual_taint", "visibility": "helper", "cc": 6, "nesting": 3, "lines": 18}
+]

@@ -1,0 +1,86 @@
+[
+  {
+    "name": "_validate_pipeline_args",
+    "visibility": "helper",
+    "cc": 5,
+    "nesting": 2,
+    "lines": 18
+  },
+  {
+    "name": "_build_contract_validators",
+    "visibility": "helper",
+    "cc": 4,
+    "nesting": 2,
+    "lines": 8
+  },
+  {
+    "name": "_init_coverage_copy",
+    "visibility": "helper",
+    "cc": 4,
+    "nesting": 2,
+    "lines": 10
+  },
+  {
+    "name": "_move_to_parse_error",
+    "visibility": "helper",
+    "cc": 4,
+    "nesting": 2,
+    "lines": 10
+  },
+  {
+    "name": "_match_extractor",
+    "visibility": "helper",
+    "cc": 4,
+    "nesting": 1,
+    "lines": 10
+  },
+  {
+    "name": "_run_single_extractor",
+    "visibility": "helper",
+    "cc": 4,
+    "nesting": 1,
+    "lines": 10
+  },
+  {
+    "name": "_run_extractors",
+    "visibility": "helper",
+    "cc": 5,
+    "nesting": 3,
+    "lines": 16
+  },
+  {
+    "name": "_ingest_all",
+    "visibility": "helper",
+    "cc": 2,
+    "nesting": 1,
+    "lines": 4
+  },
+  {
+    "name": "_build_unchecked_scope",
+    "visibility": "helper",
+    "cc": 5,
+    "nesting": 2,
+    "lines": 12
+  },
+  {
+    "name": "_make_error_result",
+    "visibility": "helper",
+    "cc": 2,
+    "nesting": 1,
+    "lines": 10
+  },
+  {
+    "name": "_finalize_success",
+    "visibility": "helper",
+    "cc": 3,
+    "nesting": 1,
+    "lines": 16
+  },
+  {
+    "name": "run_check_pipeline",
+    "visibility": "public",
+    "cc": 5,
+    "nesting": 1,
+    "lines": 22
+  }
+]

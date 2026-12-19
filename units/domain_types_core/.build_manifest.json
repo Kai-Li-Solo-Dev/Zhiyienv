@@ -1,0 +1,13 @@
+{
+  "unit": "domain_types_core",
+  "shipped_path": "zhiyienv/core/domain_types_core.py",
+  "shipped_sha256": "a17678bfcfd59522a481b10929946a80194e38cf0048d4f92762db632b9da5db",
+  "spec_sha256": "0f43596873b24aad37e20ae986ccae71ee5145bea90e4b447a190f2d038057e1",
+  "design_sha256": "ad49283666753dea0b09aae7137ca8b71d6b14263843e87eb4532abada7f115e",
+  "cases_sha256": "c6889be9b607841600cda7835ae1cc84c9edd475f89f347b3ecb2db8ad0a053c",
+  "tests_passed": 18,
+  "tests_total": 18,
+  "max_cc": 6,
+  "max_nesting": 3,
+  "max_non_empty_lines": 23
+}

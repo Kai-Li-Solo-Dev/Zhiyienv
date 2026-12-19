@@ -1,0 +1,17 @@
+[
+  {"name": "_require_non_empty_str", "visibility": "helper", "cc": 3, "nesting": 1, "lines": 4},
+  {"name": "_normalize_rel_path", "visibility": "helper", "cc": 2, "nesting": 1, "lines": 6},
+  {"name": "_match_manifest_rule", "visibility": "helper", "cc": 5, "nesting": 1, "lines": 9},
+  {"name": "_validate_exclude_dirs", "visibility": "helper", "cc": 3, "nesting": 1, "lines": 6},
+  {"name": "_validate_max_file_bytes", "visibility": "helper", "cc": 5, "nesting": 1, "lines": 6},
+  {"name": "_validate_mode", "visibility": "helper", "cc": 4, "nesting": 1, "lines": 6},
+  {"name": "_validate_zhiyienv_section", "visibility": "helper", "cc": 5, "nesting": 2, "lines": 12},
+  {"name": "_resolve_max_file_bytes", "visibility": "helper", "cc": 3, "nesting": 1, "lines": 6},
+  {"name": "_validate_contract_entry", "visibility": "helper", "cc": 4, "nesting": 1, "lines": 8},
+  {"name": "_validate_contracts", "visibility": "helper", "cc": 5, "nesting": 1, "lines": 8},
+  {"name": "is_excluded_dir", "visibility": "public", "cc": 3, "nesting": 1, "lines": 6},
+  {"name": "classify_unsupported_path", "visibility": "public", "cc": 2, "nesting": 1, "lines": 7},
+  {"name": "validate_config", "visibility": "public", "cc": 5, "nesting": 2, "lines": 13},
+  {"name": "is_tool_state_path", "visibility": "public", "cc": 2, "nesting": 0, "lines": 3},
+  {"name": "detect_legacy_root_files", "visibility": "public", "cc": 5, "nesting": 2, "lines": 7}
+]

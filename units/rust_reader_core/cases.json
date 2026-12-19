@@ -1,0 +1,316 @@
+{
+  "unit": "rust_reader_core",
+  "cases": [
+    {
+      "id": "RSR-VAL-01",
+      "args": [
+        "",
+        "env::var(\"A\")"
+      ],
+      "raises": "ValueError",
+      "function": "extract_rust_env"
+    },
+    {
+      "id": "RSR-VAL-02",
+      "args": [
+        "src/main.rs",
+        42
+      ],
+      "raises": "ValueError",
+      "function": "extract_rust_env"
+    },
+    {
+      "id": "RSR-CMT-01",
+      "args": [
+        "src/main.rs",
+        "// env::var(\"IGNORED\")\n/* std::env::var_os(\"ALSO\") */\n"
+      ],
+      "expected": {
+        "consumers": [],
+        "providers": [],
+        "blind_spots": [],
+        "parse_error": null
+      },
+      "function": "extract_rust_env"
+    },
+    {
+      "id": "RSR-CON-01",
+      "args": [
+        "src/main.rs",
+        "let v = env::var(\"DB_URL\").unwrap();"
+      ],
+      "expected": {
+        "consumers": [
+          {
+            "fact_id": "cdb6e30b59cb",
+            "expr_hash": "5e9fef0efbce",
+            "type": "boundary_consumers",
+            "contract_kind": "env_var",
+            "key": "DB_URL",
+            "boundary": "app_runtime",
+            "kind": "rust_env_var",
+            "file": "src/main.rs",
+            "enclosing_qualname": "<module>",
+            "line": 1,
+            "norm_snippet": "env::var(\"DB_URL\")",
+            "origin": "static",
+            "metadata": {
+              "had_default": false
+            }
+          }
+        ],
+        "providers": [],
+        "blind_spots": [],
+        "parse_error": null
+      },
+      "function": "extract_rust_env"
+    },
+    {
+      "id": "RSR-CON-02",
+      "args": [
+        "src/main.rs",
+        "let v = std::env::var_os(\"HOME_DIR\");"
+      ],
+      "expected": {
+        "consumers": [
+          {
+            "fact_id": "59a34d6a4357",
+            "expr_hash": "167c676030b0",
+            "type": "boundary_consumers",
+            "contract_kind": "env_var",
+            "key": "HOME_DIR",
+            "boundary": "app_runtime",
+            "kind": "rust_env_var_os",
+            "file": "src/main.rs",
+            "enclosing_qualname": "<module>",
+            "line": 1,
+            "norm_snippet": "std::env::var_os(\"HOME_DIR\")",
+            "origin": "static",
+            "metadata": {
+              "had_default": false
+            }
+          }
+        ],
+        "providers": [],
+        "blind_spots": [],
+        "parse_error": null
+      },
+      "function": "extract_rust_env"
+    },
+    {
+      "id": "RSR-CON-03",
+      "args": [
+        "src/main.rs",
+        "let v = option_env!(\"CARGO_PKG_VERSION\");"
+      ],
+      "expected": {
+        "consumers": [
+          {
+            "fact_id": "d023a0091d5f",
+            "expr_hash": "74befca93b4a",
+            "type": "boundary_consumers",
+            "contract_kind": "env_var",
+            "key": "CARGO_PKG_VERSION",
+            "boundary": "app_runtime",
+            "kind": "rust_option_env_macro",
+            "file": "src/main.rs",
+            "enclosing_qualname": "<module>",
+            "line": 1,
+            "norm_snippet": "option_env!(\"CARGO_PKG_VERSION\")",
+            "origin": "static",
+            "metadata": {
+              "had_default": true
+            }
+          }
+        ],
+        "providers": [],
+        "blind_spots": [],
+        "parse_error": null
+      },
+      "function": "extract_rust_env"
+    },
+    {
+      "id": "RSR-CON-04",
+      "args": [
+        "src/main.rs",
+        "let v = env!(\"OUT_DIR\");"
+      ],
+      "expected": {
+        "consumers": [
+          {
+            "fact_id": "e1cc1f171e28",
+            "expr_hash": "904e9be90103",
+            "type": "boundary_consumers",
+            "contract_kind": "env_var",
+            "key": "OUT_DIR",
+            "boundary": "app_runtime",
+            "kind": "rust_env_macro",
+            "file": "src/main.rs",
+            "enclosing_qualname": "<module>",
+            "line": 1,
+            "norm_snippet": "env!(\"OUT_DIR\")",
+            "origin": "static",
+            "metadata": {
+              "had_default": false
+            }
+          }
+        ],
+        "providers": [],
+        "blind_spots": [],
+        "parse_error": null
+      },
+      "function": "extract_rust_env"
+    },
+    {
+      "id": "RSR-PRV-01",
+      "args": [
+        "src/main.rs",
+        "Command::new(\"git\").env(\"GIT_PAGER\", \"cat\").status();"
+      ],
+      "expected": {
+        "consumers": [],
+        "providers": [
+          {
+            "fact_id": "962af0b22079",
+            "expr_hash": "17d6ea578b80",
+            "type": "boundary_providers",
+            "contract_kind": "env_var",
+            "key": "GIT_PAGER",
+            "boundary": "external_process",
+            "kind": "rust_command_env",
+            "file": "src/main.rs",
+            "enclosing_qualname": "<module>",
+            "line": 1,
+            "norm_snippet": "Command::new(\"git\").env(\"GIT_PAGER\", \"cat\")",
+            "origin": "static",
+            "metadata": {
+              "spawn_fn": "Command::new"
+            }
+          }
+        ],
+        "blind_spots": [],
+        "parse_error": null
+      },
+      "function": "extract_rust_env"
+    },
+    {
+      "id": "RSR-PRV-02",
+      "args": [
+        "src/main.rs",
+        "Command::new(\"python3\").env(\"PYTHONPATH\", \"/app\").status();"
+      ],
+      "expected": {
+        "consumers": [],
+        "providers": [
+          {
+            "fact_id": "28b30797efc3",
+            "expr_hash": "a4f749b30086",
+            "type": "boundary_providers",
+            "contract_kind": "env_var",
+            "key": "PYTHONPATH",
+            "boundary": "child_process:python3",
+            "kind": "rust_command_env",
+            "file": "src/main.rs",
+            "enclosing_qualname": "<module>",
+            "line": 1,
+            "norm_snippet": "Command::new(\"python3\").env(\"PYTHONPATH\", \"/app\")",
+            "origin": "static",
+            "metadata": {
+              "spawn_fn": "Command::new"
+            }
+          }
+        ],
+        "blind_spots": [],
+        "parse_error": null
+      },
+      "function": "extract_rust_env"
+    },
+    {
+      "id": "RSR-BLD-01",
+      "args": [
+        "src/main.rs",
+        "let v = env::var(key_name);"
+      ],
+      "expected": {
+        "consumers": [],
+        "providers": [],
+        "blind_spots": [
+          {
+            "fact_id": "d82c1c188676",
+            "expr_hash": "a5bd47cf8e35",
+            "type": "boundary_blind_spots",
+            "contract_kind": "env_var",
+            "rule_id": "residual_env_taint",
+            "file": "src/main.rs",
+            "enclosing_qualname": "<module>",
+            "line": 1,
+            "norm_snippet": "env::var(key_name)",
+            "boundary": "app_runtime",
+            "detail": "Unproven env reference: env::var(key_name)",
+            "runtime_evidence": []
+          }
+        ],
+        "parse_error": null
+      },
+      "function": "extract_rust_env"
+    },
+    {
+      "id": "RSR-BLD-02",
+      "args": [
+        "src/main.rs",
+        "let v = std::env::var_os(&k);"
+      ],
+      "expected": {
+        "consumers": [],
+        "providers": [],
+        "blind_spots": [
+          {
+            "fact_id": "31fcb88a00d8",
+            "expr_hash": "ed280b75a2b0",
+            "type": "boundary_blind_spots",
+            "contract_kind": "env_var",
+            "rule_id": "residual_env_taint",
+            "file": "src/main.rs",
+            "enclosing_qualname": "<module>",
+            "line": 1,
+            "norm_snippet": "std::env::var_os(&k)",
+            "boundary": "app_runtime",
+            "detail": "Unproven env reference: std::env::var_os(&k)",
+            "runtime_evidence": []
+          }
+        ],
+        "parse_error": null
+      },
+      "function": "extract_rust_env"
+    },
+    {
+      "id": "RSR-BLD-03",
+      "args": [
+        "src/main.rs",
+        "for (k, v) in env::vars() {}"
+      ],
+      "expected": {
+        "consumers": [],
+        "providers": [],
+        "blind_spots": [
+          {
+            "fact_id": "681fd85a4625",
+            "expr_hash": "8f85b1f987be",
+            "type": "boundary_blind_spots",
+            "contract_kind": "env_var",
+            "rule_id": "residual_env_taint",
+            "file": "src/main.rs",
+            "enclosing_qualname": "<module>",
+            "line": 1,
+            "norm_snippet": "env::vars()",
+            "boundary": "app_runtime",
+            "detail": "Unproven env reference: env::vars()",
+            "runtime_evidence": []
+          }
+        ],
+        "parse_error": null
+      },
+      "function": "extract_rust_env"
+    }
+  ]
+}

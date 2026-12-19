@@ -1,0 +1,245 @@
+{
+  "unit": "intake_receiver_core",
+  "cases": [
+    {
+      "id": "INT-01",
+      "function": "receive_ingest_bundle",
+      "args": [
+        {
+          "contract_kind": "env_var",
+          "source_name": "pytest_run",
+          "residual_taint_checked": false,
+          "records": [
+            null,
+            {
+              "action": "consumer",
+              "fact": {
+                "fact_id": "49788be401da",
+                "expr_hash": "5a18a2845f15",
+                "type": "boundary_consumers",
+                "contract_kind": "env_var",
+                "key": "API_KEY",
+                "boundary": "app_runtime",
+                "kind": "ingest_get",
+                "file": "app.py",
+                "enclosing_qualname": "main",
+                "line": 10,
+                "norm_snippet": "get(API_KEY)",
+                "origin": "ingest",
+                "metadata": {}
+              },
+              "evidence": {
+                "key": "API_KEY",
+                "op": "get",
+                "was_set": true,
+                "source_name": "pytest_run",
+                "caller_file": "app.py",
+                "caller_qualname": "main"
+              }
+            },
+            {
+              "action": "evidence_only",
+              "evidence": {
+                "key": "DYNAMIC",
+                "caller_file": "app.py",
+                "caller_qualname": "load_cfg"
+              }
+            }
+          ]
+        },
+        {
+          "env_var": {
+            "mode": "identity"
+          }
+        }
+      ],
+      "expected": {
+        "contract_kind": "env_var",
+        "source_name": "pytest_run",
+        "residual_taint_checked": false,
+        "consumers": [
+          {
+            "fact_id": "49788be401da",
+            "expr_hash": "5a18a2845f15",
+            "type": "boundary_consumers",
+            "contract_kind": "env_var",
+            "key": "API_KEY",
+            "boundary": "app_runtime",
+            "kind": "ingest_get",
+            "file": "app.py",
+            "enclosing_qualname": "main",
+            "line": 10,
+            "norm_snippet": "get(API_KEY)",
+            "origin": "ingest",
+            "metadata": {}
+          }
+        ],
+        "providers": [],
+        "runtime_evidence": [
+          {
+            "key": "API_KEY",
+            "op": "get",
+            "was_set": true,
+            "source_name": "pytest_run",
+            "caller_file": "app.py",
+            "caller_qualname": "main"
+          },
+          {
+            "key": "DYNAMIC",
+            "caller_file": "app.py",
+            "caller_qualname": "load_cfg"
+          }
+        ],
+        "unchecked": [
+          {
+            "item": "ingest:pytest_run",
+            "reason": "residual_taint_checked=false"
+          }
+        ]
+      }
+    },
+    {
+      "id": "INT-02",
+      "function": "receive_ingest_bundle",
+      "args": [
+        {
+          "contract_kind": "env_var",
+          "source_name": "prod_trace",
+          "residual_taint_checked": true,
+          "records": []
+        },
+        {
+          "env_var": {
+            "filter_ingest_record": "passthrough"
+          }
+        }
+      ],
+      "expected": {
+        "contract_kind": "env_var",
+        "source_name": "prod_trace",
+        "residual_taint_checked": true,
+        "consumers": [],
+        "providers": [],
+        "runtime_evidence": [],
+        "unchecked": []
+      }
+    },
+    {
+      "id": "INT-03",
+      "function": "receive_ingest_bundle",
+      "args": [
+        {
+          "contract_kind": "unknown_kind",
+          "source_name": "pytest_run",
+          "residual_taint_checked": true,
+          "records": []
+        },
+        {
+          "env_var": {
+            "mode": "identity"
+          }
+        }
+      ],
+      "raises": "ValueError"
+    },
+    {
+      "id": "INT-04",
+      "function": "merge_intake",
+      "args": [
+        [
+          {
+            "consumers": [
+              {
+                "fact_id": "49788be401da",
+                "key": "API_KEY",
+                "origin": "static"
+              }
+            ],
+            "providers": [
+              {
+                "fact_id": "447424134c3d",
+                "key": "API_KEY",
+                "origin": "static"
+              }
+            ],
+            "blind_spots": [
+              {
+                "fact_id": "b96931846c4b",
+                "rule_id": "dynamic_env_key"
+              }
+            ]
+          }
+        ],
+        [
+          {
+            "consumers": [
+              {
+                "fact_id": "49788be401da",
+                "key": "API_KEY",
+                "origin": "ingest"
+              }
+            ],
+            "providers": [],
+            "runtime_evidence": [
+              {
+                "key": "API_KEY",
+                "caller_file": "app.py",
+                "caller_qualname": "main"
+              }
+            ],
+            "unchecked": [
+              {
+                "item": "ingest:pytest_run",
+                "reason": "residual_taint_checked=false"
+              }
+            ]
+          }
+        ]
+      ],
+      "expected": {
+        "consumers": [
+          {
+            "fact_id": "49788be401da",
+            "key": "API_KEY",
+            "origin": "static"
+          }
+        ],
+        "providers": [
+          {
+            "fact_id": "447424134c3d",
+            "key": "API_KEY",
+            "origin": "static"
+          }
+        ],
+        "blind_spots": [
+          {
+            "fact_id": "b96931846c4b",
+            "rule_id": "dynamic_env_key"
+          }
+        ],
+        "runtime_evidence": [
+          {
+            "key": "API_KEY",
+            "caller_file": "app.py",
+            "caller_qualname": "main"
+          }
+        ],
+        "unchecked": [
+          {
+            "item": "ingest:pytest_run",
+            "reason": "residual_taint_checked=false"
+          }
+        ]
+      }
+    },
+    {
+      "id": "INT-05",
+      "function": "merge_intake",
+      "args": [
+        "not_a_list",
+        []
+      ],
+      "raises": "ValueError"
+    }
+  ]
+}

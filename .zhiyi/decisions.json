@@ -1,0 +1,42 @@
+[
+  {
+    "id": "HD-ENV-1",
+    "scope": "repo",
+    "topic": "Unified .zhiyienv/ state dir + root zhiyienv.toml; legacy root decision file fails closed exit 2 instructing delete and re-decide",
+    "fingerprint": "3cfaca7f359c4efa",
+    "status": "confirmed",
+    "resolution": "Unified .zhiyienv/ state dir + root zhiyienv.toml; legacy root decision file fails closed exit 2 instructing delete and re-decide",
+    "actor": "human",
+    "round": 1
+  },
+  {
+    "id": "HD-ENV-2",
+    "scope": "repo",
+    "topic": "code_spawn never auto-satisfies app_runtime; literal repo/module target -> child_process:<target>, external cmd -> external_process, dynamic/indirect -> blind_spot",
+    "fingerprint": "9a8d25f360a6c304",
+    "status": "confirmed",
+    "resolution": "code_spawn never auto-satisfies app_runtime; literal repo/module target -> child_process:<target>, external cmd -> external_process, dynamic/indirect -> blind_spot",
+    "actor": "human",
+    "round": 1
+  },
+  {
+    "id": "HD-ENV-3",
+    "scope": "repo",
+    "topic": "TTY-only decide_guard_adapter as speed bump with approver + decision_fp + --revoke; real tamper anchor is Zhiyi guard hook + CODEOWNERS + CI",
+    "fingerprint": "f0540b659aafbefc",
+    "status": "confirmed",
+    "resolution": "TTY-only decide_guard_adapter as speed bump with approver + decision_fp + --revoke; real tamper anchor is Zhiyi guard hook + CODEOWNERS + CI",
+    "actor": "human",
+    "round": 1
+  },
+  {
+    "id": "HD-ENV-4",
+    "scope": "repo",
+    "topic": "Zhiyiline runtime ingest requires 8-field record schema; drops stdlib_or_runner; attaches runtime_evidence[] to matching static blind spots without auto-clearing; third_party_sdk advisory unless was_set=true or strict_third_party_env=true",
+    "fingerprint": "651b48f1fe466b87",
+    "status": "confirmed",
+    "resolution": "Zhiyiline runtime ingest requires 8-field record schema; drops stdlib_or_runner; attaches runtime_evidence[] to matching static blind spots without auto-clearing; third_party_sdk advisory unless was_set=true or strict_third_party_env=true",
+    "actor": "human",
+    "round": 1
+  }
+]

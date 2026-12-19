@@ -1,0 +1,23 @@
+{
+  "unit": "schema_core",
+  "cases": [
+    {
+      "id": "ACC-SCH-01",
+      "spec_id": "SPEC-SCH-02",
+      "kind": "paper",
+      "description": "Line insertion does not alter compute_fact_id; expression change alters compute_expr_hash independently."
+    },
+    {
+      "id": "ACC-SCH-02",
+      "spec_id": "SPEC-SCH-03",
+      "kind": "paper",
+      "description": "make_decision rejects mismatched decision_fp fail-closed; make_blind_spot preserves runtime_evidence list."
+    },
+    {
+      "id": "ACC-SCH-03",
+      "spec_id": "SPEC-SCH-04",
+      "kind": "paper",
+      "description": "validate_pack_budget rejects >4096 bytes or >10 list items; make_fact_envelope enforces Zhiyi _VALID_STATUSES."
+    }
+  ]
+}
