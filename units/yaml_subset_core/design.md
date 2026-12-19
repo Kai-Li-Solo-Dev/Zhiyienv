@@ -1,11 +1,16 @@
-# Design: `yaml_subset_core`
+# Unit Design: `yaml_subset_core`
 
-- **Target Module**: `zhiyienv/readers/yaml_subset_core.py`
-- **Layer**: Layer 1 (Zero I/O, Pure Python 3.11+ stdlib: `re`)
-- **Upstream Imports**: `from zhiyienv.core import schema_core`
-- **Complexity Budget**: Every function `CC <= 6`, `nesting <= 3`, `lines <= 25`; module `<= 350` lines.
+- **Module**: `zhiyienv/readers/yaml_subset_core.py`
+- **Layer**: Layer 1 (Zero I/O, Pure Python 3.11+ stdlib `re` only)
+- **Dependencies**: `zhiyienv.core.schema_core`
+- **Complexity Budget**: `CC <= 6`, `nesting <= 3`, `lines <= 25` per function, `<= 350` lines total.
 
-## Key Rules
-1. **Flat scalar flow sequences** (`branches: [main]`, `python-version: ["3.12", "3.13"]`, `empty: []`): parsed into Python `list[str]` with **ZERO** blind spots! Nested/malformed `[...]` (containing `{` or `[` inside `[...]`) emits `unsupported YAML flow sequence '[...]' at line {line_no}`.
-2. **Block scalars** (`|`, `|-`, `|+`, `>`, `>-`, `>+`): `_consume_block_scalar` consumes all indented body lines (`indent > header_indent` + blank lines) into a multiline `str` value in `data` and skips those lines in both `detect_unsupported_yaml` and `_tokenize_lines` so shell/script lines never trigger false `invalid YAML indentation` errors. Emits ONE `unsupported block scalar script construct at line {line_no}` ONLY when the body contains `"export "`.
-3. Still fails closed on anchors `&`, aliases `*`, merge keys `<<:`, flow mappings `{...}` (excluding `${...}` / `${{...}}`), and multi-doc `---`.
+## Public API (`SPEC-YML-01`)
+1. `detect_unsupported_yaml(content: str, file_path: str, scope_id: str = "yaml") -> list[dict]`
+   - Tracks block scalars (`|`, `|-`, `|+`, `>`, `>-`, `>+`). Inside block scalars, ignores YAML punctuation (`{...}`, `&`, `*`, `---`) as literal text, but fails closed (`rule_id="yaml_unsupported_construct"`, `detail="block_scalar_export"`) if any body line contains `"export "`.
+   - Outside block scalars, strips `${{...}}`, `${...}`, quoted strings, and unquoted `# ...` comments; fails closed on `---` (`multi_doc_separator`), `<<:` (`merge_key`), `&<name>` (`yaml_anchor`), `*<name>` (`yaml_alias`), `{`/`}` (`flow_mapping`), and nested flow sequences `[[...]]` (`nested_flow_sequence`).
+   - Emits `schema_core.make_blind_spot(rule_id="yaml_unsupported_construct", scope_id=scope_id, file_path=file_path, enclosing_qualname=scope_id, line=line_no, norm_snippet=schema_core.normalize_snippet(raw_line), detail=detail, ordinal=ordinal)`.
+2. `parse_yaml_subset(content: str, file_path: str, scope_id: str = "yaml") -> dict`
+   - Calls `detect_unsupported_yaml` first; if any blind spots found, returns `{"data": {}, "line_map": {}, "blind_spots": spots}`.
+   - Supports indentation-based mappings, sequences (`- item`, `- key: val`), flat scalar flow sequences (`[main]`, `["3.12", "3.13"]`, `[]`), and block scalars (`|`, `|-`, `|+`, `>`, `>-`, `>+`).
+   - Returns `{"data": data, "line_map": line_map, "blind_spots": []}`.

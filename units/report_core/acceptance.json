@@ -1,0 +1,17 @@
+{
+  "unit": "report_core",
+  "cases": [
+    {
+      "id": "ACC-SPEC-RPT-01",
+      "spec_id": "SPEC-RPT-01",
+      "kind": "paper",
+      "description": "Verify SPEC-RPT-01"
+    },
+    {
+      "id": "ACC-SPEC-RPT-02",
+      "spec_id": "SPEC-RPT-02",
+      "kind": "paper",
+      "description": "Verify SPEC-RPT-02"
+    }
+  ]
+}

@@ -1,0 +1,13 @@
+{
+  "unit": "report_core",
+  "shipped_path": "zhiyienv/core/report_core.py",
+  "shipped_sha256": "762cf0392091f8eab821eab2c8ca30d7123e56d7783f3a6090b3a21dcd28afee",
+  "spec_sha256": "4863bc968bcb858c1f86f26bca9cd10f69c13e188700fa6f460505e7431fe90e",
+  "design_sha256": "5adadc551b9cb9854d3ce416daaf73b1f9730f105bae72cb2610d0bb292cb48a",
+  "cases_sha256": "f136794c6d4d880963eea47ca7656ea44256d040b39445ee99921fa982a71860",
+  "tests_passed": 5,
+  "tests_total": 5,
+  "max_cc": 6,
+  "max_nesting": 3,
+  "max_non_empty_lines": 22
+}

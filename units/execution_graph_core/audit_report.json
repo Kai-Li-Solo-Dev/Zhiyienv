@@ -1,0 +1,16 @@
+{
+  "role": "co_auditor",
+  "unit": "execution_graph_core",
+  "verdict": "PASS",
+  "findings": [],
+  "rule_findings": [],
+  "ai_findings": [],
+  "unchecked": [],
+  "human_decisions": [],
+  "citations": [
+    {
+      "source": "units/execution_graph_core/spec.md",
+      "quote": "build_execution_graph(consumers: list[dict], providers: list[dict], launch_edges: list[dict], scanned_files: list[str], spawn_boundaries: dict[str, str] | None = None) -> dict"
+    }
+  ]
+}

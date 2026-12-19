@@ -1,0 +1,107 @@
+[
+  {
+    "name": "_clean_non_empty_list",
+    "visibility": "helper",
+    "cc": 4,
+    "nesting": 2,
+    "lines": 8
+  },
+  {
+    "name": "_normalize_unchecked",
+    "visibility": "helper",
+    "cc": 4,
+    "nesting": 1,
+    "lines": 8
+  },
+  {
+    "name": "_normalize_evidence",
+    "visibility": "helper",
+    "cc": 4,
+    "nesting": 1,
+    "lines": 9
+  },
+  {
+    "name": "_verdict_to_finding",
+    "visibility": "helper",
+    "cc": 3,
+    "nesting": 1,
+    "lines": 15
+  },
+  {
+    "name": "_blind_spot_to_finding",
+    "visibility": "helper",
+    "cc": 5,
+    "nesting": 0,
+    "lines": 17
+  },
+  {
+    "name": "_collect_findings",
+    "visibility": "helper",
+    "cc": 5,
+    "nesting": 2,
+    "lines": 16
+  },
+  {
+    "name": "build_fact_envelope",
+    "visibility": "public",
+    "cc": 1,
+    "nesting": 0,
+    "lines": 14
+  },
+  {
+    "name": "build_error_envelope",
+    "visibility": "public",
+    "cc": 4,
+    "nesting": 1,
+    "lines": 14
+  },
+  {
+    "name": "_resolve_report_status",
+    "visibility": "helper",
+    "cc": 3,
+    "nesting": 1,
+    "lines": 7
+  },
+  {
+    "name": "_format_finding_lines",
+    "visibility": "helper",
+    "cc": 2,
+    "nesting": 1,
+    "lines": 9
+  },
+  {
+    "name": "_format_unchecked_lines",
+    "visibility": "helper",
+    "cc": 2,
+    "nesting": 1,
+    "lines": 6
+  },
+  {
+    "name": "render_text_report",
+    "visibility": "public",
+    "cc": 1,
+    "nesting": 0,
+    "lines": 13
+  },
+  {
+    "name": "_collect_inventory_keys",
+    "visibility": "helper",
+    "cc": 3,
+    "nesting": 2,
+    "lines": 8
+  },
+  {
+    "name": "_collect_inventory_scopes",
+    "visibility": "helper",
+    "cc": 5,
+    "nesting": 2,
+    "lines": 17
+  },
+  {
+    "name": "render_inventory",
+    "visibility": "public",
+    "cc": 1,
+    "nesting": 0,
+    "lines": 23
+  }
+]

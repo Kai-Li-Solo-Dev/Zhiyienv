@@ -1,51 +1,86 @@
 [
   {
-    "name": "_validate_workflow_inputs",
-    "visibility": "helper",
-    "cc": 3,
-    "nesting": 1,
-    "lines": 6
+    "name": "extract_gha_workflow",
+    "visibility": "public",
+    "cc": 4,
+    "nesting": 2,
+    "lines": 24
   },
   {
-    "name": "_extract_env_block",
+    "name": "_process_job",
+    "visibility": "helper",
+    "cc": 4,
+    "nesting": 2,
+    "lines": 22
+  },
+  {
+    "name": "_process_step",
+    "visibility": "helper",
+    "cc": 5,
+    "nesting": 2,
+    "lines": 24
+  },
+  {
+    "name": "_extract_env_providers",
     "visibility": "helper",
     "cc": 4,
     "nesting": 2,
     "lines": 18
   },
   {
-    "name": "_collect_step_env_providers",
+    "name": "_extract_expr_consumers",
     "visibility": "helper",
-    "cc": 4,
+    "cc": 6,
+    "nesting": 3,
+    "lines": 20
+  },
+  {
+    "name": "_scan_expr_string",
+    "visibility": "helper",
+    "cc": 3,
+    "nesting": 2,
+    "lines": 16
+  },
+  {
+    "name": "_process_step_run",
+    "visibility": "helper",
+    "cc": 6,
+    "nesting": 3,
+    "lines": 24
+  },
+  {
+    "name": "_classify_run_line",
+    "visibility": "helper",
+    "cc": 6,
+    "nesting": 2,
+    "lines": 24
+  },
+  {
+    "name": "_classify_python_cmd",
+    "visibility": "helper",
+    "cc": 5,
+    "nesting": 2,
+    "lines": 16
+  },
+  {
+    "name": "_classify_cargo_cmd",
+    "visibility": "helper",
+    "cc": 3,
+    "nesting": 1,
+    "lines": 10
+  },
+  {
+    "name": "_lookup_line",
+    "visibility": "helper",
+    "cc": 3,
     "nesting": 2,
     "lines": 8
   },
   {
-    "name": "_collect_env_providers",
+    "name": "_next_ordinal",
     "visibility": "helper",
-    "cc": 5,
-    "nesting": 3,
-    "lines": 14
-  },
-  {
-    "name": "_scan_str_expressions",
-    "visibility": "helper",
-    "cc": 2,
-    "nesting": 1,
-    "lines": 18
-  },
-  {
-    "name": "_collect_expr_consumers",
-    "visibility": "helper",
-    "cc": 6,
-    "nesting": 2,
-    "lines": 18
-  },
-  {
-    "name": "extract_gha_workflow",
-    "visibility": "public",
     "cc": 1,
     "nesting": 0,
-    "lines": 12
+    "lines": 5
   }
 ]

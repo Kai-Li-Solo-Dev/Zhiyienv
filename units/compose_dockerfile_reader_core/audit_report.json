@@ -1,0 +1,16 @@
+{
+  "role": "co_auditor",
+  "unit": "compose_dockerfile_reader_core",
+  "verdict": "PASS",
+  "findings": [],
+  "unchecked": [],
+  "human_decisions": [],
+  "citations": [
+    {
+      "source": "units/compose_dockerfile_reader_core/spec.md",
+      "quote": "Layer 1 (Zero I/O, Pure Python 3.11+ stdlib)"
+    }
+  ],
+  "rule_findings": [],
+  "ai_findings": []
+}

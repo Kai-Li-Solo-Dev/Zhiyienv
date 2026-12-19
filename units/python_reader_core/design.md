@@ -1,15 +1,13 @@
-# Design: `python_reader_core`
+# Design: `python_reader_core` (`zhiyienv/readers/python_reader_core.py`)
 
-- **Module**: `zhiyienv/readers/python_reader_core.py`
-- **Imports**: `from __future__ import annotations`, `ast`, `from zhiyienv.core import schema_core`
-- **Budget**: `CC <= 6`, `nesting <= 3`, `lines <= 25` per function, `<= 350` lines total.
+- **Layer**: Layer 1 (Pure Python 3.11+ stdlib `ast`, Zero I/O)
+- **Dependencies**: `zhiyienv.core.schema_core` (`make_consumer`, `make_provider`, `make_launch_edge`, `make_blind_spot`, `normalize_snippet`)
+- **Complexity Budget**: Every function `CC <= 6`, `nesting <= 3`, `lines <= 25`; summed function lines `<= 290`, total module `<= 350` lines.
 
-## Public API
-- `extract_python_env(file_path: str, content: str, wrapper_calls: list[str] | None = None, spawn_boundaries: dict | None = None) -> dict`
-
-## Key Contracts
-1. **Consumers**: `os.getenv`, `os.environ.get`, `os.environ["K"]` (`ast.Load`), `"K" in os.environ`, `os.environ.pop`, Pydantic `BaseSettings`, configured `wrapper_calls`, plus local alias fixpoint (`Assign`, `IfExp`, `BoolOp`, `NamedExpr`, fn defaults).
-2. **Proven In-Process Env Mutations (No Consumer, No Blind Spot)**:
-   - `os.environ["K"] = v` (`ast.Subscript` with `ast.Store`), `del os.environ["K"]` (`ast.Del`), and `os.environ.setdefault("K", v)` with non-empty literal string key `"K"`: mark the node and its env target in `consumed_ids` so residual taint does NOT emit `residual_env_taint`.
-3. **Subprocess `code_spawn` (`HD-ENV-2`)**: pure `dict(os.environ)` passthrough, inline `dict(os.environ, K=v)` / `{**os.environ, "K": v}` providers, `indirect_spawn_env`, `dynamic_spawn_target`.
-4. **Residual Taint Pass**: any unconsumed reference to `os.environ` / `os.getenv` / tracked alias emits `residual_env_taint`.
+## Architecture & Data Flow
+1. `extract_python_env(file_path: str, content: str, wrapper_calls: list[str] | None = None, spawn_boundaries: dict | None = None) -> dict`:
+   - Calls `ast.parse(content, filename=file_path)`; on `SyntaxError`/`ValueError`, returns empty buckets with `parse_error`.
+   - `spawn_boundaries` is accepted for config compatibility and checked in `_handle_subprocess_call` / `_resolve_argv_target` if a subprocess call matches a configured target; otherwise graph-level `spawn_boundaries` is applied in `execution_graph_core`.
+2. Pass 1 (`_collect_imports`, `_collect_alias_edges`) + Pass 2 (`_propagate_aliases`, `_expr_env_kind`, `_is_env_ref`).
+3. Pass 3: proven mutations (`_handle_proven_mutation`), consumers (`_handle_env_call`, `_handle_subscript_or_in`, `_handle_pydantic_class`), subprocess inline `dict(os.environ, K=v)` / `{**os.environ, "K": v}` providers + `launch_edge` (`_handle_subprocess_call`, `_extract_inline_env`, `_resolve_argv_target`).
+4. Pass 4: mandatory residual taint pass (`_emit_residual_taint`).

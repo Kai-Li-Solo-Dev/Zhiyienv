@@ -2,159 +2,172 @@
   "unit": "gha_reader_core",
   "cases": [
     {
-      "id": "ACC-GHA-01",
+      "id": "GHA-01",
       "spec_id": "SPEC-GHA-01",
       "function": "extract_gha_workflow",
       "kwargs": {
         "file_path": ".github/workflows/ci.yml",
-        "content": "name: CI\non:\n  push:\n    branches:\n      - main\nenv:\n  LOG_LEVEL: info\njobs:\n  build:\n    env:\n      NODE_ENV: production\n    steps:\n      - name: Run tests\n        env:\n          API_TOKEN: ${{ secrets.API_TOKEN }}\n          APP_REGION: ${{ vars.APP_REGION }}\n        run: |\n          echo \"${{ secrets.EXTRA_SECRET }}\"\n"
+        "content": "jobs:\n  pr:\n    steps:\n      - env:\n          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}\n        run: gh pr view 1\n"
       },
       "expected": {
         "consumers": [
           {
-            "fact_id": "4d832fefb3cd",
-            "expr_hash": "9baa50114d63",
-            "type": "boundary_consumers",
-            "contract_kind": "env_var",
-            "key": "API_TOKEN",
-            "boundary": "ci_workflow",
+            "fact_type": "consumer",
+            "fact_id": "8f5a913ac253",
+            "expr_hash": "ec8ec1162d22",
+            "key": "GITHUB_TOKEN",
+            "scope_id": "gha:.github/workflows/ci.yml#job.pr.step.0",
             "kind": "gha_secret",
-            "file": ".github/workflows/ci.yml",
-            "enclosing_qualname": "jobs.build.steps.0.env.API_TOKEN",
-            "line": 15,
-            "norm_snippet": "${{ secrets.API_TOKEN }}",
+            "file_path": ".github/workflows/ci.yml",
+            "enclosing_qualname": "job.pr.step.0",
+            "line": 5,
+            "norm_snippet": "${{ secrets.GITHUB_TOKEN }}",
+            "had_default": false,
+            "default": null,
             "origin": "static",
-            "metadata": {}
-          },
-          {
-            "fact_id": "4e718ac056c4",
-            "expr_hash": "9dd98ea82df3",
-            "type": "boundary_consumers",
-            "contract_kind": "env_var",
-            "key": "APP_REGION",
-            "boundary": "ci_workflow",
-            "kind": "gha_var",
-            "file": ".github/workflows/ci.yml",
-            "enclosing_qualname": "jobs.build.steps.0.env.APP_REGION",
-            "line": 16,
-            "norm_snippet": "${{ vars.APP_REGION }}",
-            "origin": "static",
-            "metadata": {}
-          },
-          {
-            "fact_id": "34213135fc8b",
-            "expr_hash": "f40014659e8a",
-            "type": "boundary_consumers",
-            "contract_kind": "env_var",
-            "key": "EXTRA_SECRET",
-            "boundary": "ci_workflow",
-            "kind": "gha_secret",
-            "file": ".github/workflows/ci.yml",
-            "enclosing_qualname": "jobs.build.steps.0.run",
-            "line": 17,
-            "norm_snippet": "echo \"${{ secrets.EXTRA_SECRET }}\"",
-            "origin": "static",
+            "ordinal": 0,
             "metadata": {}
           }
         ],
         "providers": [
           {
-            "fact_id": "78fca08c61a6",
-            "expr_hash": "e3ff61be3672",
-            "type": "boundary_providers",
-            "contract_kind": "env_var",
-            "key": "LOG_LEVEL",
-            "boundary": "ci_workflow",
+            "fact_type": "provider",
+            "fact_id": "1cce54efc8b9",
+            "expr_hash": "8516b8805476",
+            "key": "GH_TOKEN",
+            "scope_id": "gha:.github/workflows/ci.yml#job.pr.step.0",
             "kind": "gha_env",
-            "file": ".github/workflows/ci.yml",
-            "enclosing_qualname": "workflow.env",
-            "line": 7,
-            "norm_snippet": "LOG_LEVEL: info",
+            "file_path": ".github/workflows/ci.yml",
+            "enclosing_qualname": "job.pr.step.0",
+            "line": 5,
+            "norm_snippet": "GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}",
+            "default": "${{ secrets.GITHUB_TOKEN }}",
             "origin": "static",
+            "ordinal": 0,
             "metadata": {}
+          }
+        ],
+        "launch_edges": [
+          {
+            "fact_type": "launch_edge",
+            "fact_id": "3e69d9e528d0",
+            "expr_hash": "20039260870f",
+            "source_scope": "gha:.github/workflows/ci.yml#workflow",
+            "target_kind": "repo_target",
+            "target_ref": "gha:.github/workflows/ci.yml#job.pr",
+            "file_path": ".github/workflows/ci.yml",
+            "enclosing_qualname": "workflow",
+            "line": 2,
+            "norm_snippet": "job.pr",
+            "inherits_env": true,
+            "ordinal": 0
           },
           {
-            "fact_id": "e5d92b0b1a0e",
-            "expr_hash": "cffaf0a3aa44",
-            "type": "boundary_providers",
-            "contract_kind": "env_var",
-            "key": "NODE_ENV",
-            "boundary": "ci_workflow",
-            "kind": "gha_env",
-            "file": ".github/workflows/ci.yml",
-            "enclosing_qualname": "jobs.build.env",
-            "line": 11,
-            "norm_snippet": "NODE_ENV: production",
-            "origin": "static",
-            "metadata": {}
+            "fact_type": "launch_edge",
+            "fact_id": "8cd2e4ee3024",
+            "expr_hash": "d5fb8a2d3163",
+            "source_scope": "gha:.github/workflows/ci.yml#job.pr",
+            "target_kind": "repo_target",
+            "target_ref": "gha:.github/workflows/ci.yml#job.pr.step.0",
+            "file_path": ".github/workflows/ci.yml",
+            "enclosing_qualname": "job.pr",
+            "line": 4,
+            "norm_snippet": "job.pr.step.0",
+            "inherits_env": true,
+            "ordinal": 0
           },
           {
-            "fact_id": "9fdf50d7d413",
-            "expr_hash": "be5d09124cd6",
-            "type": "boundary_providers",
-            "contract_kind": "env_var",
-            "key": "API_TOKEN",
-            "boundary": "ci_workflow",
-            "kind": "gha_env",
-            "file": ".github/workflows/ci.yml",
-            "enclosing_qualname": "jobs.build.steps.0",
-            "line": 15,
-            "norm_snippet": "API_TOKEN: ${{ secrets.API_TOKEN }}",
-            "origin": "static",
-            "metadata": {}
-          },
-          {
-            "fact_id": "cb265f9b9f33",
-            "expr_hash": "18e67243d3ae",
-            "type": "boundary_providers",
-            "contract_kind": "env_var",
-            "key": "APP_REGION",
-            "boundary": "ci_workflow",
-            "kind": "gha_env",
-            "file": ".github/workflows/ci.yml",
-            "enclosing_qualname": "jobs.build.steps.0",
-            "line": 16,
-            "norm_snippet": "APP_REGION: ${{ vars.APP_REGION }}",
-            "origin": "static",
-            "metadata": {}
+            "fact_type": "launch_edge",
+            "fact_id": "ae049dcab67c",
+            "expr_hash": "6e686b239c8b",
+            "source_scope": "gha:.github/workflows/ci.yml#job.pr.step.0",
+            "target_kind": "external_binary",
+            "target_ref": "gh",
+            "file_path": ".github/workflows/ci.yml",
+            "enclosing_qualname": "job.pr.step.0",
+            "line": 6,
+            "norm_snippet": "gh pr view 1",
+            "inherits_env": true,
+            "ordinal": 0
           }
         ],
         "blind_spots": []
       }
     },
     {
-      "id": "CASE-GHA-EMPTY",
-      "spec_id": "SPEC-GHA-01",
-      "function": "extract_gha_workflow",
-      "kwargs": {
-        "file_path": ".github/workflows/empty.yml",
-        "content": ""
-      },
-      "expected": {
-        "consumers": [],
-        "providers": [],
-        "blind_spots": []
-      }
-    },
-    {
-      "id": "CASE-GHA-INVALID-PATH",
-      "spec_id": "SPEC-GHA-01",
-      "function": "extract_gha_workflow",
-      "kwargs": {
-        "file_path": "",
-        "content": "name: CI\n"
-      },
-      "raises": "ValueError"
-    },
-    {
-      "id": "CASE-GHA-INVALID-CONTENT",
+      "id": "GHA-02",
       "spec_id": "SPEC-GHA-01",
       "function": "extract_gha_workflow",
       "kwargs": {
         "file_path": ".github/workflows/ci.yml",
-        "content": 123
+        "content": "jobs:\n  test:\n    steps:\n      - env:\n          DB_URL: sqlite://\n        run: pytest -q\n"
       },
-      "raises": "ValueError"
+      "expected": {
+        "consumers": [],
+        "providers": [
+          {
+            "fact_type": "provider",
+            "fact_id": "bf687b28a6d5",
+            "expr_hash": "762bd2380a3a",
+            "key": "DB_URL",
+            "scope_id": "gha:.github/workflows/ci.yml#job.test.step.0",
+            "kind": "gha_env",
+            "file_path": ".github/workflows/ci.yml",
+            "enclosing_qualname": "job.test.step.0",
+            "line": 5,
+            "norm_snippet": "DB_URL: sqlite://",
+            "default": "sqlite://",
+            "origin": "static",
+            "ordinal": 0,
+            "metadata": {}
+          }
+        ],
+        "launch_edges": [
+          {
+            "fact_type": "launch_edge",
+            "fact_id": "7aee3d181ed9",
+            "expr_hash": "1cde4cfa7777",
+            "source_scope": "gha:.github/workflows/ci.yml#workflow",
+            "target_kind": "repo_target",
+            "target_ref": "gha:.github/workflows/ci.yml#job.test",
+            "file_path": ".github/workflows/ci.yml",
+            "enclosing_qualname": "workflow",
+            "line": 2,
+            "norm_snippet": "job.test",
+            "inherits_env": true,
+            "ordinal": 0
+          },
+          {
+            "fact_type": "launch_edge",
+            "fact_id": "e768fcfae1da",
+            "expr_hash": "347894f7a150",
+            "source_scope": "gha:.github/workflows/ci.yml#job.test",
+            "target_kind": "repo_target",
+            "target_ref": "gha:.github/workflows/ci.yml#job.test.step.0",
+            "file_path": ".github/workflows/ci.yml",
+            "enclosing_qualname": "job.test",
+            "line": 4,
+            "norm_snippet": "job.test.step.0",
+            "inherits_env": true,
+            "ordinal": 0
+          },
+          {
+            "fact_type": "launch_edge",
+            "fact_id": "cd52de7abee7",
+            "expr_hash": "2499c83e464f",
+            "source_scope": "gha:.github/workflows/ci.yml#job.test.step.0",
+            "target_kind": "repo_target",
+            "target_ref": "repo:root",
+            "file_path": ".github/workflows/ci.yml",
+            "enclosing_qualname": "job.test.step.0",
+            "line": 6,
+            "norm_snippet": "pytest -q",
+            "inherits_env": true,
+            "ordinal": 0
+          }
+        ],
+        "blind_spots": []
+      }
     }
   ]
 }

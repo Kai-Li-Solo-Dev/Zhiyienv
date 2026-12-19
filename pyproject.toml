@@ -4,8 +4,8 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "zhiyienv"
-version = "1.0.0"
-description = "Deterministic, zero-LLM, fail-closed Repo <-> Runtime/Deployment boundary checker"
+version = "2.0.0"
+description = "Deterministic, launch-graph-driven environment variable contract verifier"
 requires-python = ">=3.11"
 dependencies = []
 
@@ -13,4 +13,5 @@ dependencies = []
 zhiyienv = "zhiyienv.cli:main"
 
 [tool.setuptools.packages.find]
+where = ["."]
 include = ["zhiyienv*"]

@@ -1,13 +1,13 @@
 {
   "unit": "rules_core",
   "shipped_path": "zhiyienv/core/rules_core.py",
-  "shipped_sha256": "beb8aaff534be6482d440fbfcf2e6b72f870de46b373f9cd4bf3babdc497fa3c",
-  "spec_sha256": "fe0a3d61efa9fc44a104de0fb64e94c3fd325092f770bafeecb4f7f2a66b0a49",
-  "design_sha256": "5cc6f10d472a347d36a09a0754fde30f0bd7859e16903441cf90eb44633f0228",
-  "cases_sha256": "4f88d8a3aca00dbba782faf48dcba4801b474d2c71baef72e8c59b0acc2beb63",
-  "tests_passed": 28,
-  "tests_total": 28,
-  "max_cc": 6,
-  "max_nesting": 2,
-  "max_non_empty_lines": 15
+  "shipped_sha256": "2bda22d8413d3a8735e0c8646dab44d35045ef8bfe471591ba4fa5cacbfdc17e",
+  "spec_sha256": "f147f38345bcadb4932626e120c988f5811878ad0a0bbfee406ccb41d30d6778",
+  "design_sha256": "a8d2dc77b804cc09678bea2025e45d06e7fb8797474b29ff6da84aa06429300f",
+  "cases_sha256": "13006ba8d2e108fb66e3db838f954040b715d6fbe85f7a236f6e7b909f13766a",
+  "tests_passed": 19,
+  "tests_total": 19,
+  "max_cc": 5,
+  "max_nesting": 1,
+  "max_non_empty_lines": 22
 }

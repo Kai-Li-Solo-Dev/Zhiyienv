@@ -2,16 +2,16 @@
   "unit": "rules_core",
   "cases": [
     {
-      "id": "ACC-RUL-01",
-      "spec_id": "SPEC-RUL-02",
+      "id": "ACC-SPEC-RUL-01",
+      "spec_id": "SPEC-RUL-01",
       "kind": "paper",
-      "description": "validate_config rejects unknown top-level keys fail-closed and delegates [contracts.<kind>] without env_var hardcoding."
+      "description": "Verify SPEC-RUL-01"
     },
     {
-      "id": "ACC-RUL-02",
-      "spec_id": "SPEC-RUL-03",
+      "id": "ACC-SPEC-RUL-02",
+      "spec_id": "SPEC-RUL-02",
       "kind": "paper",
-      "description": "detect_legacy_root_files flags zhiyienv.decisions.json and .zhiyienv.json for HD-ENV-1 exit 2."
+      "description": "Verify SPEC-RUL-02"
     }
   ]
 }

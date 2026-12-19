@@ -1,4 +1,4 @@
-"""Layer 3 thin repo filesystem walker adapter (<= 40 lines/fn, <= 300 lines/file)."""
+"""Thin Layer 3 read-only filesystem walker and coverage builder (zero business logic)."""
 
 from __future__ import annotations
 
@@ -6,95 +6,118 @@ import os
 from pathlib import Path
 from typing import Any
 
-from zhiyienv.core import rules_core, schema_core
-
-_SUPPORTED_NAMES = ("dockerfile", ".env")
-_SUPPORTED_EXTS = frozenset({".py", ".js", ".jsx", ".ts", ".tsx", ".mjs", ".cjs", ".rs", ".yml", ".yaml"})
-
-
-def _is_supported_file(rel_path: str) -> bool:
-    base = os.path.basename(rel_path).lower()
-    if base.startswith(".env") or base.startswith("dockerfile"):
-        return True
-    _, ext = os.path.splitext(base)
-    if ext in {".yml", ".yaml"}:
-        low = rel_path.lower()
-        return "compose" in base or low.startswith(".github/workflows/")
-    return ext in _SUPPORTED_EXTS
+from zhiyienv.core.rules_core import (
+    COMPOSE_FILENAMES,
+    SUPPORTED_CODE_EXTS,
+    classify_unsupported_path,
+    detect_legacy_root_files,
+    is_excluded_dir,
+)
+from zhiyienv.core.schema_core import MAX_WALKED_ENTRIES
 
 
-def _read_safe_text(full_path: Path, max_bytes: int) -> tuple[str | None, str | None]:
+def _classify_supported_kind(norm_rel: str, name: str) -> str | None:
+    lower = name.lower()
+    if name == ".env" or name.startswith(".env."):
+        return "dotenv"
+    if lower == "dockerfile" or lower.startswith("dockerfile.") or lower.endswith(".dockerfile"):
+        return "dockerfile"
+    if name in COMPOSE_FILENAMES:
+        return "compose"
+    ext = f".{name.rsplit('.', 1)[-1].lower()}" if "." in name else ""
+    if norm_rel.startswith(".github/workflows/") and ext in {".yml", ".yaml"}:
+        return "gha"
+    if ext == ".py":
+        return "python"
+    if ext == ".rs":
+        return "rust"
+    if ext in SUPPORTED_CODE_EXTS:
+        return "js_ts"
+    return None
+
+
+def _read_text_file(abs_path: Path, max_file_bytes: int) -> tuple[str | None, str | None]:
     try:
-        size = full_path.stat().st_size
-        if size > max_bytes:
-            return None, f"oversized ({size} > {max_bytes})"
-        raw = full_path.read_bytes()
+        size = abs_path.stat().st_size
     except OSError as exc:
-        return None, str(exc)
+        return None, f"stat_error: {exc}"
+    if size > max_file_bytes:
+        return None, f"exceeds_max_file_bytes:{size}>{max_file_bytes}"
+    try:
+        raw = abs_path.read_bytes()
+    except OSError as exc:
+        return None, f"read_error: {exc}"
     if b"\x00" in raw:
         return None, "binary_file"
     try:
         return raw.decode("utf-8"), None
-    except UnicodeDecodeError as exc:
-        return None, f"utf8_error: {exc}"
+    except UnicodeDecodeError:
+        return None, "non_utf8_file"
 
 
-def _classify_file(
-    root: Path, full_path: Path, rel: str, max_bytes: int,
-    file_records: list[dict[str, Any]], coverage: dict[str, Any],
-) -> None:
-    if full_path.is_symlink():
-        try:
-            resolved = full_path.resolve(strict=True)
-            resolved.relative_to(root)
-        except (OSError, ValueError):
-            coverage["unreadable"].append({"path": rel, "reason": "symlink_broken_or_escape"})
-            return
-    if _is_supported_file(rel):
-        text, err = _read_safe_text(full_path, max_bytes)
-        if err is not None:
-            coverage["unreadable"].append({"path": rel, "reason": err})
-        else:
-            coverage["scanned"].append(rel)
-            file_records.append({"path": rel, "content": text})
-        return
-    unsup = rules_core.classify_unsupported_path(rel)
-    if unsup is not None:
-        coverage["unsupported"].append({"path": rel, "rule": unsup})
-    else:
-        coverage["excluded_dirs_files"].append(rel)
-
-
-def walk_repo(repo_root: str | Path, config: dict[str, Any]) -> tuple[list[dict[str, Any]], dict[str, Any], list[str]]:
-    """Walk repo with 1-entry directory pruning, HD-ENV-1 legacy detection, and closed 5-bucket coverage."""
+def walk_repository(
+    repo_root: str | Path,
+    extra_excludes: list[str] | tuple[str, ...] = (),
+    max_file_bytes: int = 2 * 1024 * 1024,
+) -> dict[str, Any]:
     root = Path(repo_root).resolve()
-    root_entries = sorted(p.name for p in root.iterdir()) if root.is_dir() else []
-    legacy = rules_core.detect_legacy_root_files(root_entries)
-    extra_excl = tuple(config.get("exclude_dirs", ()))
-    max_bytes = int(config.get("max_file_bytes", schema_core.MAX_FILE_BYTES))
-    coverage: dict[str, Any] = {
-        "total_walked_entries": 0, "scanned": [], "excluded_dirs_files": [],
-        "unsupported": [], "parse_error": [], "unreadable": [],
-    }
-    file_records: list[dict[str, Any]] = []
-    for cur_dir, dirs, files in os.walk(root, topdown=True, followlinks=False):
-        dirs.sort()
-        files.sort()
+    try:
+        root_entries = sorted(os.listdir(root))
+    except OSError as exc:
+        return {"ok": False, "exit_code": 3, "error": f"Cannot list repository root: {exc}"}
+    legacy = detect_legacy_root_files(root_entries)
+    if legacy:
+        return {
+            "ok": False,
+            "exit_code": 2,
+            "error": f"Legacy root file(s) found (migrate to .zhiyienv/decisions.json): {', '.join(legacy)}",
+        }
+    scanned: list[dict[str, Any]] = []
+    excluded: list[str] = []
+    unsupported: list[dict[str, str]] = []
+    unreadable: list[dict[str, str]] = []
+    total_entries = 0
+    for dirpath, dirnames, filenames in os.walk(root):
+        dirnames.sort()
+        filenames.sort()
+        rel_dir = Path(dirpath).relative_to(root).as_posix()
         kept_dirs: list[str] = []
-        for dname in dirs:
-            rel_d = Path(cur_dir, dname).relative_to(root).as_posix() + "/"
-            if rules_core.is_excluded_dir(dname, extra_excl):
-                coverage["excluded_dirs_files"].append(rel_d)
-                coverage["total_walked_entries"] += 1
+        for d in dirnames:
+            rel_d = d if rel_dir == "." else f"{rel_dir}/{d}"
+            if is_excluded_dir(d, extra_excludes):
+                excluded.append(rel_d)
+                total_entries += 1
             else:
-                kept_dirs.append(dname)
-        dirs[:] = kept_dirs
-        for fname in files:
-            full = Path(cur_dir, fname)
-            rel = full.relative_to(root).as_posix()
-            coverage["total_walked_entries"] += 1
-            if coverage["total_walked_entries"] > schema_core.MAX_WALKED_ENTRIES:
-                coverage["unreadable"].append({"path": rel, "reason": "max_walked_entries_exceeded"})
+                kept_dirs.append(d)
+        dirnames[:] = kept_dirs
+        for fn in filenames:
+            total_entries += 1
+            if total_entries > MAX_WALKED_ENTRIES:
+                return {"ok": False, "exit_code": 2, "error": f"Exceeded MAX_WALKED_ENTRIES ({MAX_WALKED_ENTRIES})"}
+            rel_f = fn if rel_dir == "." else f"{rel_dir}/{fn}"
+            kind = _classify_supported_kind(rel_f, fn)
+            if kind is None:
+                reason = classify_unsupported_path(rel_f)
+                if reason is not None:
+                    unsupported.append({"item": rel_f, "reason": reason})
+                else:
+                    excluded.append(rel_f)
                 continue
-            _classify_file(root, full, rel, max_bytes, file_records, coverage)
-    return file_records, coverage, legacy
+            text, err = _read_text_file(Path(dirpath) / fn, max_file_bytes)
+            if err is not None:
+                unreadable.append({"item": rel_f, "reason": err})
+            else:
+                scanned.append({"file_path": rel_f, "kind": kind, "content": text})
+    return {
+        "ok": True,
+        "exit_code": 0,
+        "scanned_files": scanned,
+        "coverage": {
+            "scanned": [f["file_path"] for f in scanned],
+            "excluded_dirs_files": excluded,
+            "unsupported": unsupported,
+            "parse_error": [],
+            "unreadable": unreadable,
+            "total_walked_entries": total_entries,
+        },
+    }

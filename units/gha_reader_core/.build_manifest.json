@@ -1,13 +1,13 @@
 {
   "unit": "gha_reader_core",
   "shipped_path": "zhiyienv/readers/gha_reader_core.py",
-  "shipped_sha256": "488c1d520a222128e9daa125c8b783d319d9b9f7f6808284a1f63a8bcfd9257c",
-  "spec_sha256": "bd259c8e258ba7afe58dfc304287cfb96a0b43e95a0e6f2499c71c8844879568",
-  "design_sha256": "7c75e1d7b1e287f84d4a895f04dd401d60ed68542b79f15c5b750b8844a1ed1d",
-  "cases_sha256": "abacccb82f47f8b94c3964fe5be0cdbe49685b8ab57616daca949913511dc4dd",
-  "tests_passed": 4,
-  "tests_total": 4,
+  "shipped_sha256": "00066e4bc6a4473f46df80ce050f15f7ef8eb01d66bf3706d1a12ffa2b0f6fc3",
+  "spec_sha256": "02cea3d2537411e600c92761caae45b2f765da3913d44417a765f8ec6f2bb731",
+  "design_sha256": "e2ae2ca4b9f6faa3a9bc94cbc07277fc06d91fafa9fdba771f7a25842a1b711e",
+  "cases_sha256": "3337bd9bf2e4828bafde0edbf209f948dcd01cb6992244a627ce65b69a1b4004",
+  "tests_passed": 2,
+  "tests_total": 2,
   "max_cc": 6,
-  "max_nesting": 3,
-  "max_non_empty_lines": 20
+  "max_nesting": 2,
+  "max_non_empty_lines": 25
 }

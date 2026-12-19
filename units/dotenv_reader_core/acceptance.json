@@ -2,10 +2,10 @@
   "unit": "dotenv_reader_core",
   "cases": [
     {
-      "id": "ACC-DOT-01",
-      "spec_id": "SPEC-ENV-02",
+      "id": "ACC-SPEC-ENV-01",
+      "spec_id": "SPEC-ENV-01",
       "kind": "paper",
-      "description": "Extracts active, export-prefixed, and commented .env declarations with quote-aware value parsing and dotenv:<section|root> qualname."
+      "description": "Verify SPEC-ENV-01"
     }
   ]
 }

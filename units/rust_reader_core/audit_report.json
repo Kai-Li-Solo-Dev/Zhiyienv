@@ -1,22 +1,16 @@
 {
   "role": "co_auditor",
+  "unit": "rust_reader_core",
   "verdict": "PASS",
-  "rule_findings": [],
-  "ai_findings": [],
+  "findings": [],
   "unchecked": [],
   "human_decisions": [],
   "citations": [
     {
       "source": "units/rust_reader_core/spec.md",
-      "quote": "**Mandatory Residual Taint Pass**: any remaining `env::var(`, `env::var_os(`, `env::vars(`, `env::vars_os(` not consumed as a literal key MUST emit `schema_core.make_blind_spot(..., rule_id=\"residual_env_taint\", ...)`."
-    },
-    {
-      "source": "units/rust_reader_core/design.md",
-      "quote": "If `<arg>` is a literal string in `{\"python\", \"python3\", \"node\", \"sh\", \"bash\"}`: `boundary = f\"child_process:{cmd}\"`."
-    },
-    {
-      "source": "units/rust_reader_core/function_lock.json",
-      "quote": "{\"name\": \"extract_rust_env\", \"visibility\": \"public\", \"cc\": 4, \"nesting\": 1, \"lines\": 18},"
+      "quote": "extract_rust_env(file_path: str, content: str) -> dict"
     }
-  ]
+  ],
+  "rule_findings": [],
+  "ai_findings": []
 }

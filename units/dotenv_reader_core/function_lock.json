@@ -1,79 +1,65 @@
 [
   {
-    "name": "_require_str_arg",
+    "name": "_classify_dotenv_role",
     "visibility": "helper",
     "cc": 4,
-    "nesting": 1,
-    "lines": 7
-  },
-  {
-    "name": "_find_closing_quote",
-    "visibility": "helper",
-    "cc": 5,
-    "nesting": 3,
-    "lines": 12
-  },
-  {
-    "name": "_is_valid_trailing",
-    "visibility": "helper",
-    "cc": 2,
-    "nesting": 0,
-    "lines": 3
-  },
-  {
-    "name": "_unescape_quoted",
-    "visibility": "helper",
-    "cc": 5,
     "nesting": 2,
     "lines": 15
   },
   {
-    "name": "_strip_inline_comment",
+    "name": "_scan_double_quoted",
     "visibility": "helper",
-    "cc": 3,
-    "nesting": 1,
-    "lines": 7
+    "cc": 5,
+    "nesting": 3,
+    "lines": 20
   },
   {
-    "name": "_parse_section_header",
+    "name": "_scan_single_quoted",
     "visibility": "helper",
     "cc": 3,
-    "nesting": 1,
-    "lines": 6
+    "nesting": 2,
+    "lines": 10
   },
   {
-    "name": "_parse_env_line",
+    "name": "_parse_value",
     "visibility": "helper",
     "cc": 4,
-    "nesting": 1,
-    "lines": 11
+    "nesting": 2,
+    "lines": 15
   },
   {
-    "name": "_build_provider_fact",
+    "name": "_parse_assignment_line",
     "visibility": "helper",
-    "cc": 2,
-    "nesting": 0,
-    "lines": 17
+    "cc": 4,
+    "nesting": 2,
+    "lines": 15
   },
   {
-    "name": "split_dotenv_value",
-    "visibility": "public",
+    "name": "_extract_substitutions",
+    "visibility": "helper",
     "cc": 5,
     "nesting": 2,
-    "lines": 9
+    "lines": 18
   },
   {
-    "name": "extract_substitutions",
-    "visibility": "public",
-    "cc": 3,
+    "name": "_build_provider",
+    "visibility": "helper",
+    "cc": 2,
     "nesting": 1,
-    "lines": 16
+    "lines": 18
+  },
+  {
+    "name": "_build_consumers_for_line",
+    "visibility": "helper",
+    "cc": 3,
+    "nesting": 2,
+    "lines": 20
   },
   {
     "name": "extract_dotenv",
     "visibility": "public",
-    "cc": 5,
+    "cc": 4,
     "nesting": 2,
-    "lines": 24
+    "lines": 22
   }
 ]

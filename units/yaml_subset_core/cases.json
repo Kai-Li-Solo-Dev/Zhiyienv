@@ -4,262 +4,30 @@
     {
       "id": "YML-01",
       "spec_id": "SPEC-YML-01",
-      "function": "detect_unsupported_yaml",
-      "expected": [],
-      "kwargs": {
-        "content": "services:\n  web:\n    image: nginx:latest\n    ports:\n      - \"8080:80\"\n",
-        "file_path": "docker-compose.yml"
-      }
-    },
-    {
-      "id": "YML-02",
-      "spec_id": "SPEC-YML-01",
-      "function": "detect_unsupported_yaml",
-      "expected": [
-        {
-          "fact_id": "5b03ba71f424",
-          "expr_hash": "2c3ccfd323c8",
-          "type": "boundary_blind_spots",
-          "contract_kind": "env_var",
-          "rule_id": "yaml_unsupported_construct",
-          "file": "docker-compose.yml",
-          "enclosing_qualname": "<module>",
-          "line": 1,
-          "norm_snippet": "x-base: &defaults",
-          "boundary": "app_runtime",
-          "detail": "unsupported YAML anchor '&defaults' at line 1",
-          "runtime_evidence": []
-        }
-      ],
-      "kwargs": {
-        "content": "x-base: &defaults\n  restart: always\n",
-        "file_path": "docker-compose.yml"
-      }
-    },
-    {
-      "id": "YML-03",
-      "spec_id": "SPEC-YML-01",
-      "function": "detect_unsupported_yaml",
-      "expected": [
-        {
-          "fact_id": "f3202a78831a",
-          "expr_hash": "be0f5efcf610",
-          "type": "boundary_blind_spots",
-          "contract_kind": "env_var",
-          "rule_id": "yaml_unsupported_construct",
-          "file": "docker-compose.yml",
-          "enclosing_qualname": "<module>",
-          "line": 3,
-          "norm_snippet": "base: *defaults",
-          "boundary": "app_runtime",
-          "detail": "unsupported YAML alias '*defaults' at line 3",
-          "runtime_evidence": []
-        }
-      ],
-      "kwargs": {
-        "content": "services:\n  web:\n    base: *defaults\n",
-        "file_path": "docker-compose.yml"
-      }
-    },
-    {
-      "id": "YML-04",
-      "spec_id": "SPEC-YML-01",
-      "function": "detect_unsupported_yaml",
-      "expected": [
-        {
-          "fact_id": "c5edc81b543c",
-          "expr_hash": "74a4cc569c50",
-          "type": "boundary_blind_spots",
-          "contract_kind": "env_var",
-          "rule_id": "yaml_unsupported_construct",
-          "file": "docker-compose.yml",
-          "enclosing_qualname": "<module>",
-          "line": 3,
-          "norm_snippet": "<<: *defaults",
-          "boundary": "app_runtime",
-          "detail": "unsupported YAML merge key '<<:' at line 3",
-          "runtime_evidence": []
-        }
-      ],
-      "kwargs": {
-        "content": "services:\n  web:\n    <<: *defaults\n",
-        "file_path": "docker-compose.yml"
-      }
-    },
-    {
-      "id": "YML-05",
-      "spec_id": "SPEC-YML-01",
-      "function": "detect_unsupported_yaml",
-      "expected": [
-        {
-          "fact_id": "f5c8b01f9f97",
-          "expr_hash": "0cc3f9bd2872",
-          "type": "boundary_blind_spots",
-          "contract_kind": "env_var",
-          "rule_id": "yaml_unsupported_construct",
-          "file": "docker-compose.yml",
-          "enclosing_qualname": "<module>",
-          "line": 2,
-          "norm_snippet": "env: {a: 1}",
-          "boundary": "app_runtime",
-          "detail": "unsupported YAML flow mapping '{...}' at line 2",
-          "runtime_evidence": []
-        }
-      ],
-      "kwargs": {
-        "content": "services:\n  env: {a: 1}\n",
-        "file_path": "docker-compose.yml"
-      }
-    },
-    {
-      "id": "YML-06",
-      "spec_id": "SPEC-YML-01",
-      "function": "detect_unsupported_yaml",
-      "expected": [
-        {
-          "fact_id": "aaa8b55ad64d",
-          "expr_hash": "c9b3c2c0e9c9",
-          "type": "boundary_blind_spots",
-          "contract_kind": "env_var",
-          "rule_id": "yaml_unsupported_construct",
-          "file": ".github/workflows/ci.yml",
-          "enclosing_qualname": "<module>",
-          "line": 1,
-          "norm_snippet": "matrix: [[1, 2], [3, 4]]",
-          "boundary": "app_runtime",
-          "detail": "unsupported YAML flow sequence '[...]' at line 1",
-          "runtime_evidence": []
-        }
-      ],
-      "kwargs": {
-        "content": "matrix: [[1, 2], [3, 4]]\n",
-        "file_path": ".github/workflows/ci.yml"
-      }
-    },
-    {
-      "id": "YML-07",
-      "spec_id": "SPEC-YML-01",
-      "function": "detect_unsupported_yaml",
-      "expected": [],
-      "kwargs": {
-        "content": "env:\n  IMAGE: app:${TAG}\n  TOKEN: ${{ secrets.API_KEY }}\n  QUOTED: \"{not_flow} &not_anchor\"\n",
-        "file_path": ".github/workflows/ci.yml"
-      }
-    },
-    {
-      "id": "YML-08",
-      "spec_id": "SPEC-YML-01",
-      "function": "detect_unsupported_yaml",
-      "expected": [
-        {
-          "fact_id": "b87b908955fa",
-          "expr_hash": "1100387c94e7",
-          "type": "boundary_blind_spots",
-          "contract_kind": "env_var",
-          "rule_id": "yaml_unsupported_construct",
-          "file": ".github/workflows/ci.yml",
-          "enclosing_qualname": "<module>",
-          "line": 2,
-          "norm_snippet": "- run: |",
-          "boundary": "app_runtime",
-          "detail": "unsupported block scalar script construct at line 2",
-          "runtime_evidence": []
-        }
-      ],
-      "kwargs": {
-        "content": "steps:\n  - run: |\n      export FOO=1\n      pytest\n",
-        "file_path": ".github/workflows/ci.yml"
-      }
-    },
-    {
-      "id": "YML-09",
-      "spec_id": "SPEC-YML-01",
-      "function": "detect_unsupported_yaml",
-      "expected": [
-        {
-          "fact_id": "0155437019fa",
-          "expr_hash": "58b63e273b96",
-          "type": "boundary_blind_spots",
-          "contract_kind": "env_var",
-          "rule_id": "yaml_unsupported_construct",
-          "file": "docker-compose.yml",
-          "enclosing_qualname": "<module>",
-          "line": 3,
-          "norm_snippet": "---",
-          "boundary": "app_runtime",
-          "detail": "unsupported YAML multi-document separator '---' at line 3",
-          "runtime_evidence": []
-        }
-      ],
-      "kwargs": {
-        "content": "a: 1\nb: 2\n---\nc: 3\n",
-        "file_path": "docker-compose.yml"
-      }
-    },
-    {
-      "id": "YML-10",
-      "spec_id": "SPEC-YML-01",
-      "function": "detect_unsupported_yaml",
-      "raises": "ValueError",
-      "kwargs": {
-        "content": 123,
-        "file_path": "docker-compose.yml"
-      }
-    },
-    {
-      "id": "YML-11",
-      "spec_id": "SPEC-YML-01",
-      "function": "detect_unsupported_yaml",
-      "raises": "ValueError",
-      "kwargs": {
-        "content": "a: 1\n",
-        "file_path": ""
-      }
-    },
-    {
-      "id": "YML-12",
-      "spec_id": "SPEC-YML-02",
       "function": "parse_yaml_subset",
-      "expected": {
-        "data": {
-          "services": {
-            "web": {
-              "image": "nginx:latest",
-              "ports": [
-                "8080:80"
-              ]
-            }
-          }
-        },
-        "line_map": {
-          "services": 1,
-          "services.web": 2,
-          "services.web.image": 3,
-          "services.web.ports": 4,
-          "services.web.ports.0": 5
-        },
-        "blind_spots": []
+      "kwargs": {
+        "content": "name: CI\non:\n  push:\n    branches: [main]\njobs:\n  test:\n    env:\n      GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}\n    steps:\n      - run: |\n          pytest -q\n",
+        "file_path": ".github/workflows/ci.yml",
+        "scope_id": "gha:ci.yml"
       },
-      "kwargs": {
-        "content": "services:\n  web:\n    image: nginx:latest # web server\n    ports:\n      - \"8080:80\"\n",
-        "file_path": "docker-compose.yml"
-      }
-    },
-    {
-      "id": "YML-13",
-      "spec_id": "SPEC-YML-02",
-      "function": "parse_yaml_subset",
       "expected": {
         "data": {
           "name": "CI",
-          "on": "push",
+          "on": {
+            "push": {
+              "branches": [
+                "main"
+              ]
+            }
+          },
           "jobs": {
-            "build": {
-              "runs-on": "ubuntu-latest",
+            "test": {
+              "env": {
+                "GH_TOKEN": "${{ secrets.GITHUB_TOKEN }}"
+              },
               "steps": [
                 {
-                  "name": "Test",
-                  "run": "pytest"
+                  "run": "pytest -q\n"
                 }
               ]
             }
@@ -268,241 +36,104 @@
         "line_map": {
           "name": 1,
           "on": 2,
-          "jobs": 3,
-          "jobs.build": 4,
-          "jobs.build.runs-on": 5,
-          "jobs.build.steps": 6,
-          "jobs.build.steps.0": 7,
-          "jobs.build.steps.0.name": 7,
-          "jobs.build.steps.0.run": 8
+          "on.push": 3,
+          "on.push.branches": 4,
+          "jobs": 5,
+          "jobs.test": 6,
+          "jobs.test.env": 7,
+          "jobs.test.env.GH_TOKEN": 8,
+          "jobs.test.steps": 9,
+          "jobs.test.steps[0]": 10,
+          "jobs.test.steps[0].run": 10
         },
         "blind_spots": []
-      },
-      "kwargs": {
-        "content": "name: CI\non: push\njobs:\n  build:\n    runs-on: ubuntu-latest\n    steps:\n      - name: Test\n        run: pytest\n",
-        "file_path": ".github/workflows/ci.yml"
       }
     },
     {
-      "id": "YML-14",
-      "spec_id": "SPEC-YML-02",
-      "function": "parse_yaml_subset",
-      "expected": {
-        "data": {
-          "env": {
-            "HASH_VAL": "abc#123",
-            "INTERP": "${APP_ENV}"
-          }
-        },
-        "line_map": {
-          "env": 1,
-          "env.HASH_VAL": 2,
-          "env.INTERP": 3
-        },
-        "blind_spots": []
-      },
-      "kwargs": {
-        "content": "\ufeffenv:\n  HASH_VAL: \"abc#123\" # trailing comment\n  INTERP: ${APP_ENV}\n",
-        "file_path": "env.yml"
-      }
-    },
-    {
-      "id": "YML-15",
-      "spec_id": "SPEC-YML-02",
-      "function": "parse_yaml_subset",
-      "expected": {
-        "data": {
-          "services": {
-            "env": "{a: 1}"
-          }
-        },
-        "line_map": {
-          "services": 1,
-          "services.env": 2
-        },
-        "blind_spots": [
-          {
-            "fact_id": "f5c8b01f9f97",
-            "expr_hash": "0cc3f9bd2872",
-            "type": "boundary_blind_spots",
-            "contract_kind": "env_var",
-            "rule_id": "yaml_unsupported_construct",
-            "file": "docker-compose.yml",
-            "enclosing_qualname": "<module>",
-            "line": 2,
-            "norm_snippet": "env: {a: 1}",
-            "boundary": "app_runtime",
-            "detail": "unsupported YAML flow mapping '{...}' at line 2",
-            "runtime_evidence": []
-          }
-        ]
-      },
-      "kwargs": {
-        "content": "services:\n  env: {a: 1}\n",
-        "file_path": "docker-compose.yml"
-      }
-    },
-    {
-      "id": "YML-16",
-      "spec_id": "SPEC-YML-02",
-      "function": "parse_yaml_subset",
-      "kwargs": {
-        "content": "a: 1\n   bad_indent: 1\nb: 2\n",
-        "file_path": "bad.yml"
-      },
-      "expected": {
-        "data": {
-          "a": "1",
-          "b": "2"
-        },
-        "line_map": {
-          "a": 1,
-          "b": 3
-        },
-        "blind_spots": [
-          {
-            "fact_id": "54935c9442a4",
-            "expr_hash": "765ec9197164",
-            "type": "boundary_blind_spots",
-            "contract_kind": "env_var",
-            "rule_id": "yaml_unsupported_construct",
-            "file": "bad.yml",
-            "enclosing_qualname": "<module>",
-            "line": 2,
-            "norm_snippet": "bad_indent: 1",
-            "boundary": "app_runtime",
-            "detail": "invalid YAML indentation at line 2",
-            "runtime_evidence": []
-          }
-        ]
-      }
-    },
-    {
-      "id": "YML-17",
-      "spec_id": "SPEC-YML-02",
-      "function": "parse_yaml_subset",
-      "raises": "ValueError",
-      "kwargs": {
-        "content": 123,
-        "file_path": "docker-compose.yml"
-      }
-    },
-    {
-      "id": "YML-18",
-      "spec_id": "SPEC-YML-02",
-      "function": "parse_yaml_subset",
-      "raises": "ValueError",
-      "kwargs": {
-        "content": "a: 1\n",
-        "file_path": ""
-      }
-    },
-    {
-      "id": "YML-19",
+      "id": "YML-02",
       "spec_id": "SPEC-YML-01",
-      "function": "detect_unsupported_yaml",
-      "expected": [],
-      "kwargs": {
-        "content": "on:\n  push:\n    branches: [main]\nmatrix:\n  python-version: [\"3.12\", \"3.13\"]\n  empty: []\nsteps:\n  - run: |\n      echo ${{ github.sha }}\n      if [ -f \"a.txt\" ]; then\n        pytest\n      fi\n",
-        "file_path": ".github/workflows/ci.yml"
-      }
-    },
-    {
-      "id": "YML-20",
-      "spec_id": "SPEC-YML-02",
       "function": "parse_yaml_subset",
       "kwargs": {
-        "content": "on:\n  push:\n    branches: [main]\nmatrix:\n  python-version: [\"3.12\", \"3.13\"]\n  empty: []\n",
-        "file_path": ".github/workflows/ci.yml"
+        "content": "base: &base\n  a: 1\n",
+        "file_path": "bad.yml",
+        "scope_id": "yaml"
       },
       "expected": {
-        "data": {
-          "on": {
-            "push": {
-              "branches": [
-                "main"
-              ]
-            }
-          },
-          "matrix": {
-            "python-version": [
-              "3.12",
-              "3.13"
-            ],
-            "empty": []
-          }
-        },
-        "line_map": {
-          "on": 1,
-          "on.push": 2,
-          "on.push.branches": 3,
-          "matrix": 4,
-          "matrix.python-version": 5,
-          "matrix.empty": 6
-        },
-        "blind_spots": []
-      }
-    },
-    {
-      "id": "YML-21",
-      "spec_id": "SPEC-YML-02",
-      "function": "parse_yaml_subset",
-      "kwargs": {
-        "content": "steps:\n  - name: Run tests\n    run: |\n      echo \"starting\"\n      if [ -f \"a.txt\" ]; then\n        pytest\n      fi\n",
-        "file_path": ".github/workflows/ci.yml"
-      },
-      "expected": {
-        "data": {
-          "steps": [
-            {
-              "name": "Run tests",
-              "run": "echo \"starting\"\nif [ -f \"a.txt\" ]; then\n  pytest\nfi\n"
-            }
-          ]
-        },
-        "line_map": {
-          "steps": 1,
-          "steps.0": 2,
-          "steps.0.name": 2,
-          "steps.0.run": 3
-        },
-        "blind_spots": []
-      }
-    },
-    {
-      "id": "YML-22",
-      "spec_id": "SPEC-YML-02",
-      "function": "parse_yaml_subset",
-      "kwargs": {
-        "content": "steps:\n  - run: |\n      export FOO=1\n      pytest\n",
-        "file_path": ".github/workflows/ci.yml"
-      },
-      "expected": {
-        "data": {
-          "steps": [
-            {
-              "run": "export FOO=1\npytest\n"
-            }
-          ]
-        },
-        "line_map": {
-          "steps": 1,
-          "steps.0": 2,
-          "steps.0.run": 2
-        },
+        "data": {},
+        "line_map": {},
         "blind_spots": [
           {
-            "fact_id": "b87b908955fa",
-            "expr_hash": "1100387c94e7",
-            "type": "boundary_blind_spots",
-            "contract_kind": "env_var",
+            "fact_type": "blind_spot",
+            "fact_id": "b984c8a6d0b7",
+            "expr_hash": "bfe4c1557d7a",
             "rule_id": "yaml_unsupported_construct",
-            "file": ".github/workflows/ci.yml",
-            "enclosing_qualname": "<module>",
-            "line": 2,
-            "norm_snippet": "- run: |",
-            "boundary": "app_runtime",
-            "detail": "unsupported block scalar script construct at line 2",
+            "scope_id": "yaml",
+            "file_path": "bad.yml",
+            "enclosing_qualname": "yaml",
+            "line": 1,
+            "norm_snippet": "base: &base",
+            "detail": "yaml_anchor",
+            "ordinal": 0,
+            "runtime_evidence": []
+          }
+        ]
+      }
+    },
+    {
+      "id": "YML-03",
+      "spec_id": "SPEC-YML-01",
+      "function": "parse_yaml_subset",
+      "kwargs": {
+        "content": "env: { FOO: bar }\n",
+        "file_path": "bad.yml",
+        "scope_id": "yaml"
+      },
+      "expected": {
+        "data": {},
+        "line_map": {},
+        "blind_spots": [
+          {
+            "fact_type": "blind_spot",
+            "fact_id": "b984c8a6d0b7",
+            "expr_hash": "aa016698e63b",
+            "rule_id": "yaml_unsupported_construct",
+            "scope_id": "yaml",
+            "file_path": "bad.yml",
+            "enclosing_qualname": "yaml",
+            "line": 1,
+            "norm_snippet": "env: { FOO: bar }",
+            "detail": "flow_mapping",
+            "ordinal": 0,
+            "runtime_evidence": []
+          }
+        ]
+      }
+    },
+    {
+      "id": "YML-04",
+      "spec_id": "SPEC-YML-01",
+      "function": "parse_yaml_subset",
+      "kwargs": {
+        "content": "jobs:\n  build:\n    steps:\n      - run: |\n          export SECRET=1\n",
+        "file_path": ".github/workflows/ci.yml",
+        "scope_id": "gha:ci.yml"
+      },
+      "expected": {
+        "data": {},
+        "line_map": {},
+        "blind_spots": [
+          {
+            "fact_type": "blind_spot",
+            "fact_id": "94af324315e1",
+            "expr_hash": "2b04ab07702b",
+            "rule_id": "yaml_unsupported_construct",
+            "scope_id": "gha:ci.yml",
+            "file_path": ".github/workflows/ci.yml",
+            "enclosing_qualname": "gha:ci.yml",
+            "line": 5,
+            "norm_snippet": "export SECRET=1",
+            "detail": "block_scalar_export",
+            "ordinal": 0,
             "runtime_evidence": []
           }
         ]

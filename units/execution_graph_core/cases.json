@@ -1,0 +1,408 @@
+{
+  "unit": "execution_graph_core",
+  "cases": [
+    {
+      "id": "EGC-01",
+      "spec_id": "SPEC-EGC-01",
+      "function": "build_execution_graph",
+      "kwargs": {
+        "consumers": [
+          {
+            "fact_id": "c1",
+            "key": "DB_URL",
+            "scope_id": "file:app.py",
+            "file_path": "app.py"
+          }
+        ],
+        "providers": [
+          {
+            "fact_id": "p1",
+            "key": "DB_URL",
+            "scope_id": "dotenv:.env",
+            "file_path": ".env"
+          }
+        ],
+        "launch_edges": [],
+        "scanned_files": [
+          "app.py",
+          ".env"
+        ],
+        "spawn_boundaries": null
+      },
+      "expected": {
+        "scope_providers": {
+          "dotenv:.env": [
+            {
+              "fact_id": "p1",
+              "key": "DB_URL",
+              "scope_id": "dotenv:.env",
+              "file_path": ".env"
+            }
+          ]
+        },
+        "provider_reached_consumers": {
+          "p1": [
+            "c1"
+          ]
+        },
+        "provider_external_targets": {
+          "p1": []
+        },
+        "implicit_root_active": true,
+        "unresolved_edges": []
+      }
+    },
+    {
+      "id": "EGC-02",
+      "spec_id": "SPEC-EGC-01",
+      "function": "build_execution_graph",
+      "kwargs": {
+        "consumers": [
+          {
+            "fact_id": "c_api",
+            "key": "API_KEY",
+            "scope_id": "file:api.py",
+            "file_path": "api.py"
+          },
+          {
+            "fact_id": "c_wrk",
+            "key": "WORKER_KEY",
+            "scope_id": "file:worker.py",
+            "file_path": "worker.py"
+          }
+        ],
+        "providers": [
+          {
+            "fact_id": "p_env",
+            "key": "API_KEY",
+            "scope_id": "dotenv:.env",
+            "file_path": ".env"
+          },
+          {
+            "fact_id": "p_wrk",
+            "key": "WORKER_KEY",
+            "scope_id": "compose:docker-compose.yml#worker",
+            "file_path": "docker-compose.yml"
+          }
+        ],
+        "launch_edges": [
+          {
+            "source_scope": "compose:docker-compose.yml#worker",
+            "target_kind": "repo_target",
+            "target_ref": "worker.py",
+            "inherits_env": true
+          }
+        ],
+        "scanned_files": [
+          "api.py",
+          "worker.py",
+          ".env",
+          "docker-compose.yml"
+        ],
+        "spawn_boundaries": null
+      },
+      "expected": {
+        "scope_providers": {
+          "dotenv:.env": [
+            {
+              "fact_id": "p_env",
+              "key": "API_KEY",
+              "scope_id": "dotenv:.env",
+              "file_path": ".env"
+            }
+          ],
+          "compose:docker-compose.yml#worker": [
+            {
+              "fact_id": "p_wrk",
+              "key": "WORKER_KEY",
+              "scope_id": "compose:docker-compose.yml#worker",
+              "file_path": "docker-compose.yml"
+            }
+          ]
+        },
+        "provider_reached_consumers": {
+          "p_env": [
+            "c_api"
+          ],
+          "p_wrk": [
+            "c_wrk"
+          ]
+        },
+        "provider_external_targets": {
+          "p_env": [],
+          "p_wrk": []
+        },
+        "implicit_root_active": true,
+        "unresolved_edges": []
+      }
+    },
+    {
+      "id": "EGC-03",
+      "spec_id": "SPEC-EGC-01",
+      "function": "build_execution_graph",
+      "kwargs": {
+        "consumers": [
+          {
+            "fact_id": "c_test",
+            "key": "CI_VAR",
+            "scope_id": "file:tests/test_app.py",
+            "file_path": "tests/test_app.py"
+          },
+          {
+            "fact_id": "c_build",
+            "key": "CC_FLAGS",
+            "scope_id": "cargo_build:build.rs",
+            "file_path": "build.rs"
+          }
+        ],
+        "providers": [
+          {
+            "fact_id": "p_wf",
+            "key": "GH_TOKEN",
+            "scope_id": "gha:ci.yml#workflow",
+            "file_path": ".github/workflows/ci.yml"
+          },
+          {
+            "fact_id": "p_job",
+            "key": "CC_FLAGS",
+            "scope_id": "gha:ci.yml#job.build",
+            "file_path": ".github/workflows/ci.yml"
+          }
+        ],
+        "launch_edges": [
+          {
+            "source_scope": "gha:ci.yml#workflow",
+            "target_kind": "repo_target",
+            "target_ref": "gha:ci.yml#job.pr",
+            "inherits_env": true
+          },
+          {
+            "source_scope": "gha:ci.yml#job.pr",
+            "target_kind": "repo_target",
+            "target_ref": "gha:ci.yml#job.pr.step.0",
+            "inherits_env": true
+          },
+          {
+            "source_scope": "gha:ci.yml#job.pr.step.0",
+            "target_kind": "external_binary",
+            "target_ref": "gh",
+            "inherits_env": true
+          },
+          {
+            "source_scope": "gha:ci.yml#workflow",
+            "target_kind": "repo_target",
+            "target_ref": "gha:ci.yml#job.build",
+            "inherits_env": false
+          },
+          {
+            "source_scope": "gha:ci.yml#job.build",
+            "target_kind": "repo_target",
+            "target_ref": "cargo_build",
+            "inherits_env": true
+          },
+          {
+            "source_scope": "gha:ci.yml#job.build",
+            "target_kind": "repo_target",
+            "target_ref": "repo:root",
+            "inherits_env": true
+          }
+        ],
+        "scanned_files": [
+          "tests/test_app.py",
+          "build.rs",
+          ".github/workflows/ci.yml"
+        ],
+        "spawn_boundaries": null
+      },
+      "expected": {
+        "scope_providers": {
+          "gha:ci.yml#workflow": [
+            {
+              "fact_id": "p_wf",
+              "key": "GH_TOKEN",
+              "scope_id": "gha:ci.yml#workflow",
+              "file_path": ".github/workflows/ci.yml"
+            }
+          ],
+          "gha:ci.yml#job.build": [
+            {
+              "fact_id": "p_job",
+              "key": "CC_FLAGS",
+              "scope_id": "gha:ci.yml#job.build",
+              "file_path": ".github/workflows/ci.yml"
+            }
+          ]
+        },
+        "provider_reached_consumers": {
+          "p_wf": [],
+          "p_job": [
+            "c_build",
+            "c_test"
+          ]
+        },
+        "provider_external_targets": {
+          "p_wf": [
+            "gh"
+          ],
+          "p_job": []
+        },
+        "implicit_root_active": false,
+        "unresolved_edges": []
+      }
+    },
+    {
+      "id": "EGC-04",
+      "spec_id": "SPEC-EGC-01",
+      "function": "build_execution_graph",
+      "kwargs": {
+        "consumers": [
+          {
+            "fact_id": "c_sync",
+            "key": "SYNC_KEY",
+            "scope_id": "file:jobs/sync.py",
+            "file_path": "jobs/sync.py"
+          },
+          {
+            "fact_id": "c_mod",
+            "key": "MOD_KEY",
+            "scope_id": "file:pkg/worker.py",
+            "file_path": "pkg/worker.py"
+          }
+        ],
+        "providers": [
+          {
+            "fact_id": "p_run",
+            "key": "SYNC_KEY",
+            "scope_id": "file:runner.py",
+            "file_path": "runner.py"
+          },
+          {
+            "fact_id": "p_call",
+            "key": "MOD_KEY",
+            "scope_id": "call:runner.py:20",
+            "file_path": "runner.py"
+          }
+        ],
+        "launch_edges": [
+          {
+            "source_scope": "call:runner.py:20",
+            "target_kind": "repo_target",
+            "target_ref": "pkg.worker",
+            "inherits_env": true
+          },
+          {
+            "source_scope": "call:runner.py:25",
+            "target_kind": "dynamic_target",
+            "target_ref": "$CMD",
+            "inherits_env": true
+          },
+          {
+            "source_scope": "call:runner.py:30",
+            "target_kind": "repo_target",
+            "target_ref": "missing.py",
+            "inherits_env": true
+          }
+        ],
+        "scanned_files": [
+          "runner.py",
+          "jobs/sync.py",
+          "pkg/worker.py"
+        ],
+        "spawn_boundaries": {
+          "runner.py": "./jobs/sync.py"
+        }
+      },
+      "expected": {
+        "scope_providers": {
+          "file:runner.py": [
+            {
+              "fact_id": "p_run",
+              "key": "SYNC_KEY",
+              "scope_id": "file:runner.py",
+              "file_path": "runner.py"
+            }
+          ],
+          "call:runner.py:20": [
+            {
+              "fact_id": "p_call",
+              "key": "MOD_KEY",
+              "scope_id": "call:runner.py:20",
+              "file_path": "runner.py"
+            }
+          ]
+        },
+        "provider_reached_consumers": {
+          "p_run": [
+            "c_sync"
+          ],
+          "p_call": [
+            "c_mod"
+          ]
+        },
+        "provider_external_targets": {
+          "p_run": [],
+          "p_call": []
+        },
+        "implicit_root_active": false,
+        "unresolved_edges": [
+          {
+            "source_scope": "call:runner.py:25",
+            "target_kind": "dynamic_target",
+            "target_ref": "$CMD",
+            "inherits_env": true
+          },
+          {
+            "source_scope": "call:runner.py:30",
+            "target_kind": "repo_target",
+            "target_ref": "missing.py",
+            "inherits_env": true
+          }
+        ]
+      }
+    },
+    {
+      "id": "EGC-05",
+      "spec_id": "SPEC-EGC-01",
+      "function": "provider_reaches_consumer",
+      "kwargs": {
+        "graph": {
+          "provider_reached_consumers": {
+            "p1": [
+              "c1"
+            ]
+          }
+        },
+        "provider": {
+          "fact_id": "p1"
+        },
+        "consumer": {
+          "fact_id": "c1"
+        }
+      },
+      "expected": true
+    },
+    {
+      "id": "EGC-06",
+      "spec_id": "SPEC-EGC-01",
+      "function": "scope_launches_external",
+      "kwargs": {
+        "graph": {
+          "scope_providers": {
+            "gha:ci.yml#step.0": [
+              {
+                "fact_id": "p1"
+              }
+            ]
+          },
+          "provider_external_targets": {
+            "p1": [
+              "gh"
+            ]
+          }
+        },
+        "scope_id": "gha:ci.yml#step.0"
+      },
+      "expected": true
+    }
+  ]
+}

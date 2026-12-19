@@ -1,60 +1,31 @@
-# Zhiyienv
+# Zhiyienv v2.0.0
 
-Deterministic, zero-LLM environment-variable & boundary contract verifier for Python, JS/TS, Rust, `.env`, Dockerfile, Docker Compose, and GitHub Actions workflows. Built with pure Python 3.11+ stdlib (zero third-party runtime dependencies).
+Execution-graph-aware, fail-closed environment variable contract checker (pure Python 3.11+ stdlib, zero external dependencies).
 
-## Quick Start
+## What Changed in v2.0.0
+
+- **Execution Graph (`execution_graph_core`)**: Replaces hardcoded file-type boundary tags and `child_process:` string hacks with a unified reachability graph derived from `launch_edges` (`repo_target`, `external_binary`, `dynamic_target`) across GitHub Actions, Docker Compose, Dockerfile, Python `subprocess`, JS/TS `spawn`/`execFile`, and Rust `Command::new`.
+- **100% Read-Only `check` & `inventory`**: Zero files or directories are created in the target repository during `check` or `inventory`. `.zhiyienv/` holds only human-approved `decisions.json`.
+- **Stateless Runtime Trace (`--trace`)**: Pass a `Zhiyiline` 8-field runtime trace JSON directly to `zhiyienv check --trace <bundle.json>` without stateful `.zhiyienv/ingested/` storage.
+- **3 CLI Verbs**: `check`, `inventory`, `decide` (+ `--version`).
+
+## Usage
 
 ```bash
-pip install -e .
+# Read-only check (service mode blocks all undeclared reads; cli mode blocks required reads without defaults)
+zhiyienv check . --mode service --json
+zhiyienv check . --mode cli --trace trace.json --json
 
-zhiyienv check .                      # strict service mode (default)
-zhiyienv check . --mode cli           # allow optional env vars with defaults (for CLI/libraries)
-zhiyienv check . --mode library       # advisory mode for reusable libraries
-zhiyienv check . --json               # Zhiyi-compatible FactEnvelope JSON + <= 4 KB Domain Type packs
-zhiyienv inventory . --json           # full inventory (always exit 0 when config/state valid)
-zhiyienv packs . --json               # read top-level <= 4 KB Domain Type packs
-zhiyienv get boundary_consumers . --filter key=PORT --json
-zhiyienv search SECRET . --json
-zhiyienv ingest runtime_bundle.json . --json
-zhiyienv decide <fact_id> . --status accepted --reason "documented"
-zhiyienv verify-report report.md . --json
+# Non-blocking read-only inventory
+zhiyienv inventory . --json
+
+# Record a human decision (requires interactive TTY)
+zhiyienv decide <fact_id> --expr-hash <hash> --status external --reason "Injected by k8s"
 ```
-
-## Configuration (`zhiyienv.toml`)
-
-Supports both v1.0 top-level keys and legacy `[zhiyienv]` sections:
-
-```toml
-[zhiyienv]
-exclude_dirs = ["units", "tests"]
-mode = "cli" # "service" (default) | "cli" | "library"
-
-[contracts.env_var]
-strict_test_env = false
-strict_third_party_env = false
-```
-
-All tool-owned state lives under `.zhiyienv/` (`.zhiyienv/catalog.json`, `.zhiyienv/decisions.json`, `.zhiyienv/ingested/*.json`). Add `.zhiyienv/` to `.gitignore` (except `.zhiyienv/decisions.json` when committing human approvals).
-
-## Exit Codes
-
-- `0`: Clean (or `inventory` completed).
-- `1`: Blocking drift, unresolved blind spot, stale decision, or ungrounded citation (`verify-report`).
-- `2`: Usage, config, legacy root state file (`HD-ENV-1`), or non-TTY `decide` (`HD-ENV-3`) error.
-- `3`: Corrupted decision ledger (`decision_fp` mismatch) or coverage conservation error.
-
-Under `--json`, **every** exit code (`0`, `1`, `2`, `3`) emits a valid `Zhiyi` `FactEnvelope` JSON object on stdout.
 
 ## Architecture
 
-Zhiyienv v1.0 is structured as a strict 5-layer DAG:
-
-- **Layer 0 (Pure Primitives)**: `zhiyienv/core/schema_core.py`, `zhiyienv/core/rules_core.py`
-- **Layer 0.5 (Universal Data Receiver)**: `zhiyienv/core/intake_receiver_core.py`
-- **Layer 1 (Env-Var Policy & Readers)**:
-  - `zhiyienv/policies/env_var_rules_core.py`, `zhiyienv/policies/env_var_policy_core.py`
-  - `zhiyienv/readers/python_reader_core.py`, `zhiyienv/readers/js_ts_reader_core.py`, `zhiyienv/readers/rust_reader_core.py`
-  - `zhiyienv/readers/yaml_subset_core.py`, `zhiyienv/readers/dotenv_reader_core.py`, `zhiyienv/readers/docker_compose_reader_core.py`, `zhiyienv/readers/gha_reader_core.py`
-- **Layer 2 (Contract-Kind-Agnostic Engine)**: `zhiyienv/core/domain_types_core.py`, `zhiyienv/core/coverage_gate_core.py`, `zhiyienv/core/decision_ledger_core.py`, `zhiyienv/core/reconcile_core.py`, `zhiyienv/core/query_verify_core.py`, `zhiyienv/core/report_render_core.py`, `zhiyienv/core/pipeline_core.py`
-- **Layer 3 (Thin I/O Adapters & CLI)**: `zhiyienv/adapters/walk_adapter.py`, `zhiyienv/adapters/store_adapter.py`, `zhiyienv/adapters/decide_guard_adapter.py`, `zhiyienv/cli.py`
-- **Layer 4 (AI Operating Contract)**: `SKILL.md`
+- **Layer 0 (2 pure cores)**: `schema_core`, `rules_core`
+- **Layer 1 (7 pure readers)**: `python_reader_core`, `js_ts_reader_core`, `rust_reader_core`, `dotenv_reader_core`, `yaml_subset_core`, `compose_dockerfile_reader_core`, `gha_reader_core`
+- **Layer 2 (3 pure cores)**: `execution_graph_core`, `ledger_reconcile_core`, `report_core`
+- **Layer 3 (3 thin I/O adapters)**: `walk_adapter.py`, `decide_store_adapter.py`, `cli.py`

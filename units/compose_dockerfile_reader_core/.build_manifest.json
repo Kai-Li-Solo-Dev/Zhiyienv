@@ -1,0 +1,13 @@
+{
+  "unit": "compose_dockerfile_reader_core",
+  "shipped_path": "zhiyienv/readers/compose_dockerfile_reader_core.py",
+  "shipped_sha256": "2ab9bb0c835a51eef4ccdeb58f2df70bece39113d5b46fab179fa60e98286653",
+  "spec_sha256": "7998203a2bd6e1447318899a2a9ac1c896c3e68c31bae4c632b4db1be7ec861c",
+  "design_sha256": "c14e994f40e6adcabc834408403873a43aa80a88457375596877c8b1cc1cae85",
+  "cases_sha256": "ea150711f3ffaeef0e4bd9b372f916b3602b087c15f5169e17cc5ada98b4a36e",
+  "tests_passed": 2,
+  "tests_total": 2,
+  "max_cc": 6,
+  "max_nesting": 3,
+  "max_non_empty_lines": 24
+}

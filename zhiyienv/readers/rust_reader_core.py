@@ -1,186 +1,163 @@
 from __future__ import annotations
 
 import re
+from typing import Any
 
-from zhiyienv.core import schema_core
-
-_STRIP_RE: re.Pattern[str] = re.compile(
-    r'("(?:\\.|[^"\\])*"|//[^\n]*|/\*[\s\S]*?\*/)'
+from zhiyienv.core.schema_core import (
+    make_blind_spot,
+    make_consumer,
+    make_launch_edge,
+    make_provider,
+    normalize_snippet,
 )
-_ENV_CALL_RE: re.Pattern[str] = re.compile(
-    r'(?:std::)?env::(var|var_os)\(\s*"([^"]+)"\s*\)'
+
+_COMMENT_OR_STRING_RE = re.compile(
+    r'b?r(?P<hashes>#*)"[\s\S]*?"(?P=hashes)'
+    r'|b?"(?:\\.|[^"\\])*"'
+    r"|//[^\n]*"
+    r"|/\*[\s\S]*?\*/"
 )
-_ENV_MACRO_RE: re.Pattern[str] = re.compile(
-    r'(?<![a-zA-Z0-9_])(option_env|env)!\(\s*"([^"]+)"\s*\)'
+
+_CONSUMER_PATTERNS: tuple[tuple[re.Pattern[str], str, bool], ...] = (
+    (re.compile(r'\benv::var\s*\(\s*"([^"\\\n]+)"\s*\)'), "rust_env_var", False),
+    (re.compile(r'\benv::var_os\s*\(\s*"([^"\\\n]+)"\s*\)'), "rust_env_var_os", False),
+    (re.compile(r'\boption_env!\s*\(\s*"([^"\\\n]+)"'), "rust_option_env", True),
+    (re.compile(r'\benv!\s*\(\s*"([^"\\\n]+)"'), "rust_env_macro", False),
 )
-_CMD_NEW_RE: re.Pattern[str] = re.compile(r"Command::new\(([^)]+)\)")
-_CMD_ENV_RE: re.Pattern[str] = re.compile(r'\.env\(\s*"([^"]+)"\s*,[^)]*\)')
-_RESIDUAL_RE: re.Pattern[str] = re.compile(
-    r"(?:std::)?env::(?:var|var_os|vars|vars_os)\([^)]*\)"
-)
-_CHILD_CMDS: frozenset[str] = frozenset({"python", "python3", "node", "sh", "bash"})
+
+_COMMAND_NEW_RE = re.compile(r'\bCommand::new\s*\(\s*"([^"\\\n]+)"\s*\)([^;]*)')
+_COMMAND_ENV_RE = re.compile(r'\.env\s*\(\s*"([^"\\\n]+)"\s*,')
+_RESIDUAL_ENV_RE = re.compile(r"\benv::(var_os|var|vars_os|vars)\b")
 
 
-def _validate_inputs(file_path: str, content: str) -> None:
-    if not isinstance(file_path, str) or not file_path:
-        raise ValueError("file_path must be a non-empty str")
-    if not isinstance(content, str):
-        raise ValueError("content must be a str")
+def _strip_comments(source: str) -> str:
+    return _COMMENT_OR_STRING_RE.sub(
+        lambda m: "\n" * m.group(0).count("\n")
+        if m.group(0).startswith(("//", "/*"))
+        else m.group(0),
+        source,
+    )
 
 
-def _strip_comments(content: str) -> str:
-    def _replace(match: re.Match[str]) -> str:
-        token = match.group(0)
-        if token.startswith("//"):
-            return " " * len(token)
-        if token.startswith("/*"):
-            return re.sub(r"[^\n]", " ", token)
-        return token
-
-    return _STRIP_RE.sub(_replace, content)
+def _resolve_scope_id(file_path: str) -> str:
+    if file_path.endswith("build.rs"):
+        return f"cargo_build:{file_path}"
+    return f"file:{file_path}"
 
 
-def _line_at(stripped: str, pos: int) -> int:
-    return stripped[:pos].count("\n") + 1
+def _line_at(text: str, offset: int) -> int:
+    return text.count("\n", 0, offset) + 1
 
 
-def _is_consumed(start: int, end: int, consumed_spans: list[tuple[int, int]]) -> bool:
-    for cs, ce in consumed_spans:
-        if start < ce and cs < end:
-            return True
-    return False
+def _line_snippet(lines: list[str], line: int) -> str:
+    if 1 <= line <= len(lines):
+        return normalize_snippet(lines[line - 1])
+    return ""
 
 
-def _next_ordinal(ordinals: dict, file_path: str, kind: str, key: str) -> int:
-    ord_key = ("boundary_consumers", "env_var", file_path, "<module>", kind, key)
-    count = ordinals.get(ord_key, 0)
-    ordinals[ord_key] = count + 1
-    return count
-
-
-def _add_consumer(
-    state: dict,
-    file_path: str,
+def _next_ordinal(
+    ordinals: dict[tuple[str, str, str], int],
+    fact_type: str,
     kind: str,
     key: str,
-    line: int,
-    norm_snippet: str,
-    metadata: dict,
-) -> None:
-    ordinal = _next_ordinal(state["ordinals"], file_path, kind, key)
-    fact = schema_core.make_boundary_fact(
-        domain_type="boundary_consumers",
-        contract_kind="env_var",
-        key=key,
-        boundary="app_runtime",
-        kind=kind,
-        file_path=file_path,
-        enclosing_qualname="<module>",
-        line=line,
-        norm_snippet=norm_snippet,
-        origin="static",
-        ordinal=ordinal,
-        metadata=metadata,
-    )
-    state["consumers"].append(fact)
+) -> int:
+    bucket = (fact_type, kind, key)
+    idx = ordinals.get(bucket, 0)
+    ordinals[bucket] = idx + 1
+    return idx
 
 
-def _scan_env_calls(stripped: str, file_path: str, state: dict) -> None:
-    for match in _ENV_CALL_RE.finditer(stripped):
-        fn_name, key = match.group(1), match.group(2)
-        state["consumed_spans"].append((match.start(), match.end()))
-        kind = "rust_env_var" if fn_name == "var" else "rust_env_var_os"
-        snippet = schema_core.normalize_snippet(match.group(0))
-        _add_consumer(
-            state,
-            file_path,
-            kind,
-            key,
-            _line_at(stripped, match.start()),
-            snippet,
-            {"had_default": False},
-        )
+def _extract_consumers(
+    cleaned: str,
+    lines: list[str],
+    file_path: str,
+    scope_id: str,
+    ordinals: dict[tuple[str, str, str], int],
+) -> tuple[list[dict[str, Any]], set[int]]:
+    consumers: list[dict[str, Any]] = []
+    proven_offsets: set[int] = set()
+    for pattern, kind, had_default in _CONSUMER_PATTERNS:
+        for match in pattern.finditer(cleaned):
+            key = match.group(1)
+            line = _line_at(cleaned, match.start())
+            proven_offsets.add(match.start())
+            consumers.append(make_consumer(
+                key=key, file_path=file_path, line=line,
+                ordinal=_next_ordinal(ordinals, "consumer", kind, key),
+                scope_id=scope_id, kind=kind,
+                enclosing_qualname="<module>", had_default=had_default,
+                norm_snippet=_line_snippet(lines, line),
+            ))
+    return consumers, proven_offsets
 
 
-def _scan_env_macros(stripped: str, file_path: str, state: dict) -> None:
-    for match in _ENV_MACRO_RE.finditer(stripped):
-        macro_name, key = match.group(1), match.group(2)
-        state["consumed_spans"].append((match.start(), match.end()))
-        is_opt = macro_name == "option_env"
-        kind = "rust_option_env_macro" if is_opt else "rust_env_macro"
-        snippet = schema_core.normalize_snippet(match.group(0))
-        _add_consumer(
-            state,
-            file_path,
-            kind,
-            key,
-            _line_at(stripped, match.start()),
-            snippet,
-            {"had_default": is_opt},
-        )
-
-
-def _resolve_command_boundary(cmd_arg: str) -> str:
-    arg = cmd_arg.strip()
-    if len(arg) >= 2 and arg[0] == '"' and arg[-1] == '"':
-        inner = arg[1:-1]
-        if inner in _CHILD_CMDS:
-            return f"child_process:{inner}"
-    return "external_process"
-
-
-def _scan_command_providers(stripped: str, file_path: str, state: dict) -> None:
-    for cmd_match in _CMD_NEW_RE.finditer(stripped):
-        boundary = _resolve_command_boundary(cmd_match.group(1))
-        stmt_end = stripped.find(";", cmd_match.end())
-        stmt_end = len(stripped) if stmt_end == -1 else stmt_end
-        stmt_text = stripped[cmd_match.start() : stmt_end]
-        for env_match in _CMD_ENV_RE.finditer(stmt_text):
-            snippet = schema_core.normalize_snippet(stmt_text[: env_match.end()])
-            line = _line_at(stripped, cmd_match.start() + env_match.start())
-            fact = schema_core.make_boundary_fact(
-                "boundary_providers", "env_var", env_match.group(1), boundary,
-                "rust_command_env", file_path, "<module>", line, snippet,
-                origin="static", ordinal=0, metadata={"spawn_fn": "Command::new"},
-            )
-            state["providers"].append(fact)
-
-
-def _scan_residual_taint(stripped: str, file_path: str, state: dict) -> None:
-    for match in _RESIDUAL_RE.finditer(stripped):
-        if _is_consumed(match.start(), match.end(), state["consumed_spans"]):
+def _extract_command_launches(
+    cleaned: str, file_path: str, ordinals: dict[tuple[str, str, str], int],
+) -> tuple[list[dict[str, Any]], list[dict[str, Any]]]:
+    providers: list[dict[str, Any]] = []
+    launch_edges: list[dict[str, Any]] = []
+    for match in _COMMAND_NEW_RE.finditer(cleaned):
+        env_matches = list(_COMMAND_ENV_RE.finditer(match.group(2)))
+        if not env_matches:
             continue
-        snippet = schema_core.normalize_snippet(match.group(0))
-        spot = schema_core.make_blind_spot(
-            contract_kind="env_var",
-            rule_id="residual_env_taint",
-            file_path=file_path,
+        cmd, line = match.group(1), _line_at(cleaned, match.start())
+        call_scope, snippet = f"call:{file_path}:{line}", normalize_snippet(match.group(0))
+        launch_edges.append(make_launch_edge(
+            source_scope=call_scope, target_kind="external_binary", target_ref=cmd,
+            file_path=file_path, line=line, enclosing_qualname="<module>",
+            ordinal=_next_ordinal(ordinals, "launch_edge", "external_binary", cmd),
+            inherits_env=True, norm_snippet=snippet))
+        for env_m in env_matches:
+            key, env_line = env_m.group(1), _line_at(cleaned, match.start(2) + env_m.start())
+            providers.append(make_provider(
+                key=key, file_path=file_path, line=env_line, scope_id=call_scope,
+                ordinal=_next_ordinal(ordinals, "provider", "rust_command_env", key),
+                kind="rust_command_env", enclosing_qualname="<module>", norm_snippet=snippet))
+    return providers, launch_edges
+
+
+def _extract_residual_taint(
+    cleaned: str,
+    lines: list[str],
+    file_path: str,
+    scope_id: str,
+    proven_offsets: set[int],
+    ordinals: dict[tuple[str, str, str], int],
+) -> list[dict[str, Any]]:
+    blind_spots: list[dict[str, Any]] = []
+    for match in _RESIDUAL_ENV_RE.finditer(cleaned):
+        if match.start() in proven_offsets:
+            continue
+        fn_name = match.group(1)
+        line = _line_at(cleaned, match.start())
+        blind_spots.append(make_blind_spot(
+            rule_id="residual_env_taint", scope_id=scope_id,
+            file_path=file_path, line=line,
+            ordinal=_next_ordinal(ordinals, "blind_spot", "residual_env_taint", fn_name),
             enclosing_qualname="<module>",
-            line=_line_at(stripped, match.start()),
-            norm_snippet=snippet,
-            boundary="app_runtime",
-            detail=f"Unproven env reference: {snippet}",
-        )
-        state["blind_spots"].append(spot)
+            detail=f"Unproven env::{fn_name} reference",
+            norm_snippet=_line_snippet(lines, line),
+        ))
+    return blind_spots
 
 
-def extract_rust_env(file_path: str, content: str) -> dict:
-    _validate_inputs(file_path, content)
-    stripped = _strip_comments(content)
-    state: dict = {
-        "consumers": [],
-        "providers": [],
-        "blind_spots": [],
-        "consumed_spans": [],
-        "ordinals": {},
-    }
-    _scan_env_calls(stripped, file_path, state)
-    _scan_env_macros(stripped, file_path, state)
-    _scan_command_providers(stripped, file_path, state)
-    _scan_residual_taint(stripped, file_path, state)
+def extract_rust_env(file_path: str, content: str) -> dict[str, Any]:
+    cleaned = _strip_comments(content)
+    lines = content.splitlines()
+    scope_id = _resolve_scope_id(file_path)
+    ordinals: dict[tuple[str, str, str], int] = {}
+    consumers, proven_offsets = _extract_consumers(
+        cleaned, lines, file_path, scope_id, ordinals
+    )
+    providers, launch_edges = _extract_command_launches(
+        cleaned, file_path, ordinals
+    )
+    blind_spots = _extract_residual_taint(
+        cleaned, lines, file_path, scope_id, proven_offsets, ordinals
+    )
     return {
-        "consumers": state["consumers"],
-        "providers": state["providers"],
-        "blind_spots": state["blind_spots"],
-        "parse_error": None,
+        "consumers": consumers,
+        "providers": providers,
+        "launch_edges": launch_edges,
+        "blind_spots": blind_spots,
     }

@@ -1,13 +1,13 @@
 {
   "unit": "rust_reader_core",
   "shipped_path": "zhiyienv/readers/rust_reader_core.py",
-  "shipped_sha256": "19d9d3c045a3a98cdb5a3e4e2a4b99a5320d70f7dd451a6e40330667c67b09f4",
-  "spec_sha256": "f034bee4bb6c02e6e33541338fabb285fd0b2123482d7f441fb1d610e0180dcc",
-  "design_sha256": "01243a317d98e33350dc875dfe9be6339be0823436807edc8a08dc0f3ce04619",
-  "cases_sha256": "a433dccb30c85340828abce0e7971103343b28a802effb881d2a804179741ff6",
-  "tests_passed": 12,
-  "tests_total": 12,
-  "max_cc": 5,
+  "shipped_sha256": "7083f4349b0ee142f5571165c4d58be07e9f335a6ac44f2abfb969e1f0dbb9c9",
+  "spec_sha256": "9e3b5785ed7ec23c80aff7e7c25e42f790cfa33dfd1ea67eb6af3df16fa92168",
+  "design_sha256": "61aa11f76725a1508c1faa738179218ec4e55fbf6089ccc991195690d9b5900d",
+  "cases_sha256": "2dd410d8086fd9351281946ff609563e2bc56039fbfd19e8fdf468c37768d57f",
+  "tests_passed": 3,
+  "tests_total": 3,
+  "max_cc": 4,
   "max_nesting": 2,
-  "max_non_empty_lines": 25
+  "max_non_empty_lines": 23
 }

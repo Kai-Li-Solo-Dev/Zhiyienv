@@ -1,0 +1,11 @@
+{
+  "unit": "compose_dockerfile_reader_core",
+  "cases": [
+    {
+      "id": "ACC-SPEC-CDR-01",
+      "spec_id": "SPEC-CDR-01",
+      "kind": "paper",
+      "description": "Verify SPEC-CDR-01"
+    }
+  ]
+}

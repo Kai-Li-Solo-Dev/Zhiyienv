@@ -1,6 +1,8 @@
 {
   "role": "co_auditor",
+  "unit": "schema_core",
   "verdict": "PASS",
+  "findings": [],
   "rule_findings": [],
   "ai_findings": [],
   "unchecked": [],
@@ -8,23 +10,7 @@
   "citations": [
     {
       "source": "units/schema_core/spec.md",
-      "quote": "Layer 0 (Zero I/O, Pure Python 3.11+ stdlib, Zero `env_var`-specific logic)"
-    },
-    {
-      "source": "units/schema_core/spec.md",
       "quote": "`CC <= 6`, `nesting <= 3`, `lines <= 25` per function, `<= 350` lines total."
-    },
-    {
-      "source": "units/schema_core/design.md",
-      "quote": "Every function strictly satisfies `CC <= 6`, `nesting <= 3`, `lines <= 25`; total module `<= 350` lines."
-    },
-    {
-      "source": "units/schema_core/function_lock.json",
-      "quote": "{\"name\": \"make_fact_envelope\", \"visibility\": \"public\", \"cc\": 6, \"nesting\": 1, \"lines\": 22}"
-    },
-    {
-      "source": "units/schema_core/cases.json",
-      "quote": "\"id\": \"CASE-SCH-38\""
     }
   ]
 }

@@ -1,49 +1,13 @@
 # Design: `rust_reader_core`
 
-- **Module**: `zhiyienv/readers/rust_reader_core.py`
-- **Imports**: `from __future__ import annotations`, `re`, `from zhiyienv.core import schema_core`
-- **Budget**: `CC <= 6`, `nesting <= 3`, `lines <= 25` per function, `<= 350` lines total.
+- **Module Path**: `zhiyienv/readers/rust_reader_core.py`
+- **Layer**: Layer 1 (Zero I/O, Pure Python 3.11+ stdlib `re`)
+- **Dependencies**: `schema_core` (`normalize_snippet`, `make_consumer`, `make_provider`, `make_launch_edge`, `make_blind_spot`)
+- **Complexity Budget**: `CC <= 6`, `nesting <= 3`, `lines <= 25` per function, `<= 350` lines total.
 
-## Public API
-
-- `extract_rust_env(file_path: str, content: str) -> dict`
-  - Validates `isinstance(file_path, str) and bool(file_path)` and `isinstance(content, str)`; raises `ValueError` otherwise.
-  - Strips `//` line comments and `/* ... */` block comments while preserving `\n` characters (and preserving string literals `"..."`).
-  - Returns `{"consumers": [...], "providers": [...], "blind_spots": [...], "parse_error": None}`.
-
-## Canonical Field Contracts (Verbatim)
-
-All facts use `contract_kind = "env_var"`, `origin = "static"`, and `enclosing_qualname = "<module>"`.
-`line` is 1-based (`stripped[:start].count("\n") + 1`).
-`norm_snippet` is `schema_core.normalize_snippet(...)` of the matched call/macro/chain.
-
-### 1. `boundary_consumers` (`schema_core.make_boundary_fact`)
-All consumers use `boundary = "app_runtime"`.
-
-| Form | `kind` | `key` | `metadata` (exact keys) |
-|---|---|---|---|
-| `env::var("KEY")` / `std::env::var("KEY")` | `"rust_env_var"` | `"KEY"` | `{"had_default": False}` |
-| `env::var_os("KEY")` / `std::env::var_os("KEY")` | `"rust_env_var_os"` | `"KEY"` | `{"had_default": False}` |
-| `option_env!("KEY")` | `"rust_option_env_macro"` | `"KEY"` | `{"had_default": True}` |
-| `env!("KEY")` | `"rust_env_macro"` | `"KEY"` | `{"had_default": False}` |
-
-- Note: `env!("KEY")` must not match `option_env!("KEY")` (use negative lookbehind `(?<![a-zA-Z0-9_])`).
-- Track occurrence counts per `("boundary_consumers", "env_var", file_path, "<module>", kind, key)` for `ordinal`.
-
-### 2. `boundary_providers` (`schema_core.make_boundary_fact`)
-Detect `.env("KEY", ...)` on `Command::new(...)` chains (within the same `;`-terminated statement):
-- Target boundary resolution from `Command::new(<arg>)`:
-  - If `<arg>` is a literal string in `{"python", "python3", "node", "sh", "bash"}`: `boundary = f"child_process:{cmd}"`.
-  - Otherwise (e.g. `"git"`, `"cargo"`, `"bwrap"`, or dynamic `<arg>`): `boundary = "external_process"`.
-- For each `.env("KEY", ...)` in the chain:
-  - `kind = "rust_command_env"`
-  - `norm_snippet` = `schema_core.normalize_snippet(chain_prefix_up_to_env_call)` (e.g. `Command::new("git").env("GIT_PAGER", "cat")`)
-  - `metadata = {"spawn_fn": "Command::new"}`
-
-### 3. Mandatory Residual Taint Pass
-- Find all occurrences of `(?:std::)?env::(?:var|var_os|vars|vars_os)\([^)]*\)` in the comment-stripped text.
-- Any occurrence whose `(start, end)` span is NOT covered by a proven `rust_env_var` or `rust_env_var_os` consumer MUST emit `schema_core.make_blind_spot` with:
-  - `rule_id = "residual_env_taint"`
-  - `boundary = "app_runtime"`
-  - `norm_snippet` = `schema_core.normalize_snippet(match_text)`
-  - `detail = f"Unproven env reference: {norm_snippet}"`
+## Extraction Rules (`SPEC-RST-01`)
+1. `_strip_comments`: preserves string literals and replaces `//` and `/* ... */` comments with matching newlines.
+2. `_resolve_scope_id(file_path)`: returns `f"cargo_build:{file_path}"` if `file_path.endswith("build.rs")`, else `f"file:{file_path}"`.
+3. `_extract_consumers`: `env::var("K")` (`rust_env_var`, `had_default=False`), `env::var_os("K")` (`rust_env_var_os`, `had_default=False`), `option_env!("K")` (`rust_option_env`, `had_default=True`), `env!("K")` (`rust_env_macro`, `had_default=False`). `enclosing_qualname="<module>"`, `norm_snippet=normalize_snippet(lines[line - 1])`.
+4. `_extract_command_launches`: matches `Command::new("cmd")...env("K", v)`; sets `call_scope = f"call:{file_path}:{line}"`, emits `make_provider(..., scope_id=call_scope, kind="rust_command_env")` per key and `make_launch_edge(source_scope=call_scope, target_kind="external_binary", target_ref=cmd, inherits_env=True, ...)`.
+5. `_extract_residual_taint`: scans unproven `env::var|var_os|vars|vars_os` and emits `make_blind_spot(rule_id="residual_env_taint", scope_id=scope_id, ..., detail=f"Unproven env::{fn_name} reference")`.

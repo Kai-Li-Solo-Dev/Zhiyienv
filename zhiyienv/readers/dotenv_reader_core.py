@@ -1,142 +1,155 @@
 from __future__ import annotations
 
 import re
+from typing import Any
 
-from zhiyienv.core import schema_core
+from zhiyienv.core.schema_core import make_consumer, make_provider, normalize_snippet
 
-_ACTIVE_LINE_RE = re.compile(r"^\s*(?:export\s+)?([A-Za-z_][A-Za-z0-9_]*)\s*=(.*)$")
-_COMMENTED_LINE_RE = re.compile(r"^\s*#\s*(?:export\s+)?([A-Za-z_][A-Za-z0-9_]*)\s*=(.*)$")
-_SECTION_RE = re.compile(r"^#\s*\[([^\[\]\n]*)\]\s*$")
-_SUBST_RE = re.compile(r"(?<!\\)\$\{([A-Za-z_][A-Za-z0-9_]*)(?:(:-|-)([^}]*)|:\?[^}]*)?\}")
-_INLINE_COMMENT_RE = re.compile(r"\s+#.*$")
-_DOUBLE_ESCAPES: dict[str, str] = {"\\": "\\", '"': '"', "n": "\n", "r": "\r", "t": "\t"}
-_SINGLE_ESCAPES: dict[str, str] = {"\\": "\\", "'": "'"}
-
-
-def _require_str_arg(value: object, name: str, non_empty: bool = False) -> str:
-    if not isinstance(value, str):
-        raise ValueError(f"{name} must be a str")
-    if non_empty and not value.strip():
-        raise ValueError(f"{name} must be a non-empty str")
-    return value
+_TEMPLATE_SUFFIXES = (".example", ".sample", ".template")
+_TEMPLATE_SEGMENTS = frozenset({"example", "sample", "template"})
+_DEV_OVERRIDE_SEGMENTS = frozenset({"local", "dev", "development", "test", "testing"})
+_ASSIGN_RE = re.compile(r"^\s*(?:export\s+)?([A-Za-z_][A-Za-z0-9_]*)\s*=(.*)$")
+_SUB_RE = re.compile(r"(?<!\\)\$\{([A-Za-z_][A-Za-z0-9_]*)(?:(:-|-)([^}]*))?\}")
+_DOUBLE_ESCAPES = {"n": "\n", "r": "\r", "t": "\t", '"': '"', "\\": "\\"}
 
 
-def _find_closing_quote(text: str, quote_char: str) -> int:
-    escaped = False
-    for idx in range(1, len(text)):
-        ch = text[idx]
-        if escaped:
-            escaped = False
-            continue
-        if ch == "\\":
-            escaped = True
-            continue
-        if ch == quote_char:
-            return idx
-    return -1
+def _classify_dotenv_role(file_path: str) -> str:
+    name = file_path.rsplit("/", 1)[-1].rsplit("\\", 1)[-1].lower()
+    idx = name.find(".env")
+    segments = set(filter(None, name[idx + 4 :].split("."))) if idx != -1 else set()
+    if name.endswith(_TEMPLATE_SUFFIXES) or (segments & _TEMPLATE_SEGMENTS):
+        return "template"
+    if segments & _DEV_OVERRIDE_SEGMENTS:
+        return "dev_override"
+    return "default"
 
 
-def _is_valid_trailing(trailing: str) -> bool:
-    stripped = trailing.strip()
-    return not stripped or stripped.startswith("#")
-
-
-def _unescape_quoted(inner: str, quote_char: str) -> str:
-    escapes = _DOUBLE_ESCAPES if quote_char == '"' else _SINGLE_ESCAPES
+def _scan_double_quoted(raw: str) -> str:
     out: list[str] = []
-    i = 0
-    while i < len(inner):
-        if inner[i] == "\\":
-            if i + 1 < len(inner):
-                nxt = inner[i + 1]
-                out.append(escapes.get(nxt, "\\" + nxt))
+    i = 1
+    n = len(raw)
+    while i < n:
+        ch = raw[i]
+        if ch == "\\":
+            if i + 1 < n:
+                nxt = raw[i + 1]
+                out.append(_DOUBLE_ESCAPES.get(nxt, "\\" + nxt))
                 i += 2
                 continue
-        out.append(inner[i])
+        elif ch == '"':
+            break
+        out.append(ch)
         i += 1
     return "".join(out)
 
 
-def _strip_inline_comment(text: str) -> str:
-    if text.startswith("#"):
-        return ""
-    return _INLINE_COMMENT_RE.sub("", text).strip()
+def _scan_single_quoted(raw: str) -> str:
+    end = raw.find("'", 1)
+    if end == -1:
+        return raw[1:]
+    return raw[1:end]
 
 
-def _parse_section_header(stripped: str) -> str | None:
-    match = _SECTION_RE.match(stripped)
-    if not match:
+def _parse_value(raw: str) -> tuple[str | None, str]:
+    stripped = raw.strip()
+    if not stripped:
+        return None, "unquoted"
+    if stripped[0] == '"':
+        val, style = _scan_double_quoted(stripped), "double"
+    elif stripped[0] == "'":
+        val, style = _scan_single_quoted(stripped), "single"
+    elif stripped.startswith("#"):
+        return None, "unquoted"
+    else:
+        val, style = re.split(r"\s+#", stripped, maxsplit=1)[0].strip(), "unquoted"
+    if val == "":
+        return None, style
+    return val, style
+
+
+def _parse_assignment_line(line: str) -> tuple[str, str | None, str] | None:
+    if not line or line.lstrip().startswith("#"):
         return None
-    name = match.group(1).strip()
-    return f"dotenv:{name}" if name else "dotenv:root"
+    match = _ASSIGN_RE.match(line)
+    if match is None:
+        return None
+    value, quote_style = _parse_value(match.group(2))
+    return match.group(1), value, quote_style
 
 
-def _parse_env_line(raw_line: str) -> tuple[str, str, bool] | None:
-    if match := _ACTIVE_LINE_RE.match(raw_line):
-        return match.group(1), match.group(2), False
-    if match := _COMMENTED_LINE_RE.match(raw_line):
-        return match.group(1), match.group(2), True
-    return None
+def _extract_substitutions(value: str) -> list[tuple[str, bool, str | None]]:
+    subs: list[tuple[str, bool, str | None]] = []
+    for match in _SUB_RE.finditer(value):
+        ref_key = match.group(1)
+        op = match.group(2)
+        sub_default = match.group(3)
+        had_default = op in {":-", "-"}
+        resolved_default = sub_default if (had_default and sub_default not in (None, "")) else None
+        subs.append((ref_key, had_default, resolved_default))
+    return subs
 
 
-def _build_provider_fact(
-    file_path: str, boundary: str, qualname: str, line_no: int,
-    raw_line: str, parsed: tuple[str, str, bool], seen: dict[tuple[str, str, str], int],
-) -> dict:
-    key, raw_val, commented = parsed
-    kind = "dotenv_commented_declare" if commented else "dotenv_declare"
-    counter_key = (qualname, kind, key)
-    ordinal = seen.get(counter_key, 0)
-    seen[counter_key] = ordinal + 1
-    parsed_val = split_dotenv_value(raw_val)
-    return schema_core.make_boundary_fact(
-        domain_type="boundary_providers", contract_kind="env_var", key=key,
-        boundary=boundary, kind=kind, file_path=file_path,
-        enclosing_qualname=qualname, line=line_no,
-        norm_snippet=schema_core.normalize_snippet(raw_line),
-        origin="static", ordinal=ordinal,
-        metadata={"default": parsed_val, "commented": commented},
+def _build_provider(
+    key: str, value: str | None, quote_style: str, role: str,
+    file_path: str, line_no: int, norm_snippet: str,
+    ordinals: dict[tuple[str, str], int],
+) -> dict[str, Any]:
+    ord_key = ("dotenv_assignment", key)
+    ordinal = ordinals.get(ord_key, 0)
+    ordinals[ord_key] = ordinal + 1
+    return make_provider(
+        key=key,
+        kind="dotenv_assignment",
+        file_path=file_path,
+        line=line_no,
+        norm_snippet=norm_snippet,
+        scope_id=f"dotenv:{file_path}",
+        enclosing_qualname="<dotenv>",
+        origin="static",
+        ordinal=ordinal,
+        default=value,
+        metadata={"dotenv_role": role, "quote_style": quote_style},
     )
 
 
-def split_dotenv_value(raw_value: str) -> str:
-    stripped = _require_str_arg(raw_value, "raw_value").strip()
-    if len(stripped) >= 2 and stripped[0] in ('"', "'"):
-        quote_char = stripped[0]
-        end_idx = _find_closing_quote(stripped, quote_char)
-        if end_idx != -1 and _is_valid_trailing(stripped[end_idx + 1 :]):
-            return _unescape_quoted(stripped[1:end_idx], quote_char)
-    return _strip_inline_comment(stripped)
+def _build_consumers_for_line(
+    key: str, value: str | None, quote_style: str, role: str,
+    file_path: str, line_no: int, norm_snippet: str,
+    ordinals: dict[tuple[str, str], int],
+) -> list[dict[str, Any]]:
+    if quote_style == "single" or not value:
+        return []
+    consumers: list[dict[str, Any]] = []
+    for ref_key, had_default, sub_default in _extract_substitutions(value):
+        ord_key = ("dotenv_substitution", ref_key)
+        ordinal = ordinals.get(ord_key, 0)
+        ordinals[ord_key] = ordinal + 1
+        consumers.append(make_consumer(
+            key=ref_key, kind="dotenv_substitution", file_path=file_path,
+            line=line_no, norm_snippet=norm_snippet,
+            scope_id=f"dotenv:{file_path}", enclosing_qualname="<dotenv>",
+            origin="static", ordinal=ordinal,
+            had_default=had_default, default=sub_default,
+            metadata={"dotenv_role": role, "target_key": key},
+        ))
+    return consumers
 
 
-def extract_substitutions(value: str) -> list[dict]:
-    _require_str_arg(value, "value")
-    results: list[dict] = []
-    for match in _SUBST_RE.finditer(value):
-        has_default = match.group(2) is not None
-        results.append({
-            "key": match.group(1),
-            "has_default": has_default,
-            "default": match.group(3) if has_default else None,
-        })
-    return results
-
-
-def extract_dotenv(file_path: str, content: str, boundary: str = "app_runtime") -> dict:
-    _require_str_arg(file_path, "file_path", non_empty=True)
-    _require_str_arg(content, "content")
-    _require_str_arg(boundary, "boundary", non_empty=True)
-    text = content.removeprefix("\ufeff")
-    qualname = "dotenv:root"
-    providers: list[dict] = []
-    seen: dict[tuple[str, str, str], int] = {}
-    for line_no, raw_line in enumerate(text.splitlines(), start=1):
-        stripped = raw_line.strip()
-        if not stripped:
+def extract_dotenv(file_path: str, content: str) -> dict[str, list[dict[str, Any]]]:
+    role = _classify_dotenv_role(file_path)
+    ordinals: dict[tuple[str, str], int] = {}
+    consumers: list[dict[str, Any]] = []
+    providers: list[dict[str, Any]] = []
+    for line_no, raw_line in enumerate(content.splitlines(), start=1):
+        parsed = _parse_assignment_line(raw_line)
+        if parsed is None:
             continue
-        if sec := _parse_section_header(stripped):
-            qualname = sec
-            continue
-        if parsed := _parse_env_line(raw_line):
-            providers.append(_build_provider_fact(file_path, boundary, qualname, line_no, raw_line, parsed, seen))
-    return {"consumers": [], "providers": providers, "blind_spots": []}
+        key, value, quote_style = parsed
+        norm_snippet = normalize_snippet(raw_line)
+        providers.append(_build_provider(
+            key, value, quote_style, role, file_path, line_no, norm_snippet, ordinals
+        ))
+        consumers.extend(_build_consumers_for_line(
+            key, value, quote_style, role, file_path, line_no, norm_snippet, ordinals
+        ))
+    return {"consumers": consumers, "providers": providers, "launch_edges": [], "blind_spots": []}

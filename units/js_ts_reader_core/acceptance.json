@@ -2,10 +2,10 @@
   "unit": "js_ts_reader_core",
   "cases": [
     {
-      "id": "ACC-JSR-01",
-      "spec_id": "SPEC-JSR-01",
+      "id": "ACC-SPEC-JST-01",
+      "spec_id": "SPEC-JST-01",
       "kind": "paper",
-      "description": "Extracts process.env, import.meta.env, destructuring with honest required=None, and emits residual_env_taint on dynamic access."
+      "description": "Verify SPEC-JST-01"
     }
   ]
 }

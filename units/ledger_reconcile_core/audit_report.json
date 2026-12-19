@@ -1,0 +1,16 @@
+{
+  "role": "co_auditor",
+  "unit": "ledger_reconcile_core",
+  "verdict": "PASS",
+  "findings": [],
+  "rule_findings": [],
+  "ai_findings": [],
+  "unchecked": [],
+  "human_decisions": [],
+  "citations": [
+    {
+      "source": "units/ledger_reconcile_core/spec.md",
+      "quote": "`CC <= 6`, `nesting <= 3`, `lines <= 25` per function, `<= 350` lines total."
+    }
+  ]
+}

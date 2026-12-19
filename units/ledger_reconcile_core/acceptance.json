@@ -1,0 +1,23 @@
+{
+  "unit": "ledger_reconcile_core",
+  "cases": [
+    {
+      "id": "ACC-SPEC-LRC-01",
+      "spec_id": "SPEC-LRC-01",
+      "kind": "paper",
+      "description": "Verify SPEC-LRC-01"
+    },
+    {
+      "id": "ACC-SPEC-LRC-02",
+      "spec_id": "SPEC-LRC-02",
+      "kind": "paper",
+      "description": "Verify SPEC-LRC-02"
+    },
+    {
+      "id": "ACC-SPEC-LRC-03",
+      "spec_id": "SPEC-LRC-03",
+      "kind": "paper",
+      "description": "Verify SPEC-LRC-03"
+    }
+  ]
+}

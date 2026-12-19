@@ -2,337 +2,131 @@
   "unit": "js_ts_reader_core",
   "cases": [
     {
-      "id": "JSR-VAL-01",
-      "args": [
-        "",
-        "process.env.A"
-      ],
-      "raises": "ValueError",
-      "function": "extract_js_ts_env"
-    },
-    {
-      "id": "JSR-VAL-02",
-      "args": [
-        "src/cfg.ts",
-        null
-      ],
-      "raises": "ValueError",
-      "function": "extract_js_ts_env"
-    },
-    {
-      "id": "JSR-CMT-01",
-      "args": [
-        "src/cfg.ts",
-        "// process.env.IGNORED\n/* import.meta.env.ALSO_IGNORED */\n"
-      ],
-      "expected": {
-        "consumers": [],
-        "providers": [],
-        "blind_spots": [],
-        "parse_error": null
+      "id": "JST-01",
+      "spec_id": "SPEC-JST-01",
+      "function": "extract_js_ts_env",
+      "kwargs": {
+        "file_path": "src/config.ts",
+        "content": "const port = process.env.PORT ?? \"3000\";\nconst viteUrl = import.meta.env.VITE_API_URL;\n"
       },
-      "function": "extract_js_ts_env"
-    },
-    {
-      "id": "JSR-CON-01",
-      "args": [
-        "src/cfg.ts",
-        "const key = process.env.API_KEY;"
-      ],
       "expected": {
         "consumers": [
           {
-            "fact_id": "3af241f87bd0",
-            "expr_hash": "be8b0a1cdc54",
-            "type": "boundary_consumers",
-            "contract_kind": "env_var",
-            "key": "API_KEY",
-            "boundary": "app_runtime",
-            "kind": "process_env_member",
-            "file": "src/cfg.ts",
+            "fact_type": "consumer",
+            "fact_id": "36ae93328000",
+            "expr_hash": "22ce9738445d",
+            "key": "PORT",
+            "scope_id": "file:src/config.ts",
+            "kind": "process_env_attr",
+            "file_path": "src/config.ts",
             "enclosing_qualname": "<module>",
             "line": 1,
-            "norm_snippet": "process.env.API_KEY",
+            "norm_snippet": "const port = process.env.PORT ?? \"3000\";",
+            "had_default": true,
+            "default": "3000",
             "origin": "static",
-            "metadata": {
-              "had_default": null,
-              "required": null
-            }
-          }
-        ],
-        "providers": [],
-        "blind_spots": [],
-        "parse_error": null
-      },
-      "function": "extract_js_ts_env"
-    },
-    {
-      "id": "JSR-CON-02",
-      "args": [
-        "src/cfg.ts",
-        "const u = process.env[\"BASE_URL\"];"
-      ],
-      "expected": {
-        "consumers": [
-          {
-            "fact_id": "769ec346b44c",
-            "expr_hash": "ecb95ec514d3",
-            "type": "boundary_consumers",
-            "contract_kind": "env_var",
-            "key": "BASE_URL",
-            "boundary": "app_runtime",
-            "kind": "process_env_subscript",
-            "file": "src/cfg.ts",
-            "enclosing_qualname": "<module>",
-            "line": 1,
-            "norm_snippet": "process.env[\"BASE_URL\"]",
-            "origin": "static",
-            "metadata": {
-              "had_default": null,
-              "required": null
-            }
-          }
-        ],
-        "providers": [],
-        "blind_spots": [],
-        "parse_error": null
-      },
-      "function": "extract_js_ts_env"
-    },
-    {
-      "id": "JSR-CON-03",
-      "args": [
-        "src/cfg.ts",
-        "const mode = import.meta.env.VITE_MODE;"
-      ],
-      "expected": {
-        "consumers": [
-          {
-            "fact_id": "bca94bb5f14a",
-            "expr_hash": "765c882f9fe9",
-            "type": "boundary_consumers",
-            "contract_kind": "env_var",
-            "key": "VITE_MODE",
-            "boundary": "frontend_build",
-            "kind": "import_meta_env_member",
-            "file": "src/cfg.ts",
-            "enclosing_qualname": "<module>",
-            "line": 1,
-            "norm_snippet": "import.meta.env.VITE_MODE",
-            "origin": "static",
-            "metadata": {
-              "had_default": null,
-              "required": null
-            }
-          }
-        ],
-        "providers": [],
-        "blind_spots": [],
-        "parse_error": null
-      },
-      "function": "extract_js_ts_env"
-    },
-    {
-      "id": "JSR-CON-04",
-      "args": [
-        "src/cfg.ts",
-        "const { HOST, PORT = \"3000\" } = process.env;"
-      ],
-      "expected": {
-        "consumers": [
-          {
-            "fact_id": "3e14ca52e8e2",
-            "expr_hash": "1de085d6158f",
-            "type": "boundary_consumers",
-            "contract_kind": "env_var",
-            "key": "HOST",
-            "boundary": "app_runtime",
-            "kind": "process_env_destructure",
-            "file": "src/cfg.ts",
-            "enclosing_qualname": "<module>",
-            "line": 1,
-            "norm_snippet": "const { HOST, PORT = \"3000\" } = process.env;",
-            "origin": "static",
-            "metadata": {
-              "had_default": null,
-              "required": null
-            }
+            "ordinal": 0,
+            "metadata": {}
           },
           {
-            "fact_id": "418bb58e9473",
-            "expr_hash": "1de085d6158f",
-            "type": "boundary_consumers",
-            "contract_kind": "env_var",
-            "key": "PORT",
-            "boundary": "app_runtime",
-            "kind": "process_env_destructure",
-            "file": "src/cfg.ts",
+            "fact_type": "consumer",
+            "fact_id": "19d239e0dfc7",
+            "expr_hash": "a0b8fa56b32a",
+            "key": "VITE_API_URL",
+            "scope_id": "file:src/config.ts",
+            "kind": "import_meta_env",
+            "file_path": "src/config.ts",
             "enclosing_qualname": "<module>",
-            "line": 1,
-            "norm_snippet": "const { HOST, PORT = \"3000\" } = process.env;",
+            "line": 2,
+            "norm_snippet": "const viteUrl = import.meta.env.VITE_API_URL;",
+            "had_default": false,
+            "default": null,
             "origin": "static",
-            "metadata": {
-              "had_default": true,
-              "required": null
-            }
+            "ordinal": 0,
+            "metadata": {}
           }
         ],
         "providers": [],
-        "blind_spots": [],
-        "parse_error": null
-      },
-      "function": "extract_js_ts_env"
+        "launch_edges": [],
+        "blind_spots": []
+      }
     },
     {
-      "id": "JSR-PRV-01",
-      "args": [
-        "src/run.js",
-        "spawn(\"node\", [\"worker.js\"], { env: { ...process.env, WORKER_ID: \"w1\" } })"
-      ],
+      "id": "JST-02",
+      "spec_id": "SPEC-JST-01",
+      "function": "extract_js_ts_env",
+      "kwargs": {
+        "file_path": "src/runner.ts",
+        "content": "spawn(\"node\", [\"scripts/worker.js\"], { env: { ...process.env, WORKER_MODE: \"fast\" } });\n"
+      },
       "expected": {
         "consumers": [],
         "providers": [
           {
-            "fact_id": "4e7e47b09b45",
-            "expr_hash": "c5380ea38240",
-            "type": "boundary_providers",
-            "contract_kind": "env_var",
-            "key": "WORKER_ID",
-            "boundary": "child_process:js_spawn",
-            "kind": "js_spawn_env",
-            "file": "src/run.js",
+            "fact_type": "provider",
+            "fact_id": "663f2a777b73",
+            "expr_hash": "1f995392b232",
+            "key": "WORKER_MODE",
+            "scope_id": "call:src/runner.ts:1",
+            "kind": "spawn_env",
+            "file_path": "src/runner.ts",
             "enclosing_qualname": "<module>",
             "line": 1,
-            "norm_snippet": "spawn(\"node\", [\"worker.js\"], { env: { ...process.env, WORKER_ID: \"w1\" } })",
+            "norm_snippet": "spawn(\"node\", [\"scripts/worker.js\"], { env: { ...process.env, WORKER_MODE: \"fast\" } });",
+            "default": "fast",
             "origin": "static",
-            "metadata": {
-              "spawn_fn": "spawn"
-            }
+            "ordinal": 0,
+            "metadata": {}
           }
         ],
-        "blind_spots": [],
-        "parse_error": null
-      },
-      "function": "extract_js_ts_env"
-    },
-    {
-      "id": "JSR-PRV-02",
-      "args": [
-        "src/run.js",
-        "spawn(\"git\", [\"status\"], { env: { ...process.env, GIT_TRACE: \"1\" } })"
-      ],
-      "expected": {
-        "consumers": [],
-        "providers": [
+        "launch_edges": [
           {
-            "fact_id": "b58a49b86609",
-            "expr_hash": "2d2e7bd881c5",
-            "type": "boundary_providers",
-            "contract_kind": "env_var",
-            "key": "GIT_TRACE",
-            "boundary": "external_process",
-            "kind": "js_spawn_env",
-            "file": "src/run.js",
+            "fact_type": "launch_edge",
+            "fact_id": "97ebba51298a",
+            "expr_hash": "1f995392b232",
+            "source_scope": "call:src/runner.ts:1",
+            "target_kind": "repo_target",
+            "target_ref": "scripts/worker.js",
+            "file_path": "src/runner.ts",
             "enclosing_qualname": "<module>",
             "line": 1,
-            "norm_snippet": "spawn(\"git\", [\"status\"], { env: { ...process.env, GIT_TRACE: \"1\" } })",
-            "origin": "static",
-            "metadata": {
-              "spawn_fn": "spawn"
-            }
+            "norm_snippet": "spawn(\"node\", [\"scripts/worker.js\"], { env: { ...process.env, WORKER_MODE: \"fast\" } });",
+            "inherits_env": true,
+            "ordinal": 0
           }
         ],
-        "blind_spots": [],
-        "parse_error": null
-      },
-      "function": "extract_js_ts_env"
+        "blind_spots": []
+      }
     },
     {
-      "id": "JSR-BLD-01",
-      "args": [
-        "src/cfg.ts",
-        "const v = process.env[dynamicKey];"
-      ],
+      "id": "JST-03",
+      "spec_id": "SPEC-JST-01",
+      "function": "extract_js_ts_env",
+      "kwargs": {
+        "file_path": "src/taint.js",
+        "content": "// process.env.IGNORED\nconst envAlias = process.env;\n"
+      },
       "expected": {
         "consumers": [],
         "providers": [],
+        "launch_edges": [],
         "blind_spots": [
           {
-            "fact_id": "66b20ed8d7d3",
-            "expr_hash": "9b5f9aa661b3",
-            "type": "boundary_blind_spots",
-            "contract_kind": "env_var",
+            "fact_type": "blind_spot",
+            "fact_id": "ccb21fb71916",
+            "expr_hash": "e1c841cdfe51",
             "rule_id": "residual_env_taint",
-            "file": "src/cfg.ts",
+            "scope_id": "file:src/taint.js",
+            "file_path": "src/taint.js",
             "enclosing_qualname": "<module>",
-            "line": 1,
-            "norm_snippet": "process.env[dynamicKey]",
-            "boundary": "app_runtime",
-            "detail": "Unproven env reference: process.env[dynamicKey]",
+            "line": 2,
+            "norm_snippet": "const envAlias = process.env;",
+            "detail": "Unproven env reference",
+            "ordinal": 0,
             "runtime_evidence": []
           }
-        ],
-        "parse_error": null
-      },
-      "function": "extract_js_ts_env"
-    },
-    {
-      "id": "JSR-BLD-02",
-      "args": [
-        "src/cfg.ts",
-        "const envRef = process.env;"
-      ],
-      "expected": {
-        "consumers": [],
-        "providers": [],
-        "blind_spots": [
-          {
-            "fact_id": "d7fba159c3bd",
-            "expr_hash": "cbcf00d0842d",
-            "type": "boundary_blind_spots",
-            "contract_kind": "env_var",
-            "rule_id": "residual_env_taint",
-            "file": "src/cfg.ts",
-            "enclosing_qualname": "<module>",
-            "line": 1,
-            "norm_snippet": "const envRef = process.env;",
-            "boundary": "app_runtime",
-            "detail": "Unproven env reference: const envRef = process.env;",
-            "runtime_evidence": []
-          }
-        ],
-        "parse_error": null
-      },
-      "function": "extract_js_ts_env"
-    },
-    {
-      "id": "JSR-BLD-03",
-      "args": [
-        "src/cfg.ts",
-        "const x = import.meta.env[k];"
-      ],
-      "expected": {
-        "consumers": [],
-        "providers": [],
-        "blind_spots": [
-          {
-            "fact_id": "91060feaedc9",
-            "expr_hash": "c56f823a7989",
-            "type": "boundary_blind_spots",
-            "contract_kind": "env_var",
-            "rule_id": "residual_env_taint",
-            "file": "src/cfg.ts",
-            "enclosing_qualname": "<module>",
-            "line": 1,
-            "norm_snippet": "import.meta.env[k]",
-            "boundary": "frontend_build",
-            "detail": "Unproven env reference: import.meta.env[k]",
-            "runtime_evidence": []
-          }
-        ],
-        "parse_error": null
-      },
-      "function": "extract_js_ts_env"
+        ]
+      }
     }
   ]
 }

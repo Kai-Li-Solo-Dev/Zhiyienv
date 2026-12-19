@@ -1,57 +1,138 @@
 {
-  "case": "Replay Zhiyienv v0.3.1 field failures on real Zhiyi repo (conditional os.environ alias, subprocess code_spawn, single-channel coverage, YAML fail-closed, runtime evidence attachment)",
+  "case": "Zhiyienv v2.0 launch-graph boundary verification, 100% read-only check, real Zhiyi repo oracle & bridge compatibility",
   "method": "real_run_oracle",
-  "oracle_baseline_v031": {
-    "zhiyi_config_mgr_line191_reads": 0,
-    "zhiyi_config_mgr_line191_blind_spots": 0,
-    "dict_os_environ_code_spawn_misflagged_as_blind_spot": true,
-    "summary_vs_json_undecided_mismatch": "84 vs 33 (and 22 -> 44 duplicate parse errors)",
-    "git_dir_file_noise_entries": 54,
-    "line_insert_shifts_sequential_ids": true
+  "expected_v2": {
+    "sealed_pure_cores": "12/12",
+    "check_is_100_percent_read_only": true,
+    "gha_external_binary_zero_false_unused": true,
+    "compose_service_scoped_to_command_target": true,
+    "standalone_app_dotenv_implicit_root_aligns": true,
+    "zhiyi_repo_config_mgr_caught_and_zero_workflow_blind_spots": true,
+    "zhiyi_bridge_zero_schema_incompatible": true,
+    "stateless_trace_attaches_without_auto_clearing": true
   },
-  "expected_v1": {
-    "zhiyi_config_mgr_line191_proven_or_blind_spot": true,
-    "dict_os_environ_K_v_classified_as_boundary_provider": true,
-    "summary_undecided_equals_json_verdicts_count": true,
-    "git_dir_pruned_as_single_directory_entry": true,
-    "line_insert_preserves_fact_id_zero_false_stale": true,
-    "yaml_unsupported_construct_emits_blind_spot": true,
-    "runtime_ingest_attaches_evidence_without_auto_clearing_blind_spot": true,
-    "exit_2_and_3_emit_valid_fact_envelope_json_on_stdout": true
-  },
-  "delivered_v1": {
-    "status": "verified",
-    "sealed_pure_cores": "19/19",
-    "tier1_bwrap_unit_tests": "309/309",
-    "max_cc": 6,
-    "max_nesting": 3,
-    "max_non_empty_lines": 25,
-    "layer0_05_2_zero_layer1_imports": true,
-    "zhiyi_config_mgr_line191_proven_or_blind_spot": true,
-    "zhiyi_config_mgr_detected_blind_spot_lines": [
-      193,
-      194
-    ],
-    "zhiyi_repo_total_walked_entries": 1274,
-    "zhiyi_repo_scanned": 363,
-    "zhiyi_repo_coverage_conservation_holds": true,
-    "git_dir_pruned_as_single_directory_entry": true,
-    "git_dir_entries": [
-      ".git/"
-    ],
-    "zhiyi_repo_pack_bytes_max": 1956,
-    "dict_os_environ_K_v_classified_as_boundary_provider": true,
-    "summary_undecided_equals_json_verdicts_count": true,
-    "line_insert_preserves_fact_id_zero_false_stale": true,
-    "yaml_unsupported_construct_emits_blind_spot": true,
-    "runtime_ingest_attaches_evidence_without_auto_clearing_blind_spot": true,
-    "exit_2_and_3_emit_valid_fact_envelope_json_on_stdout": true,
-    "golden_matrix_e2e_passed": "10/10 (covering all 12 Golden Matrix scenarios)",
-    "zhiyi_bridge_schema_incompatible_count": 0,
-    "ordinary_gha_workflow_blind_spots": 0,
-    "python_env_writes_blind_spots": 0,
-    "cli_vs_service_mode_verified": true,
-    "self_ci_unittest_passed": "10/10",
-    "self_zhiyienv_check_exit": 0
+  "delivered_v2": {
+    "version": "2.0.0",
+    "sealed_core_units": 12,
+    "bwrap_tests_passed": 71,
+    "bwrap_tests_total": 71,
+    "golden_matrix_unittest": "10/10 PASS",
+    "cli_version_output": "zhiyienv 2.0.0",
+    "zhiyi_oracle_checked_scope": 363,
+    "zhiyi_oracle_findings": 31,
+    "zhiyi_bridge_schema_incompatible": 0,
+    "zhiyi_oracle_files_created": 0,
+    "self_check_exit_code": 0,
+    "self_check_findings": 0,
+    "units": {
+      "compose_dockerfile_reader_core": {
+        "shipped_path": "zhiyienv/readers/compose_dockerfile_reader_core.py",
+        "tests_passed": 2,
+        "tests_total": 2,
+        "max_cc": 6,
+        "max_nesting": 3,
+        "max_non_empty_lines": 24,
+        "shipped_sha256": "2ab9bb0c835a51eef4ccdeb58f2df70bece39113d5b46fab179fa60e98286653"
+      },
+      "dotenv_reader_core": {
+        "shipped_path": "zhiyienv/readers/dotenv_reader_core.py",
+        "tests_passed": 2,
+        "tests_total": 2,
+        "max_cc": 6,
+        "max_nesting": 3,
+        "max_non_empty_lines": 21,
+        "shipped_sha256": "72d0fb298801754189ae684c2b2c995f5dc596e079eef91de4a5db34aa37baf2"
+      },
+      "execution_graph_core": {
+        "shipped_path": "zhiyienv/core/execution_graph_core.py",
+        "tests_passed": 6,
+        "tests_total": 6,
+        "max_cc": 6,
+        "max_nesting": 3,
+        "max_non_empty_lines": 24,
+        "shipped_sha256": "2717390df9a97ea2f15b9411581cf1de6722622337150a33d8b3b166a915cf65"
+      },
+      "gha_reader_core": {
+        "shipped_path": "zhiyienv/readers/gha_reader_core.py",
+        "tests_passed": 2,
+        "tests_total": 2,
+        "max_cc": 6,
+        "max_nesting": 2,
+        "max_non_empty_lines": 25,
+        "shipped_sha256": "00066e4bc6a4473f46df80ce050f15f7ef8eb01d66bf3706d1a12ffa2b0f6fc3"
+      },
+      "js_ts_reader_core": {
+        "shipped_path": "zhiyienv/readers/js_ts_reader_core.py",
+        "tests_passed": 3,
+        "tests_total": 3,
+        "max_cc": 6,
+        "max_nesting": 3,
+        "max_non_empty_lines": 25,
+        "shipped_sha256": "c1eb7b9cd6f46c36cb9a704fffdd0d386c7beaf7f15dd34288e91e07de95fd8b"
+      },
+      "ledger_reconcile_core": {
+        "shipped_path": "zhiyienv/core/ledger_reconcile_core.py",
+        "tests_passed": 5,
+        "tests_total": 5,
+        "max_cc": 6,
+        "max_nesting": 2,
+        "max_non_empty_lines": 17,
+        "shipped_sha256": "1f63af13b25823f6b524ab84efcf2270df5d157162aef8eed6bb488543ff5cea"
+      },
+      "python_reader_core": {
+        "shipped_path": "zhiyienv/readers/python_reader_core.py",
+        "tests_passed": 5,
+        "tests_total": 5,
+        "max_cc": 6,
+        "max_nesting": 3,
+        "max_non_empty_lines": 23,
+        "shipped_sha256": "e581f06a0a78c9a5759278a0f4190e284f604eae64de25e2306a58d157557102"
+      },
+      "report_core": {
+        "shipped_path": "zhiyienv/core/report_core.py",
+        "tests_passed": 5,
+        "tests_total": 5,
+        "max_cc": 6,
+        "max_nesting": 3,
+        "max_non_empty_lines": 22,
+        "shipped_sha256": "762cf0392091f8eab821eab2c8ca30d7123e56d7783f3a6090b3a21dcd28afee"
+      },
+      "rules_core": {
+        "shipped_path": "zhiyienv/core/rules_core.py",
+        "tests_passed": 19,
+        "tests_total": 19,
+        "max_cc": 5,
+        "max_nesting": 1,
+        "max_non_empty_lines": 22,
+        "shipped_sha256": "2bda22d8413d3a8735e0c8646dab44d35045ef8bfe471591ba4fa5cacbfdc17e"
+      },
+      "rust_reader_core": {
+        "shipped_path": "zhiyienv/readers/rust_reader_core.py",
+        "tests_passed": 3,
+        "tests_total": 3,
+        "max_cc": 4,
+        "max_nesting": 2,
+        "max_non_empty_lines": 23,
+        "shipped_sha256": "7083f4349b0ee142f5571165c4d58be07e9f335a6ac44f2abfb969e1f0dbb9c9"
+      },
+      "schema_core": {
+        "shipped_path": "zhiyienv/core/schema_core.py",
+        "tests_passed": 15,
+        "tests_total": 15,
+        "max_cc": 4,
+        "max_nesting": 1,
+        "max_non_empty_lines": 21,
+        "shipped_sha256": "365379ec4428ef34a47d6dcd3def2332f96e06981a57401f64ef163730dd629c"
+      },
+      "yaml_subset_core": {
+        "shipped_path": "zhiyienv/readers/yaml_subset_core.py",
+        "tests_passed": 4,
+        "tests_total": 4,
+        "max_cc": 6,
+        "max_nesting": 3,
+        "max_non_empty_lines": 22,
+        "shipped_sha256": "c0b3f18abb5d4ad0d63922fb239ac4e46770319675c94274cec0e2c5c6147ed0"
+      }
+    }
   }
 }

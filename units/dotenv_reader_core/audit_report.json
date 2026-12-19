@@ -1,26 +1,16 @@
 {
   "role": "co_auditor",
+  "unit": "dotenv_reader_core",
   "verdict": "PASS",
-  "rule_findings": [],
-  "ai_findings": [],
+  "findings": [],
   "unchecked": [],
   "human_decisions": [],
   "citations": [
     {
       "source": "units/dotenv_reader_core/spec.md",
-      "quote": "For commented template declarations (`# KEY=VALUE`), emit a `boundary_providers` fact with `kind=\"dotenv_commented_declare\"` and `metadata={\"default\": parsed_val, \"commented\": True}`."
-    },
-    {
-      "source": "units/dotenv_reader_core/design.md",
-      "quote": "Return value: `{\"consumers\": [], \"providers\": providers, \"blind_spots\": []}` ordered deterministically by `line`."
-    },
-    {
-      "source": "units/dotenv_reader_core/function_lock.json",
-      "quote": "\"name\": \"extract_dotenv\""
-    },
-    {
-      "source": "units/dotenv_reader_core/cases.json",
-      "quote": "\"id\": \"DOT-EXT-04\""
+      "quote": "extract_dotenv(file_path: str, content: str) -> dict"
     }
-  ]
+  ],
+  "rule_findings": [],
+  "ai_findings": []
 }

@@ -1,0 +1,256 @@
+{
+  "unit": "report_core",
+  "cases": [
+    {
+      "id": "TC-RPT-01",
+      "spec_id": "SPEC-RPT-01",
+      "function": "build_fact_envelope",
+      "kwargs": {
+        "checked_files": [
+          "app.py",
+          " ",
+          "config.py"
+        ],
+        "unchecked_items": [
+          {
+            "item": "legacy.sh",
+            "reason": "unsupported"
+          }
+        ],
+        "verdicts": [
+          {
+            "fact_id": "abc123def456",
+            "verdict_kind": "drift",
+            "summary": "Missing DB_URL provider",
+            "evidence": [
+              "os.environ['DB_URL']"
+            ],
+            "confirmed_by": "rule",
+            "envelope_status": "open"
+          },
+          {
+            "fact_id": "aligned00001",
+            "verdict_kind": "aligned",
+            "summary": "Aligned PORT",
+            "evidence": [
+              "os.getenv('PORT', '8080')"
+            ],
+            "confirmed_by": "rule",
+            "envelope_status": "confirmed"
+          }
+        ],
+        "blind_spots": [
+          {
+            "fact_id": "bs0001112223",
+            "rule_id": "BLIND_DYNAMIC_KEY",
+            "file_path": "dyn.py",
+            "line": 12,
+            "norm_snippet": "os.environ[k]",
+            "detail": "Dynamic env key lookup"
+          }
+        ]
+      },
+      "expected": {
+        "source": "zhiyienv",
+        "schema_version": "1.0.0",
+        "checked_scope": [
+          "app.py",
+          "config.py"
+        ],
+        "unchecked_scope": [
+          {
+            "item": "legacy.sh",
+            "reason": "unsupported"
+          }
+        ],
+        "findings": [
+          {
+            "logical_id": "abc123def456",
+            "summary": "Missing DB_URL provider",
+            "evidence": {
+              "items": [
+                "os.environ['DB_URL']"
+              ]
+            },
+            "confirmed_by": "rule",
+            "status": "open"
+          },
+          {
+            "logical_id": "bs0001112223",
+            "summary": "Dynamic env key lookup",
+            "evidence": {
+              "items": [
+                "os.environ[k]"
+              ],
+              "file_path": "dyn.py",
+              "line": 12
+            },
+            "confirmed_by": "unchecked",
+            "status": "needs-info"
+          }
+        ]
+      }
+    },
+    {
+      "id": "TC-RPT-02",
+      "spec_id": "SPEC-RPT-01",
+      "function": "build_error_envelope",
+      "kwargs": {
+        "error_code": "EXIT_USAGE_ERROR",
+        "message": "Invalid --mode flag",
+        "item": "cli"
+      },
+      "expected": {
+        "source": "zhiyienv",
+        "schema_version": "1.0.0",
+        "checked_scope": [],
+        "unchecked_scope": [
+          {
+            "item": "cli",
+            "reason": "EXIT_USAGE_ERROR: Invalid --mode flag"
+          }
+        ],
+        "findings": []
+      }
+    },
+    {
+      "id": "TC-RPT-03",
+      "spec_id": "SPEC-RPT-02",
+      "function": "render_text_report",
+      "kwargs": {
+        "envelope": {
+          "source": "zhiyienv",
+          "schema_version": "1.0.0",
+          "checked_scope": [
+            "app.py",
+            "config.py"
+          ],
+          "unchecked_scope": [
+            {
+              "item": "legacy.sh",
+              "reason": "unsupported"
+            }
+          ],
+          "findings": [
+            {
+              "logical_id": "abc123def456",
+              "summary": "Missing DB_URL provider",
+              "evidence": {
+                "items": [
+                  "os.environ['DB_URL']"
+                ]
+              },
+              "confirmed_by": "rule",
+              "status": "open"
+            }
+          ]
+        },
+        "mode": "check",
+        "has_blocking": true
+      },
+      "expected": "zhiyienv (check) - status: gate_block\nScope: checked=2, unchecked=1, findings=1\n- [open] abc123def456: Missing DB_URL provider\n- [unchecked] legacy.sh: unsupported"
+    },
+    {
+      "id": "TC-RPT-04",
+      "spec_id": "SPEC-RPT-02",
+      "function": "render_text_report",
+      "kwargs": {
+        "envelope": {
+          "source": "zhiyienv",
+          "schema_version": "1.0.0",
+          "checked_scope": [
+            "app.py"
+          ],
+          "unchecked_scope": [],
+          "findings": []
+        },
+        "mode": "inventory",
+        "has_blocking": true
+      },
+      "expected": "zhiyienv (inventory) - status: inventory\nScope: checked=1, unchecked=0, findings=0"
+    },
+    {
+      "id": "TC-RPT-05",
+      "spec_id": "SPEC-RPT-02",
+      "function": "render_inventory",
+      "kwargs": {
+        "consumers": [
+          {
+            "key": "DB_URL",
+            "scope_id": "api"
+          },
+          {
+            "key": "PORT",
+            "scope_id": "api"
+          }
+        ],
+        "providers": [
+          {
+            "key": "PORT",
+            "scope_id": "docker"
+          }
+        ],
+        "launch_edges": [
+          {
+            "source_scope": "cli",
+            "target_ref": "api"
+          }
+        ],
+        "blind_spots": [
+          {
+            "fact_id": "bs1",
+            "scope_id": "worker"
+          }
+        ]
+      },
+      "expected": {
+        "mode": "inventory",
+        "blocking": false,
+        "counts": {
+          "consumers": 2,
+          "providers": 1,
+          "launch_edges": 1,
+          "blind_spots": 1
+        },
+        "keys": [
+          "DB_URL",
+          "PORT"
+        ],
+        "scopes": [
+          "api",
+          "cli",
+          "docker",
+          "worker"
+        ],
+        "consumers": [
+          {
+            "key": "DB_URL",
+            "scope_id": "api"
+          },
+          {
+            "key": "PORT",
+            "scope_id": "api"
+          }
+        ],
+        "providers": [
+          {
+            "key": "PORT",
+            "scope_id": "docker"
+          }
+        ],
+        "launch_edges": [
+          {
+            "source_scope": "cli",
+            "target_ref": "api"
+          }
+        ],
+        "blind_spots": [
+          {
+            "fact_id": "bs1",
+            "scope_id": "worker"
+          }
+        ]
+      }
+    }
+  ]
+}

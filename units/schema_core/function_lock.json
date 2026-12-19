@@ -1,21 +1,128 @@
 [
-  {"name": "_require_non_empty_str", "visibility": "helper", "cc": 3, "nesting": 1, "lines": 5},
-  {"name": "_require_non_neg_int", "visibility": "helper", "cc": 4, "nesting": 1, "lines": 5},
-  {"name": "_require_str_list", "visibility": "helper", "cc": 4, "nesting": 2, "lines": 7},
-  {"name": "_require_dict_list", "visibility": "helper", "cc": 4, "nesting": 2, "lines": 7},
-  {"name": "_require_in_set", "visibility": "helper", "cc": 3, "nesting": 1, "lines": 5},
-  {"name": "_copy_optional_dict", "visibility": "helper", "cc": 3, "nesting": 1, "lines": 6},
-  {"name": "_validate_finding", "visibility": "helper", "cc": 3, "nesting": 1, "lines": 10},
-  {"name": "_validate_unchecked_scope", "visibility": "helper", "cc": 4, "nesting": 2, "lines": 10},
-  {"name": "normalize_snippet", "visibility": "public", "cc": 2, "nesting": 1, "lines": 5},
-  {"name": "compute_fact_id", "visibility": "public", "cc": 3, "nesting": 1, "lines": 14},
-  {"name": "compute_expr_hash", "visibility": "public", "cc": 2, "nesting": 1, "lines": 5},
-  {"name": "compute_decision_fp", "visibility": "public", "cc": 2, "nesting": 1, "lines": 13},
-  {"name": "make_boundary_fact", "visibility": "public", "cc": 3, "nesting": 1, "lines": 21},
-  {"name": "make_blind_spot", "visibility": "public", "cc": 4, "nesting": 1, "lines": 21},
-  {"name": "make_decision", "visibility": "public", "cc": 3, "nesting": 1, "lines": 12},
-  {"name": "make_verdict", "visibility": "public", "cc": 5, "nesting": 1, "lines": 22},
-  {"name": "validate_pack_budget", "visibility": "public", "cc": 6, "nesting": 2, "lines": 12},
-  {"name": "make_domain_envelope", "visibility": "public", "cc": 1, "nesting": 0, "lines": 14},
-  {"name": "make_fact_envelope", "visibility": "public", "cc": 6, "nesting": 1, "lines": 22}
+  {
+    "name": "_require_non_empty_str",
+    "visibility": "helper",
+    "cc": 3,
+    "nesting": 1,
+    "lines": 4
+  },
+  {
+    "name": "_require_all_non_empty",
+    "visibility": "helper",
+    "cc": 2,
+    "nesting": 1,
+    "lines": 3
+  },
+  {
+    "name": "_require_int_min",
+    "visibility": "helper",
+    "cc": 4,
+    "nesting": 1,
+    "lines": 4
+  },
+  {
+    "name": "_require_bool",
+    "visibility": "helper",
+    "cc": 2,
+    "nesting": 1,
+    "lines": 4
+  },
+  {
+    "name": "_require_status",
+    "visibility": "helper",
+    "cc": 3,
+    "nesting": 1,
+    "lines": 4
+  },
+  {
+    "name": "_require_dict_or_none",
+    "visibility": "helper",
+    "cc": 3,
+    "nesting": 1,
+    "lines": 6
+  },
+  {
+    "name": "_require_str_list",
+    "visibility": "helper",
+    "cc": 4,
+    "nesting": 1,
+    "lines": 4
+  },
+  {
+    "name": "_validate_fact_inputs",
+    "visibility": "helper",
+    "cc": 2,
+    "nesting": 1,
+    "lines": 8
+  },
+  {
+    "name": "normalize_snippet",
+    "visibility": "public",
+    "cc": 2,
+    "nesting": 1,
+    "lines": 4
+  },
+  {
+    "name": "compute_fact_id",
+    "visibility": "public",
+    "cc": 2,
+    "nesting": 1,
+    "lines": 12
+  },
+  {
+    "name": "compute_expr_hash",
+    "visibility": "public",
+    "cc": 2,
+    "nesting": 1,
+    "lines": 4
+  },
+  {
+    "name": "compute_decision_fp",
+    "visibility": "public",
+    "cc": 1,
+    "nesting": 0,
+    "lines": 13
+  },
+  {
+    "name": "make_consumer",
+    "visibility": "public",
+    "cc": 1,
+    "nesting": 0,
+    "lines": 19
+  },
+  {
+    "name": "make_provider",
+    "visibility": "public",
+    "cc": 1,
+    "nesting": 0,
+    "lines": 17
+  },
+  {
+    "name": "make_launch_edge",
+    "visibility": "public",
+    "cc": 3,
+    "nesting": 1,
+    "lines": 17
+  },
+  {
+    "name": "make_blind_spot",
+    "visibility": "public",
+    "cc": 4,
+    "nesting": 1,
+    "lines": 17
+  },
+  {
+    "name": "make_decision",
+    "visibility": "public",
+    "cc": 2,
+    "nesting": 0,
+    "lines": 17
+  },
+  {
+    "name": "make_verdict",
+    "visibility": "public",
+    "cc": 2,
+    "nesting": 0,
+    "lines": 19
+  }
 ]

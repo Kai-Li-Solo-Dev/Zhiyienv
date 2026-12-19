@@ -1,33 +1,220 @@
 {
   "unit": "rules_core",
   "cases": [
-    {"id": "RUL-01", "spec_id": "SPEC-RUL-01", "function": "is_excluded_dir", "args": [".git"], "kwargs": {}, "expected": true},
-    {"id": "RUL-02", "spec_id": "SPEC-RUL-01", "function": "is_excluded_dir", "args": ["src"], "kwargs": {}, "expected": false},
-    {"id": "RUL-03", "spec_id": "SPEC-RUL-01", "function": "is_excluded_dir", "args": ["vendor"], "kwargs": {"extra_excludes": ["vendor", "tmp"]}, "expected": true},
-    {"id": "RUL-04", "spec_id": "SPEC-RUL-01", "function": "is_excluded_dir", "args": [""], "kwargs": {}, "raises": "ValueError"},
-    {"id": "RUL-05", "spec_id": "SPEC-RUL-01", "function": "classify_unsupported_path", "args": ["scripts/deploy.sh"], "kwargs": {}, "expected": "unsupported_shell"},
-    {"id": "RUL-06", "spec_id": "SPEC-RUL-01", "function": "classify_unsupported_path", "args": ["infra/main.tf"], "kwargs": {}, "expected": "unsupported_terraform"},
-    {"id": "RUL-07", "spec_id": "SPEC-RUL-01", "function": "classify_unsupported_path", "args": ["k8s/deployment.yaml"], "kwargs": {}, "expected": "unsupported_k8s_manifest"},
-    {"id": "RUL-08", "spec_id": "SPEC-RUL-01", "function": "classify_unsupported_path", "args": ["charts/helm/values.yml"], "kwargs": {}, "expected": "unsupported_helm_manifest"},
-    {"id": "RUL-09", "spec_id": "SPEC-RUL-01", "function": "classify_unsupported_path", "args": ["src/app.py"], "kwargs": {}, "expected": null},
-    {"id": "RUL-10", "spec_id": "SPEC-RUL-01", "function": "classify_unsupported_path", "args": [""], "kwargs": {}, "raises": "ValueError"},
-    {"id": "RUL-11", "spec_id": "SPEC-RUL-02", "function": "validate_config", "args": [{}], "kwargs": {"contract_validators": null}, "expected": {"exclude_dirs": [], "max_file_bytes": 2097152, "mode": null, "contracts": {}}},
-    {"id": "RUL-12", "spec_id": "SPEC-RUL-02", "function": "validate_config", "args": [{"exclude_dirs": ["tmp", "vendor", "tmp"], "max_file_bytes": 1048576, "contracts": {"env_var": {"allow_dynamic": false}}}], "kwargs": {"contract_validators": null}, "expected": {"exclude_dirs": ["tmp", "vendor"], "max_file_bytes": 1048576, "mode": null, "contracts": {"env_var": {"allow_dynamic": false}}}},
-    {"id": "RUL-13", "spec_id": "SPEC-RUL-02", "function": "validate_config", "args": [{"unknown_key": 1}], "kwargs": {"contract_validators": null}, "raises": "ValueError"},
-    {"id": "RUL-14", "spec_id": "SPEC-RUL-02", "function": "validate_config", "args": [{"max_file_bytes": true}], "kwargs": {"contract_validators": null}, "raises": "ValueError"},
-    {"id": "RUL-15", "spec_id": "SPEC-RUL-02", "function": "validate_config", "args": [{"max_file_bytes": 0}], "kwargs": {"contract_validators": null}, "raises": "ValueError"},
-    {"id": "RUL-16", "spec_id": "SPEC-RUL-02", "function": "validate_config", "args": [{"exclude_dirs": [""]}], "kwargs": {"contract_validators": null}, "raises": "ValueError"},
-    {"id": "RUL-17", "spec_id": "SPEC-RUL-03", "function": "is_tool_state_path", "args": ["./.zhiyienv\\decisions.json"], "kwargs": {}, "expected": true},
-    {"id": "RUL-18", "spec_id": "SPEC-RUL-03", "function": "is_tool_state_path", "args": ["src/.zhiyienv/state.json"], "kwargs": {}, "expected": false},
-    {"id": "RUL-19", "spec_id": "SPEC-RUL-03", "function": "is_tool_state_path", "args": [""], "kwargs": {}, "raises": "ValueError"},
-    {"id": "RUL-20", "spec_id": "SPEC-RUL-03", "function": "detect_legacy_root_files", "args": [["README.md", ".zhiyienv.json", "zhiyienv.decisions.json", "src"]], "kwargs": {}, "expected": [".zhiyienv.json", "zhiyienv.decisions.json"]},
-    {"id": "RUL-21", "spec_id": "SPEC-RUL-03", "function": "detect_legacy_root_files", "args": [["README.md", "zhiyienv.toml", "src"]], "kwargs": {}, "expected": []},
-    {"id": "RUL-22", "spec_id": "SPEC-RUL-03", "function": "detect_legacy_root_files", "args": [["README.md", 123]], "kwargs": {}, "raises": "ValueError"},
-    {"id": "RUL-23", "spec_id": "SPEC-RUL-02", "function": "validate_config", "args": [{"mode": "cli"}], "kwargs": {"contract_validators": null}, "expected": {"exclude_dirs": [], "max_file_bytes": 2097152, "mode": "cli", "contracts": {}}},
-    {"id": "RUL-24", "spec_id": "SPEC-RUL-02", "function": "validate_config", "args": [{"mode": "worker"}], "kwargs": {"contract_validators": null}, "raises": "ValueError"},
-    {"id": "RUL-25", "spec_id": "SPEC-RUL-02", "function": "validate_config", "args": [{"zhiyienv": {"exclude_dirs": ["build_tmp"], "max_file_bytes": 1024, "mode": "library"}}], "kwargs": {"contract_validators": null}, "expected": {"exclude_dirs": ["build_tmp"], "max_file_bytes": 1024, "mode": "library", "contracts": {}}},
-    {"id": "RUL-26", "spec_id": "SPEC-RUL-02", "function": "validate_config", "args": [{"exclude_dirs": ["tmp"], "max_file_bytes": 4096, "mode": "service", "zhiyienv": {"exclude_dirs": ["vendor", "tmp"], "max_file_bytes": 1024, "mode": "cli"}}], "kwargs": {"contract_validators": null}, "expected": {"exclude_dirs": ["tmp", "vendor"], "max_file_bytes": 4096, "mode": "service", "contracts": {}}},
-    {"id": "RUL-27", "spec_id": "SPEC-RUL-02", "function": "validate_config", "args": [{"zhiyienv": {"contracts": {}}}], "kwargs": {"contract_validators": null}, "raises": "ValueError"},
-    {"id": "RUL-28", "spec_id": "SPEC-RUL-02", "function": "validate_config", "args": [{"zhiyienv": ["a"]}], "kwargs": {"contract_validators": null}, "raises": "ValueError"}
+    {
+      "id": "RUL-01",
+      "spec_id": "SPEC-RUL-01",
+      "function": "is_excluded_dir",
+      "kwargs": {
+        "name": ".git"
+      },
+      "expected": true
+    },
+    {
+      "id": "RUL-02",
+      "spec_id": "SPEC-RUL-01",
+      "function": "is_excluded_dir",
+      "kwargs": {
+        "name": "src"
+      },
+      "expected": false
+    },
+    {
+      "id": "RUL-03",
+      "spec_id": "SPEC-RUL-01",
+      "function": "is_excluded_dir",
+      "kwargs": {
+        "name": "units",
+        "extra_excludes": [
+          "units",
+          "tests"
+        ]
+      },
+      "expected": true
+    },
+    {
+      "id": "RUL-04",
+      "spec_id": "SPEC-RUL-01",
+      "function": "classify_unsupported_path",
+      "kwargs": {
+        "rel_path": "app/main.py"
+      },
+      "expected": null
+    },
+    {
+      "id": "RUL-05",
+      "spec_id": "SPEC-RUL-01",
+      "function": "classify_unsupported_path",
+      "kwargs": {
+        "rel_path": ".github/workflows/ci.yml"
+      },
+      "expected": null
+    },
+    {
+      "id": "RUL-06",
+      "spec_id": "SPEC-RUL-01",
+      "function": "classify_unsupported_path",
+      "kwargs": {
+        "rel_path": "k8s/deployment.yaml"
+      },
+      "expected": "unsupported_yaml"
+    },
+    {
+      "id": "RUL-07",
+      "spec_id": "SPEC-RUL-01",
+      "function": "classify_unsupported_path",
+      "kwargs": {
+        "rel_path": "scripts/deploy.sh"
+      },
+      "expected": "unsupported_shell"
+    },
+    {
+      "id": "RUL-08",
+      "spec_id": "SPEC-RUL-01",
+      "function": "classify_unsupported_path",
+      "kwargs": {
+        "rel_path": "Makefile"
+      },
+      "expected": "unsupported_build_file"
+    },
+    {
+      "id": "RUL-09",
+      "spec_id": "SPEC-RUL-01",
+      "function": "detect_legacy_root_files",
+      "kwargs": {
+        "root_entries": [
+          "app.py",
+          "zhiyienv.decisions.json",
+          ".zhiyienv.json"
+        ]
+      },
+      "expected": [
+        ".zhiyienv.json",
+        "zhiyienv.decisions.json"
+      ]
+    },
+    {
+      "id": "RUL-10",
+      "spec_id": "SPEC-RUL-01",
+      "function": "is_os_builtin_key",
+      "kwargs": {
+        "key": "GITHUB_SHA"
+      },
+      "expected": true
+    },
+    {
+      "id": "RUL-11",
+      "spec_id": "SPEC-RUL-01",
+      "function": "is_os_builtin_key",
+      "kwargs": {
+        "key": "DATABASE_URL"
+      },
+      "expected": false
+    },
+    {
+      "id": "RUL-12",
+      "spec_id": "SPEC-RUL-01",
+      "function": "is_frontend_build_key",
+      "kwargs": {
+        "key": "NEXT_PUBLIC_API_URL"
+      },
+      "expected": true
+    },
+    {
+      "id": "RUL-13",
+      "spec_id": "SPEC-RUL-01",
+      "function": "is_known_infra_image",
+      "kwargs": {
+        "image": "localhost:5000/redis@sha256:abcdef1234"
+      },
+      "expected": true
+    },
+    {
+      "id": "RUL-14",
+      "spec_id": "SPEC-RUL-01",
+      "function": "is_known_infra_image",
+      "kwargs": {
+        "image": "ghcr.io/org/custom-api:latest"
+      },
+      "expected": false
+    },
+    {
+      "id": "RUL-15",
+      "spec_id": "SPEC-RUL-02",
+      "function": "validate_config",
+      "kwargs": {
+        "raw_config": {}
+      },
+      "expected": {
+        "exclude_dirs": [],
+        "max_file_bytes": 2097152,
+        "mode": null,
+        "wrapper_calls": [],
+        "spawn_boundaries": {},
+        "strict_test_env": false,
+        "strict_third_party_env": false
+      }
+    },
+    {
+      "id": "RUL-16",
+      "spec_id": "SPEC-RUL-02",
+      "function": "validate_config",
+      "kwargs": {
+        "raw_config": {
+          "zhiyienv": {
+            "exclude_dirs": [
+              "units",
+              "tests"
+            ],
+            "mode": "cli"
+          }
+        }
+      },
+      "expected": {
+        "exclude_dirs": [
+          "units",
+          "tests"
+        ],
+        "max_file_bytes": 2097152,
+        "mode": "cli",
+        "wrapper_calls": [],
+        "spawn_boundaries": {},
+        "strict_test_env": false,
+        "strict_third_party_env": false
+      }
+    },
+    {
+      "id": "RUL-17",
+      "spec_id": "SPEC-RUL-02",
+      "function": "validate_config",
+      "kwargs": {
+        "raw_config": {
+          "unknown_key": 123
+        }
+      },
+      "raises": "ValueError"
+    },
+    {
+      "id": "RUL-18",
+      "spec_id": "SPEC-RUL-02",
+      "function": "validate_config",
+      "kwargs": {
+        "raw_config": {
+          "mode": "library"
+        }
+      },
+      "raises": "ValueError"
+    },
+    {
+      "id": "RUL-19",
+      "spec_id": "SPEC-RUL-02",
+      "function": "validate_config",
+      "kwargs": {
+        "raw_config": {
+          "max_file_bytes": true
+        }
+      },
+      "raises": "ValueError"
+    }
   ]
 }

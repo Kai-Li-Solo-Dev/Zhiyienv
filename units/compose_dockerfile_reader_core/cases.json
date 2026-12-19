@@ -1,0 +1,129 @@
+{
+  "unit": "compose_dockerfile_reader_core",
+  "cases": [
+    {
+      "id": "CDR-01",
+      "spec_id": "SPEC-CDR-01",
+      "function": "extract_dockerfile",
+      "kwargs": {
+        "file_path": "Dockerfile",
+        "content": "ARG APP_ENV=production\nENV PORT=8080\nCMD [\"python\", \"worker.py\"]\n"
+      },
+      "expected": {
+        "consumers": [],
+        "providers": [
+          {
+            "fact_type": "provider",
+            "fact_id": "88f83fe91ed5",
+            "expr_hash": "57737fe19052",
+            "key": "APP_ENV",
+            "scope_id": "dockerfile:Dockerfile",
+            "kind": "dockerfile_arg",
+            "file_path": "Dockerfile",
+            "enclosing_qualname": "dockerfile",
+            "line": 1,
+            "norm_snippet": "ARG APP_ENV=production",
+            "default": "production",
+            "origin": "static",
+            "ordinal": 0,
+            "metadata": {}
+          },
+          {
+            "fact_type": "provider",
+            "fact_id": "a9905bf85f02",
+            "expr_hash": "6c39d7d157ef",
+            "key": "PORT",
+            "scope_id": "dockerfile:Dockerfile",
+            "kind": "dockerfile_env",
+            "file_path": "Dockerfile",
+            "enclosing_qualname": "dockerfile",
+            "line": 2,
+            "norm_snippet": "ENV PORT=8080",
+            "default": "8080",
+            "origin": "static",
+            "ordinal": 0,
+            "metadata": {}
+          }
+        ],
+        "launch_edges": [
+          {
+            "fact_type": "launch_edge",
+            "fact_id": "04b5c743ec5c",
+            "expr_hash": "dda6cf71a884",
+            "source_scope": "dockerfile:Dockerfile",
+            "target_kind": "repo_target",
+            "target_ref": "worker.py",
+            "file_path": "Dockerfile",
+            "enclosing_qualname": "dockerfile",
+            "line": 3,
+            "norm_snippet": "CMD [\"python\", \"worker.py\"]",
+            "inherits_env": true,
+            "ordinal": 0
+          }
+        ],
+        "blind_spots": []
+      }
+    },
+    {
+      "id": "CDR-02",
+      "spec_id": "SPEC-CDR-01",
+      "function": "extract_compose",
+      "kwargs": {
+        "file_path": "docker-compose.yml",
+        "content": "services:\n  worker:\n    env_file: .env\n    environment:\n      REDIS_URL: redis://cache:6379\n    command: python worker.py\n"
+      },
+      "expected": {
+        "consumers": [],
+        "providers": [
+          {
+            "fact_type": "provider",
+            "fact_id": "1456979007bb",
+            "expr_hash": "dc7e198ad597",
+            "key": "REDIS_URL",
+            "scope_id": "compose:docker-compose.yml#worker",
+            "kind": "compose_environment",
+            "file_path": "docker-compose.yml",
+            "enclosing_qualname": "service.worker",
+            "line": 5,
+            "norm_snippet": "REDIS_URL=redis://cache:6379",
+            "default": "redis://cache:6379",
+            "origin": "static",
+            "ordinal": 0,
+            "metadata": {}
+          }
+        ],
+        "launch_edges": [
+          {
+            "fact_type": "launch_edge",
+            "fact_id": "f806fb26e692",
+            "expr_hash": "56979263fc20",
+            "source_scope": "dotenv:.env",
+            "target_kind": "repo_target",
+            "target_ref": "compose:docker-compose.yml#worker",
+            "file_path": "docker-compose.yml",
+            "enclosing_qualname": "service.worker",
+            "line": 3,
+            "norm_snippet": "env_file: .env",
+            "inherits_env": true,
+            "ordinal": 0
+          },
+          {
+            "fact_type": "launch_edge",
+            "fact_id": "931fd3be7731",
+            "expr_hash": "f460ef3177a5",
+            "source_scope": "compose:docker-compose.yml#worker",
+            "target_kind": "repo_target",
+            "target_ref": "worker.py",
+            "file_path": "docker-compose.yml",
+            "enclosing_qualname": "service.worker",
+            "line": 6,
+            "norm_snippet": "command: python worker.py",
+            "inherits_env": true,
+            "ordinal": 0
+          }
+        ],
+        "blind_spots": []
+      }
+    }
+  ]
+}
